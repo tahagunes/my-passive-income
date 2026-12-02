@@ -1,535 +1,1862 @@
 {
-  "altyazi": {
-    "y": 0.72
+ "altyazi": {
+  "y": 0.72,
+  "boyut": 92,
+  "vurgu": "#FFD60A"
+ },
+ "yazilar": [
+  {
+   "metin": "40 YIL YASAK DOLAP",
+   "bas": 0,
+   "bit": 2.8,
+   "stil": "baslik"
   },
-  "yazilar": [
+  {
+   "metin": "KUMANDA YAĞMURU!",
+   "bas": 19.5,
+   "bit": 21.0,
+   "stil": "patlama",
+   "x": 0.5,
+   "y": 0.15,
+   "olcek": 0.55
+  },
+  {
+   "metin": "İLK KEZ!",
+   "bas": 39.4,
+   "bit": 41.0,
+   "stil": "patlama",
+   "x": 0.5,
+   "y": 0.17,
+   "olcek": 0.5
+  }
+ ],
+ "sahneler": [
+  {
+   "id": "s1",
+   "bas": 0,
+   "bit": 3.4,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "odakX": [
+     0.5,
+     0.6
+    ],
+    "odakY": [
+     0.55,
+     0.55
+    ]
+   },
+   "oyuncular": [
     {
-      "metin": "DEDEMİN GİZLİ DOLABI",
-      "bas": 0.0,
-      "bit": 2.6,
-      "stil": "baslik"
+     "id": "dede",
+     "x": 0.42,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "kizgin",
+     "poz": "isaret",
+     "pozlar": [
+      {
+       "t": 2.0,
+       "poz": "kollar_havada"
+      }
+     ],
+     "aksiyonlar": [
+      {
+       "t": 2.3,
+       "tip": "zipla"
+      }
+     ]
     },
     {
-      "metin": "147 KUMANDA!",
-      "bas": 16.18,
-      "bit": 17.9,
-      "stil": "patlama",
-      "x": 0.62,
-      "y": 0.16,
-      "olcek": 0.55
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli",
+     "poz": "dusun"
     }
-  ],
-  "sahneler": [
+   ],
+   "nesneler": [
     {
-      "id": "s1",
-      "bas": 0.0,
-      "bit": 4.3,
-      "gecis": "zoom",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#f4d6a0",
-          "zemin": "#b9784a",
-          "vurgu": "#2a9d8f"
-        },
-        "ogeler": [
-          "tablo",
-          "saat",
-          "hali"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.0,
-          1.12
-        ],
-        "odakX": [
-          0.5,
-          0.6
-        ],
-        "odakY": [
-          0.55,
-          0.55
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "dede",
-          "x": 0.28,
-          "y": 0.9,
-          "poz": "bel",
-          "ifade": "supheli",
-          "giris": "sol"
-        }
-      ],
-      "nesneler": [
-        {
-          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><rect x='155' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><circle cx='130' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><circle cx='170' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><rect x='128' y='270' width='44' height='38' rx='6' fill='#f5c518' stroke='#2a2320' stroke-width='5'/><path d='M136 270 v-14 a14 14 0 0 1 28 0 v14' fill='none' stroke='#2a2320' stroke-width='6'/></svg>",
-          "x": 0.7,
-          "y": 0.48,
-          "g": 0.42
-        }
-      ]
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 0,
+     "bit": 3.4,
+     "katman": "arka"
     },
     {
-      "id": "s2",
-      "bas": 4.3,
-      "bit": 7.68,
-      "gecis": "kesme",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#f4d6a0",
-          "zemin": "#b9784a",
-          "vurgu": "#2a9d8f"
-        },
-        "ogeler": [
-          "tablo",
-          "saat",
-          "hali"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.4,
-          1.55
-        ],
-        "odakX": [
-          0.35,
-          0.33
-        ],
-        "odakY": [
-          0.46,
-          0.45
-        ],
-        "sarsinti": [
-          {
-            "t": 5.18,
-            "sure": 0.35,
-            "guc": 10
-          }
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "dede",
-          "x": 0.33,
-          "y": 0.9,
-          "poz": "isaret",
-          "ifade": "kizgin",
-          "aksiyonlar": [
-            {
-              "t": 5.18,
-              "tip": "titre",
-              "sure": 0.6
-            }
-          ],
-          "ifadeler": [
-            {
-              "t": 6.44,
-              "ifade": "supheli"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "s3",
-      "bas": 7.68,
-      "bit": 11.06,
-      "gecis": "solma",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#5a5f8a",
-          "zemin": "#4a3f5c",
-          "vurgu": "#3d405b"
-        },
-        "ogeler": [
-          "pencere",
-          "gece",
-          "tablo"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.0,
-          1.0
-        ],
-        "odakX": [
-          0.5,
-          0.5
-        ],
-        "odakY": [
-          0.5,
-          0.5
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "dede",
-          "x": 0.27,
-          "y": 0.62,
-          "olcek": 0.55,
-          "durus": "yatik",
-          "poz": "normal",
-          "ifade": "uykulu"
-        },
-        {
-          "id": "nine",
-          "x": 0.82,
-          "y": 0.9,
-          "poz": "dusun",
-          "ifade": "supheli",
-          "giris": "sag",
-          "hareketler": [
-            {
-              "t": 9.76,
-              "x": 0.78,
-              "sure": 0.8
-            }
-          ],
-          "ifadeler": [
-            {
-              "t": 9.76,
-              "ifade": "kizgin"
-            }
-          ]
-        }
-      ],
-      "nesneler": [
-        {
-          "svg": "<svg viewBox='0 0 700 300'><rect x='4' y='10' width='56' height='286' rx='14' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='40' y='195' width='650' height='55' rx='10' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='60' y='245' width='26' height='50' fill='#6b4423' stroke='#2a2320' stroke-width='6'/><rect x='650' y='245' width='26' height='50' fill='#6b4423' stroke='#2a2320' stroke-width='6'/><rect x='40' y='118' width='650' height='86' rx='22' fill='#f4efe6' stroke='#2a2320' stroke-width='8'/><ellipse cx='125' cy='108' rx='78' ry='36' fill='#ffffff' stroke='#2a2320' stroke-width='7'/></svg>",
-          "x": 0.33,
-          "y": 0.633,
-          "g": 0.55,
-          "katman": "arka"
-        },
-        {
-          "svg": "<svg viewBox='0 0 430 200'><path d='M20 40 Q10 20 40 15 L400 10 Q425 12 425 40 L425 185 Q425 196 410 196 L30 196 Q15 196 15 180 Z' fill='#e76f51' stroke='#2a2320' stroke-width='8' stroke-linejoin='round'/><path d='M20 40 L425 34 L425 70 L22 78 Z' fill='#f4efe6' stroke='#2a2320' stroke-width='6'/><g stroke='#c4553a' stroke-width='5' fill='none'><path d='M120 78 L118 190'/><path d='M230 76 L230 190'/><path d='M340 74 L342 190'/><path d='M22 135 L425 130'/></g></svg>",
-          "x": 0.403,
-          "y": 0.575,
-          "g": 0.38,
-          "derinlik": 0.621
-        },
-        {
-          "svg": "<svg viewBox='0 0 200 120'><text x='10' y='60' font-family='Arial Black' font-size='60' fill='#ffffff' stroke='#2a2320' stroke-width='4'>Z</text><text x='70' y='40' font-family='Arial Black' font-size='45' fill='#ffffff' stroke='#2a2320' stroke-width='4'>z</text><text x='120' y='25' font-family='Arial Black' font-size='30' fill='#ffffff' stroke='#2a2320' stroke-width='3'>z</text></svg>",
-          "bagli": "dede",
-          "x": 0.06,
-          "y": -0.1,
-          "g": 0.16,
-          "animasyon": "yuz"
-        }
-      ]
-    },
-    {
-      "id": "s4",
-      "bas": 11.06,
-      "bit": 14.08,
-      "gecis": "kesme",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#5a5f8a",
-          "zemin": "#4a3f5c",
-          "vurgu": "#3d405b"
-        },
-        "ogeler": [
-          "pencere",
-          "gece",
-          "tablo"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.35,
-          1.6
-        ],
-        "odakX": [
-          0.5,
-          0.5
-        ],
-        "odakY": [
-          0.46,
-          0.44
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "nine",
-          "x": 0.5,
-          "y": 0.9,
-          "poz": "bel",
-          "ifade": "supheli",
-          "pozlar": [
-            {
-              "t": 12.92,
-              "poz": "kollar_havada"
-            }
-          ],
-          "ifadeler": [
-            {
-              "t": 12.92,
-              "ifade": "mutlu"
-            }
-          ],
-          "aksiyonlar": [
-            {
-              "t": 12.92,
-              "tip": "zipla"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "s5",
-      "bas": 14.08,
-      "bit": 19.7,
-      "gecis": "kesme",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#5a5f8a",
-          "zemin": "#4a3f5c",
-          "vurgu": "#3d405b"
-        },
-        "ogeler": [
-          "gece"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.15,
-          1.25
-        ],
-        "odakX": [
-          0.5,
-          0.55
-        ],
-        "odakY": [
-          0.58,
-          0.6
-        ],
-        "sarsinti": [
-          {
-            "t": 18.52,
-            "sure": 0.5,
-            "guc": 18
-          }
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "nine",
-          "x": 0.3,
-          "y": 0.92,
-          "poz": "tut",
-          "ifade": "supheli",
-          "pozlar": [
-            {
-              "t": 15.3,
-              "poz": "eller_yuzde"
-            }
-          ],
-          "ifadeler": [
-            {
-              "t": 15.3,
-              "ifade": "saskin"
-            },
-            {
-              "t": 18.52,
-              "ifade": "korkmus"
-            }
-          ],
-          "aksiyonlar": [
-            {
-              "t": 18.52,
-              "tip": "titre",
-              "sure": 0.8
-            }
-          ]
-        }
-      ],
-      "nesneler": [
-        {
-          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><rect x='155' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><circle cx='130' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><circle cx='170' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/></svg>",
-          "x": 0.7,
-          "y": 0.48,
-          "g": 0.42,
-          "bit": 14.92,
-          "katman": "arka"
-        },
-        {
-          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='240' height='440' fill='#2b1a10' stroke='#2a2320' stroke-width='6'/><g stroke='#2a2320' stroke-width='3'><rect x='45' y='300' width='40' height='110' rx='10' fill='#222'/><rect x='95' y='320' width='40' height='110' rx='10' fill='#444' transform='rotate(15 115 375)'/><rect x='150' y='290' width='40' height='110' rx='10' fill='#333' transform='rotate(-20 170 345)'/><rect x='200' y='310' width='40' height='110' rx='10' fill='#555'/><rect x='70' y='200' width='40' height='110' rx='10' fill='#333' transform='rotate(-30 90 255)'/><rect x='130' y='190' width='40' height='110' rx='10' fill='#222' transform='rotate(25 150 245)'/><rect x='190' y='180' width='40' height='110' rx='10' fill='#444'/><rect x='100' y='80' width='40' height='110' rx='10' fill='#555' transform='rotate(10 120 135)'/><rect x='160' y='70' width='40' height='110' rx='10' fill='#333' transform='rotate(-15 180 125)'/></g><rect x='30' y='30' width='60' height='440' fill='#a0522d' stroke='#2a2320' stroke-width='6' transform='skewY(-8)'/></svg>",
-          "x": 0.7,
-          "y": 0.48,
-          "g": 0.42,
-          "bas": 14.92,
-          "animasyon": "pop",
-          "katman": "arka"
-        },
-        {
-          "svg": "<svg viewBox='0 0 60 150'><rect x='5' y='5' width='50' height='140' rx='16' fill='#2b2b2b' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#e63946'/><circle cx='20' cy='65' r='6' fill='#ddd'/><circle cx='40' cy='65' r='6' fill='#ddd'/><circle cx='20' cy='90' r='6' fill='#ddd'/><circle cx='40' cy='90' r='6' fill='#ddd'/></svg>",
-          "x": 0.55,
-          "y": 0.655,
-          "g": 0.06,
-          "bas": 16.18,
-          "animasyon": "pop"
-        },
-        {
-          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(70 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#444' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#3a86ff'/><circle cx='20' cy='70' r='6' fill='#ddd'/><circle cx='40' cy='70' r='6' fill='#ddd'/></g></svg>",
-          "x": 0.66,
-          "y": 0.64,
-          "g": 0.07,
-          "bas": 16.42,
-          "animasyon": "pop"
-        },
-        {
-          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(-40 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#333' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#e63946'/><circle cx='20' cy='70' r='6' fill='#ddd'/><circle cx='40' cy='70' r='6' fill='#ddd'/></g></svg>",
-          "x": 0.78,
-          "y": 0.655,
-          "g": 0.07,
-          "bas": 16.74,
-          "animasyon": "pop"
-        },
-        {
-          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(100 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#555' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#2a9d8f'/></g></svg>",
-          "x": 0.6,
-          "y": 0.62,
-          "g": 0.07,
-          "bas": 17.22,
-          "animasyon": "pop"
-        },
-        {
-          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(20 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#2b2b2b' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#f4a261'/></g></svg>",
-          "x": 0.86,
-          "y": 0.645,
-          "g": 0.07,
-          "bas": 17.88,
-          "animasyon": "pop"
-        }
-      ]
-    },
-    {
-      "id": "s6",
-      "bas": 19.7,
-      "bit": 22.06,
-      "gecis": "zoom",
-      "arkaplan": {
-        "tip": "oda",
-        "renkler": {
-          "duvar": "#5a5f8a",
-          "zemin": "#4a3f5c",
-          "vurgu": "#3d405b"
-        },
-        "ogeler": [
-          "pencere",
-          "gece"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.1,
-          1.2
-        ],
-        "odakX": [
-          0.5,
-          0.5
-        ],
-        "odakY": [
-          0.52,
-          0.52
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "dede",
-          "x": 0.3,
-          "y": 0.9,
-          "poz": "normal",
-          "ifade": "korkmus",
-          "aksiyonlar": [
-            {
-              "t": 19.8,
-              "tip": "titre",
-              "sure": 1.0
-            }
-          ]
-        },
-        {
-          "id": "nine",
-          "x": 0.72,
-          "y": 0.9,
-          "yon": "sol",
-          "poz": "isaret",
-          "ifade": "kizgin",
-          "aksiyonlar": [
-            {
-              "t": 19.7,
-              "tip": "buyu",
-              "sure": 0.4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "s7",
-      "bas": 22.06,
-      "bit": 26.454,
-      "gecis": "kesme",
-      "arkaplan": {
-        "tip": "duz",
-        "renkler": {
-          "renk1": "#ffd166",
-          "renk2": "#ef476f"
-        },
-        "ogeler": [
-          "isinlar"
-        ]
-      },
-      "kamera": {
-        "zoom": [
-          1.3,
-          1.45
-        ],
-        "odakX": [
-          0.5,
-          0.5
-        ],
-        "odakY": [
-          0.47,
-          0.46
-        ]
-      },
-      "oyuncular": [
-        {
-          "id": "dede",
-          "x": 0.5,
-          "y": 0.9,
-          "poz": "omuz_silk",
-          "ifade": "uzgun",
-          "pozlar": [
-            {
-              "t": 24.8,
-              "poz": "kollar_havada"
-            }
-          ],
-          "ifadeler": [
-            {
-              "t": 24.8,
-              "ifade": "mutlu"
-            }
-          ],
-          "aksiyonlar": [
-            {
-              "t": 25.16,
-              "tip": "zipla"
-            }
-          ]
-        }
-      ]
+     "svg": "<svg viewBox='0 0 20 100'><path d='M6 4 a6 6 0 1 1 8 6 L10 98' fill='none' stroke='#7a4e2d' stroke-width='5' stroke-linecap='round'/></svg>",
+     "x": -0.19,
+     "y": 0.17,
+     "g": 0.07,
+     "bas": 0,
+     "bit": 3.4,
+     "bagli": "dede",
+     "animasyon": "salla"
     }
-  ]
+   ]
+  },
+  {
+   "id": "s2",
+   "bas": 3.4,
+   "bit": 5.55,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.3,
+     1.45
+    ],
+    "odakX": [
+     0.5,
+     0.47
+    ],
+    "odakY": [
+     0.55,
+     0.5
+    ],
+    "sarsinti": [
+     {
+      "t": 4.44,
+      "sure": 0.4,
+      "guc": 12
+     }
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.42,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "kizgin",
+     "poz": "isaret",
+     "aksiyonlar": [
+      {
+       "t": 4.44,
+       "tip": "zipla"
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "saskin"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 3.4,
+     "bit": 5.55,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 20 100'><path d='M6 4 a6 6 0 1 1 8 6 L10 98' fill='none' stroke='#7a4e2d' stroke-width='5' stroke-linecap='round'/></svg>",
+     "x": -0.19,
+     "y": 0.17,
+     "g": 0.07,
+     "bas": 3.4,
+     "bit": 5.55,
+     "bagli": "dede",
+     "animasyon": "salla"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "bas": 5.55,
+   "bit": 7.75,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.3,
+     1.4
+    ],
+    "odakX": [
+     0.66,
+     0.68
+    ],
+    "odakY": [
+     0.55,
+     0.52
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.42,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli"
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli",
+     "poz": "dusun"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 5.55,
+     "bit": 7.75,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 60 100'><path d='M12 30 a18 18 0 1 1 28 14 c-8 6 -10 10 -10 20' fill='none' stroke='#2f5d8a' stroke-width='10' stroke-linecap='round'/><circle cx='30' cy='88' r='8' fill='#2f5d8a'/></svg>",
+     "x": 0.1,
+     "y": -0.14,
+     "g": 0.07,
+     "bas": 5.7,
+     "bit": 7.6,
+     "bagli": "nine",
+     "animasyon": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "bas": 7.75,
+   "bit": 10.2,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.35,
+     1.35
+    ],
+    "odakX": [
+     0.5,
+     0.45
+    ],
+    "odakY": [
+     0.55,
+     0.5
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.42,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "korkmus",
+     "poz": "omuz_silk",
+     "pozlar": [
+      {
+       "t": 8.96,
+       "poz": "isaret"
+      }
+     ],
+     "ifadeler": [
+      {
+       "t": 8.96,
+       "ifade": "kizgin"
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 7.75,
+     "bit": 10.2,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 20 100'><path d='M6 4 a6 6 0 1 1 8 6 L10 98' fill='none' stroke='#7a4e2d' stroke-width='5' stroke-linecap='round'/></svg>",
+     "x": -0.19,
+     "y": 0.17,
+     "g": 0.07,
+     "bas": 7.75,
+     "bit": 10.2,
+     "bagli": "dede",
+     "animasyon": "salla"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 60'><path d='M20 4 C4 28 4 52 20 54 C36 52 36 28 20 4Z' fill='#7fd1f5' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.14,
+     "y": -0.04,
+     "g": 0.05,
+     "bas": 7.9,
+     "bit": 8.9,
+     "bagli": "dede",
+     "animasyon": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "bas": 10.2,
+   "bit": 14.05,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "odakX": [
+     0.5,
+     0.62
+    ],
+    "odakY": [
+     0.55,
+     0.55
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.42,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "normal",
+     "hareketler": [
+      {
+       "t": 10.9,
+       "x": 0.12,
+       "sure": 0.7
+      }
+     ],
+     "cikis": {
+      "t": 11.37,
+      "yon": "sol"
+     }
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "normal",
+     "poz": "bel",
+     "ifadeler": [
+      {
+       "t": 11.97,
+       "ifade": "supheli"
+      },
+      {
+       "t": 12.71,
+       "ifade": "mutlu"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 10.2,
+     "bit": 14.05,
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "bas": 14.05,
+   "bit": 17.05,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.35,
+     1.4
+    ],
+    "odakX": [
+     0.66,
+     0.66
+    ],
+    "odakY": [
+     0.55,
+     0.52
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "kizgin",
+     "poz": "bel",
+     "aksiyonlar": [
+      {
+       "t": 16.16,
+       "tip": "zipla"
+      }
+     ],
+     "pozlar": [
+      {
+       "t": 15.5,
+       "poz": "isaret"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 14.05,
+     "bit": 17.05,
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "bas": 17.05,
+   "bit": 20.9,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.1,
+     1.15
+    ],
+    "odakX": [
+     0.5,
+     0.5
+    ],
+    "odakY": [
+     0.65,
+     0.65
+    ],
+    "sarsinti": [
+     {
+      "t": 19.48,
+      "sure": 0.6,
+      "guc": 10
+     }
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli",
+     "poz": "normal",
+     "pozlar": [
+      {
+       "t": 19.48,
+       "poz": "kollar_havada"
+      }
+     ],
+     "ifadeler": [
+      {
+       "t": 19.48,
+       "ifade": "saskin"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='24' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='104' y='24' width='72' height='352' rx='6' fill='#80512f' stroke='#2a2320' stroke-width='4'/><rect x='88' y='190' width='24' height='34' rx='6' fill='#c9ccd1' stroke='#2a2320' stroke-width='4'/><path d='M92 190 v-14 a8 8 0 0 1 16 0 v14' fill='none' stroke='#2a2320' stroke-width='5'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 17.05,
+     "bit": 18.08,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 18.08,
+     "bit": 20.9,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 19.48,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 19.6,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 19.72,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 19.84,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 19.96,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.080000000000002,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 20.2,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.32,
+     "bit": 20.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "bas": 20.9,
+   "bit": 23.35,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.25,
+     1.3
+    ],
+    "odakX": [
+     0.6,
+     0.6
+    ],
+    "odakY": [
+     0.65,
+     0.65
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "saskin",
+     "poz": "kollar_havada",
+     "aksiyonlar": [
+      {
+       "t": 20.95,
+       "tip": "zipla"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 20.9,
+     "bit": 23.35,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 20.9,
+     "bit": 23.35,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "bas": 23.35,
+   "bit": 26.9,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.3,
+     1.0
+    ],
+    "odakX": [
+     0.6,
+     0.5
+    ],
+    "odakY": [
+     0.65,
+     0.55
+    ],
+    "sarsinti": [
+     {
+      "t": 25.99,
+      "sure": 0.4,
+      "guc": 8
+     }
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "saskin",
+     "poz": "omuz_silk",
+     "ifadeler": [
+      {
+       "t": 25.99,
+       "ifade": "mutlu"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 23.35,
+     "bit": 26.9,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 23.35,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.35,
+     "y": 0.7,
+     "g": 0.07,
+     "bas": 24.83,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.5,
+     "y": 0.71,
+     "g": 0.07,
+     "bas": 25.29,
+     "bit": 26.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "bas": 26.9,
+   "bit": 28.9,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "odakX": [
+     0.5,
+     0.45
+    ],
+    "odakY": [
+     0.55,
+     0.55
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": -0.1,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "normal",
+     "hareketler": [
+      {
+       "t": 28.0,
+       "x": 0.46,
+       "sure": 0.7
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "mutlu",
+     "poz": "bel"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 26.9,
+     "bit": 28.9,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 26.9,
+     "bit": 28.9,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "bas": 28.9,
+   "bit": 30.4,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.3,
+     1.5
+    ],
+    "odakX": [
+     0.55,
+     0.52
+    ],
+    "odakY": [
+     0.55,
+     0.5
+    ],
+    "sarsinti": [
+     {
+      "t": 29.36,
+      "sure": 0.3,
+      "guc": 10
+     }
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.46,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "korkmus",
+     "poz": "kollar_havada",
+     "aksiyonlar": [
+      {
+       "t": 29.06,
+       "tip": "titre"
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli",
+     "poz": "bel"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 28.9,
+     "bit": 30.4,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='12' y='4' width='16' height='60' rx='8' fill='#e63946' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='86' r='10' fill='#e63946' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.13,
+     "y": -0.12,
+     "g": 0.05,
+     "bas": 29.0,
+     "bit": 30.4,
+     "bagli": "dede",
+     "animasyon": "pop"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 60'><path d='M20 4 C4 28 4 52 20 54 C36 52 36 28 20 4Z' fill='#7fd1f5' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": -0.14,
+     "y": -0.02,
+     "g": 0.05,
+     "bas": 29.4,
+     "bit": 30.4,
+     "bagli": "dede",
+     "animasyon": "pop"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 28.9,
+     "bit": 30.4,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "bas": 30.4,
+   "bit": 32.3,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.35,
+     1.4
+    ],
+    "odakX": [
+     0.66,
+     0.68
+    ],
+    "odakY": [
+     0.55,
+     0.52
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.46,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "korkmus",
+     "hareketler": [
+      {
+       "t": 31.0,
+       "x": 0.52,
+       "sure": 0.5
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "kizgin",
+     "poz": "isaret",
+     "aksiyonlar": [
+      {
+       "t": 31.5,
+       "tip": "zipla"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 30.4,
+     "bit": 32.3,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 30.4,
+     "bit": 32.3,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "bas": 32.3,
+   "bit": 35.2,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.35,
+     1.45
+    ],
+    "odakX": [
+     0.5,
+     0.5
+    ],
+    "odakY": [
+     0.55,
+     0.5
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.46,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "uzgun",
+     "poz": "omuz_silk",
+     "ifadeler": [
+      {
+       "t": 34.18,
+       "ifade": "mutlu"
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "supheli",
+     "poz": "bel"
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 32.3,
+     "bit": 35.2,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 60'><path d='M20 4 C4 28 4 52 20 54 C36 52 36 28 20 4Z' fill='#7fd1f5' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": -0.14,
+     "y": -0.02,
+     "g": 0.05,
+     "bas": 32.5,
+     "bit": 34.0,
+     "bagli": "dede",
+     "animasyon": "pop"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 32.3,
+     "bit": 35.2,
+     "animasyon": "pop",
+     "katman": "arka"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "bas": 35.2,
+   "bit": 37.95,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#f1e3c8",
+     "zemin": "#a9744a"
+    },
+    "ogeler": [
+     "pencere",
+     "tablo",
+     "saat",
+     "hali"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.3,
+     1.35
+    ],
+    "odakX": [
+     0.66,
+     0.66
+    ],
+    "odakY": [
+     0.55,
+     0.52
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.46,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "saskin"
+    },
+    {
+     "id": "nine",
+     "x": 0.74,
+     "y": 0.9,
+     "olcek": 0.9,
+     "yon": "sol",
+     "ifade": "mutlu",
+     "poz": "tut",
+     "pozlar": [
+      {
+       "t": 36.86,
+       "poz": "isaret"
+      }
+     ]
+    }
+   ],
+   "nesneler": [
+    {
+     "svg": "<svg viewBox='0 0 200 400'><rect x='8' y='8' width='184' height='384' rx='10' fill='#6b4226' stroke='#2a2320' stroke-width='6'/><rect x='22' y='22' width='156' height='356' fill='#1d1410'/><polygon points='22,22 70,40 70,360 22,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/><polygon points='178,22 140,40 140,360 178,378' fill='#80512f' stroke='#2a2320' stroke-width='4'/></svg>",
+     "x": 0.17,
+     "y": 0.5,
+     "g": 0.28,
+     "bas": 35.2,
+     "bit": 37.95,
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#3a3f4a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.1,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#c0392b' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.165,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.23,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#e0b030' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.29500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#555555' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.36,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#8a4fbf' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.42500000000000004,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f5d8a' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.49,
+     "y": 0.66,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#d9d9d9' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": 0.555,
+     "y": 0.675,
+     "g": 0.055,
+     "bas": 35.2,
+     "bit": 37.95,
+     "animasyon": "pop",
+     "katman": "arka"
+    },
+    {
+     "svg": "<svg viewBox='0 0 40 100'><rect x='5' y='2' width='30' height='96' rx='8' fill='#2f8f83' stroke='#2a2320' stroke-width='4'/><circle cx='20' cy='20' r='7' fill='#e63946'/><rect x='12' y='38' width='6' height='6' fill='#eee'/><rect x='22' y='38' width='6' height='6' fill='#eee'/><rect x='12' y='52' width='6' height='6' fill='#eee'/><rect x='22' y='52' width='6' height='6' fill='#eee'/></svg>",
+     "x": -0.16,
+     "y": 0.1,
+     "g": 0.05,
+     "bas": 36.86,
+     "bit": 37.95,
+     "bagli": "nine",
+     "animasyon": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "bas": 37.95,
+   "bit": 41.05,
+   "gecis": "kesme",
+   "arkaplan": {
+    "tip": "oda",
+    "renkler": {
+     "duvar": "#3b3350",
+     "zemin": "#5a4332"
+    },
+    "ogeler": [
+     "kanepe",
+     "lamba",
+     "gece"
+    ]
+   },
+   "kamera": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "odakX": [
+     0.5,
+     0.5
+    ],
+    "odakY": [
+     0.5,
+     0.52
+    ]
+   },
+   "oyuncular": [
+    {
+     "id": "dede",
+     "x": 0.38,
+     "y": 0.78,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "normal",
+     "ifadeler": [
+      {
+       "t": 39.38,
+       "ifade": "mutlu"
+      },
+      {
+       "t": 40.22,
+       "ifade": "saskin"
+      }
+     ]
+    },
+    {
+     "id": "nine",
+     "x": 0.66,
+     "y": 0.78,
+     "olcek": 0.9,
+     "yon": "sag",
+     "ifade": "mutlu",
+     "poz": "tut"
+    }
+   ],
+   "nesneler": []
+  }
+ ]
 }

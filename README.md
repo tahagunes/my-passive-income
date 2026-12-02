@@ -16,7 +16,18 @@ mkdir models\piper; cd models\piper; python -m piper.download_voices tr_TR-dfki-
 python tools/sfx_uret.py
 ```
 
-Gereken: Python 3.10+, Node.js 20+. Tüm araçlar ücretsizdir (Remotion, faster-whisper, Piper TTS).
+Klon ses için Chatterbox (ücretsiz, yerel, ayrı sanal ortam):
+
+```powershell
+python -m venv models/chatterbox-venv
+models\chatterbox-venv\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+models\chatterbox-venv\Scripts\python.exe -m pip install chatterbox-tts
+python tools/chatterbox_ses.py --referans kendi_kaydin.m4a --bas 9.3 --bit 19.2
+```
+
+Referans 6-12 sn, tek kişi, temiz ve cümle sınırında kesilmiş olmalı; `gizli/` altına yazılır (git'e gitmez).
+
+Gereken: Python 3.10+, Node.js 20+. Tüm araçlar ücretsizdir (Remotion, faster-whisper, Chatterbox, Piper TTS).
 
 ## Panel (önerilen)
 

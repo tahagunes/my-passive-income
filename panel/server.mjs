@@ -1,4 +1,4 @@
-// Ajan Ofisi paneli — yerel sunucu (sadece 127.0.0.1). Bağımlılık yok: node panel/server.mjs
+// Video Üretim Ofisi paneli — yerel sunucu (sadece 127.0.0.1). Bağımlılık yok: node panel/server.mjs
 // Ajanları Claude Code (claude -p) ile arka planda çalıştırır, akışı canlı olarak tarayıcıya aktarır.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -102,7 +102,7 @@ function hikayeOzeti(slug) {
   const var_ = (f) => fs.existsSync(path.join(d, f));
   const panel = okuJson(path.join(d, 'panel.json'), {});
   const sesler = fs.existsSync(path.join(d, '02_ses')) ? fs.readdirSync(path.join(d, '02_ses')).filter((f) => f.startsWith('kayit.')) : [];
-  const sesKaynak = var_('02_ses/elevenlabs.json') ? 'elevenlabs' : var_('02_ses/test_sesi.txt') ? 'piper' : sesler.length ? 'kayit' : null;
+  const sesKaynak = var_('02_ses/chatterbox.json') ? 'chatterbox' : var_('02_ses/elevenlabs.json') ? 'elevenlabs' : var_('02_ses/test_sesi.txt') ? 'piper' : sesler.length ? 'kayit' : null;
   const paketler = Object.fromEntries(PLATFORMLAR.map((p) => [p, okuJson(path.join(d, 'yayin', p, 'paket.json'), null)]));
   const a = {
     senaryo: var_('01_senaryo.md'),
@@ -199,12 +199,18 @@ function isBitti(is, basarili, ozet) {
 const IZINLI_ARACLAR = [
   'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Task', 'WebFetch',
   'Bash(python tools/*)',
+  'Bash(python hikayeler/*)',
   'Bash(animator/node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe *)',
 ];
+// Alt ajanlar şefin önsözünü görmez: şef bu kuralı her Task isteminin başına koyar.
+const AJAN_KOMUT_KURALI = (slug) =>
+  `KOMUT KURALI (panel izinleri): Bash'te yalnızca TEK komut çalıştır, biçim 'python tools/<araç>.py ...' ya da 'python hikayeler/${slug || '<slug>'}/_gecici/<betik>.py'. ` +
+  `cd, &&, ;, |, heredoc, 'python -', 'python -c', sed, ls, cat ve proje dışı (Temp/scratchpad) yollar REDDEDİLİR. Dosya okumak/aramak için Read/Glob/Grep, yazmak için Write/Edit kullan. ` +
+  `Yardımcı betik gerekiyorsa Write ile hikayeler/${slug || '<slug>'}/_gecici/ altına yaz ve yukarıdaki biçimde çalıştır; tools/ klasörüne betik YAZMA.`;
 const PANEL_ONSOZ = (slug) =>
   `PANEL MODU: Kullanıcı seninle web panelinden konuşuyor. Ona soru sorma, onay bekleme; sadece istenen adımı yap ve CLAUDE.md'deki akış ile ders kurallarına uy. ` +
   (slug ? `Hikaye: ${slug} (klasör hikayeler/${slug}/). ` : 'Belirli bir hikaye yok. ') +
-  `Ajanları Task aracıyla çağır; Task'ı ASLA run_in_background ile çağırma (arka plandaki ajanlar araç izni alamaz). Birbirinden bağımsız ajanları aynı mesajda birden çok Task ile paralel çağırabilirsin. Bash komutlarını tek başına ve yalnızca 'python tools/<araç>.py ...' biçiminde yaz: cd, &&, ;, |, sleep kullanma (izin verilmez). İş bitince kullanıcıya 2-4 cümlelik Türkçe özet yaz; bir sonraki adımda kullanıcının panelden ne yapması gerektiğini söyle.\n\n`;
+  `Ajanları Task aracıyla çağır; Task'ı ASLA run_in_background ile çağırma (arka plandaki ajanlar araç izni alamaz). Birbirinden bağımsız ajanları aynı mesajda birden çok Task ile paralel çağırabilirsin. Her Task isteminin EN BAŞINA şu paragrafı aynen koy (alt ajanlar bu önsözü görmez): «${AJAN_KOMUT_KURALI(slug)}» Bu kural senin için de geçerli. İş bitince kullanıcıya 2-4 cümlelik Türkçe özet yaz; bir sonraki adımda kullanıcının panelden ne yapması gerektiğini söyle.\n\n`;
 
 function etkinlikMetni(ad, girdi) {
   const dosya = (p) => (p ? path.basename(String(p)) : '');
@@ -491,9 +497,11 @@ function islem(slug, tip, g) {
       const p = okuJson(panelP, {});
       p.senaryoOnay = new Date().toISOString();
       yazJson(panelP, p);
-      return cl('Karakterler tasarlanıyor', 'Kullanıcı senaryoyu onayladı. karakter-tasarimci ajanını çalıştır (ElevenLabs için her karaktere `elevenlabs` ses ayarı da ver). Bitince dur.');
+      return cl('Karakterler tasarlanıyor', 'Kullanıcı senaryoyu onayladı. karakter-tasarimci ajanını çalıştır (seslendirme Chatterbox ile kullanıcının klon sesiyle yapılacak; her karaktere `chatterbox` ses ayarı ver). Bitince dur.');
     }
     case 'ses':
+      if (g.kaynak === 'chatterbox' && g.yenile) return py('ses', `Chatterbox: "${String(g.yenile).slice(0, 40)}" geçen cümle tekrar üretiliyor`, 'tools/chatterbox_ses.py', slug, '--yenile', String(g.yenile));
+      if (g.kaynak === 'chatterbox') return py('ses', 'Chatterbox ile seslendiriliyor (senin sesin)', 'tools/chatterbox_ses.py', slug);
       if (g.kaynak === 'elevenlabs') return py('ses', 'ElevenLabs ile seslendiriliyor', 'tools/elevenlabs_ses.py', slug);
       if (g.kaynak === 'piper') return py('ses', 'Piper test sesi üretiliyor', 'tools/test_sesi.py', slug);
       throw new Error('bilinmeyen ses kaynağı');
@@ -591,6 +599,7 @@ const sunucu = http.createServer(async (req, res) => {
     if (yol === '/api/ayarlar') {
       const var_ = (k) => Boolean(ENV[k]);
       return json(res, 200, {
+        chatterbox: fs.existsSync(path.join(KOK, ENV.CHATTERBOX_PYTHON || 'models/chatterbox-venv/Scripts/python.exe')) && fs.existsSync(path.join(KOK, ENV.CHATTERBOX_REF || 'gizli/chatterbox_ref.wav')),
         elevenlabs: var_('ELEVENLABS_API_KEY') && var_('ELEVENLABS_VOICE_ID'),
         youtube: fs.existsSync(path.join(KOK, ENV.YOUTUBE_CLIENT_SECRET_FILE || 'gizli/youtube_client_secret.json')),
         instagram: var_('INSTAGRAM_ACCESS_TOKEN') && var_('INSTAGRAM_USER_ID'),
@@ -662,7 +671,7 @@ const sunucu = http.createServer(async (req, res) => {
       const uz = (path.extname(u.searchParams.get('ad') || '.wav').toLowerCase().match(/^\.(wav|mp3|m4a|ogg|webm|flac|aac)$/) || ['.wav'])[0];
       const veri = await govde(req, 300e6);
       fs.mkdirSync(d, {recursive: true});
-      for (const f of fs.readdirSync(d)) if (f.startsWith('kayit.') || f === 'elevenlabs.json' || f === 'test_sesi.txt') fs.rmSync(path.join(d, f));
+      for (const f of fs.readdirSync(d)) if (f.startsWith('kayit.') || f === 'elevenlabs.json' || f === 'chatterbox.json' || f === 'test_sesi.txt') fs.rmSync(path.join(d, f));
       fs.writeFileSync(path.join(d, 'kayit' + uz), veri);
       yayinla('hikaye', hikayeOzeti(m[1]));
       return json(res, 200, {ok: true, boyut: veri.length});
@@ -676,4 +685,4 @@ const sunucu = http.createServer(async (req, res) => {
     return json(res, 500, {hata: String(e.message || e)});
   }
 });
-sunucu.listen(PORT, '127.0.0.1', () => console.log(`Ajan Ofisi paneli: http://127.0.0.1:${PORT}`));
+sunucu.listen(PORT, '127.0.0.1', () => console.log(`Video Üretim Ofisi paneli: http://127.0.0.1:${PORT}`));

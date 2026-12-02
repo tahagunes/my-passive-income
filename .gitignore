@@ -13,4 +13,9 @@ hikayeler/*/02_ses/elevenlabs_onbellek/
 gizli/
 hikayeler/*/panel_kayit.jsonl
 hikayeler/*/panel.json
+hikayeler/*/_gecici/
 hikayeler/*/yayin/*/kapak_props.json
+# kullanıcının ses örnekleri (kişisel)
+/*.m4a
+/*.wav
+/*.mp3

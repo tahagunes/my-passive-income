@@ -6,6 +6,14 @@ Koordinatlar 0..1 arası oranlardır: `x` = soldan sağa, `y` = yukarıdan aşa�
 
 ---
 
+## 01_okunus.json  (senarist yazar, isteğe bağlı)
+Senaryodaki marka/yabancı adların Türkçe okunuşu. Senaryo ve altyazıda yazılı hali kalır; seslendirmeye okunuş gider.
+Genel sözlük `kutuphane/okunus.json` (aynı biçim); hikayedeki girdi genelden önceliklidir. Büyük/küçük harf duyarsız, çok kelimeli ad olabilir, ek alırsa (`Nike'ın`) ek korunur.
+```json
+{ "Nike": "nayk", "Burger King": "börgır king" }
+```
+Rakamlar (`147`, `1.500`, `3,5`, `%50`, `14:30`) sözlüğe gerek olmadan yazıyla okunur. Kontrol: `python tools/okunus.py <slug>`.
+
 ## 04_karakterler.json  (karakter-tasarimci yazar)
 
 ```json
@@ -52,6 +60,7 @@ Koordinatlar 0..1 arası oranlardır: `x` = soldan sağa, `y` = yukarıdan aşa�
 | `vucut` | normal, sisman, zayif, cocuk (cocuk otomatik %80 boyut) |
 | `ses.perde` | test sesinde perde: 0.8 (kalın) … 1.25 (ince/çocuk). Sadece Piper test sesi için. |
 | `ses.hiz` | 0.85 … 1.2 |
+| `chatterbox` | (ops., varsayılan seslendirme) Chatterbox ayarı: `exaggeration` 0.25–1.0 (vars. 0.5; yüksek = daha duygulu/abartılı), `cfg_weight` 0.2–0.7 (vars. 0.5; düşük = daha yavaş ve vurgulu), `temperature` 0.5–1.0 (vars. 0.8), `hiz` 0.8–1.2 (vars. 1.0, sonradan uygulanır). Klon referansı `.env` → `CHATTERBOX_REF` (vars. `gizli/chatterbox_ref.wav`). |
 | `elevenlabs` | (ops.) ElevenLabs ses ayarı: `stability` 0–1 (düşük = daha duygulu/değişken), `similarity_boost` 0–1 (vars. 0.8), `style` 0–1 (abartı), `speed` 0.7–1.2. Ses kimliği `.env` → `ELEVENLABS_VOICE_ID`; karakterler aynı klon sesi bu ayarlarla ayrışır. |
 | `ekSvg` | Opsiyonel ek çizim (SVG içeriği, `<svg>` etiketi olmadan). Karakter koordinatları: genişlik 500, yükseklik 1000, kafa merkezi (250,260) yarıçap 165, gövde y=440..770, ayak y≈1000. Örn. yara bandı, kolye, papyon. |
 

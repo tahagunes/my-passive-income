@@ -1,74 +1,44 @@
 {
   "ajanlar": {
-    "orkestra": {
-      "durum": "calisiyor",
-      "not": "hikaye oluşturuldu",
-      "zaman": "2026-12-02T14:54:39"
+    "senarist": {
+      "durum": "bitti",
+      "not": "senaryo hazır, onay bekliyor",
+      "zaman": "2026-12-02T21:36:13"
+    },
+    "karakter-tasarimci": {
+      "durum": "bitti",
+      "not": "3 karakter",
+      "zaman": "2026-12-02T21:37:11"
     },
     "ses": {
       "durum": "bitti",
-      "not": "test sesi 26.5 sn",
-      "zaman": "2026-12-02T14:55:00"
+      "not": "Chatterbox sesi 41.0 sn (19 yeni cümle)",
+      "zaman": "2026-12-02T21:52:13"
     },
     "hizalayici": {
       "durum": "bitti",
-      "not": "53 kelime, eşleşme %100, süre 26.5 sn",
-      "zaman": "2026-12-02T15:24:54"
+      "not": "92 kelime, eslesme %96, 41.0 sn",
+      "zaman": "2026-12-02T21:57:31"
+    },
+    "yonetmen": {
+      "durum": "bitti",
+      "not": "15 sahne",
+      "zaman": "2026-12-02T22:02:17"
     },
     "montajci": {
       "durum": "bitti",
-      "not": "render: test-dolap.mp4",
-      "zaman": "2026-12-02T15:16:59"
+      "not": "render tamam: 41.09 sn, 1080x1920, kalite kontrol yapildi",
+      "zaman": "2026-12-02T22:06:31"
     },
-    "yt-seo": {
+    "efektci": {
       "durum": "bitti",
-      "not": "5 baslik adayi, arama ifadeleri seo.json icinde",
-      "zaman": "2026-12-02T15:38:02"
-    },
-    "ig-seo": {
-      "durum": "bitti",
-      "not": "SEO hazır: 5 başlık adayı, 6 arama ifadesi, 8 hashtag",
-      "zaman": "2026-12-02T15:38:36"
-    },
-    "tt-seo": {
-      "durum": "bitti",
-      "not": "Arama ifadeleri Google önerileriyle doğrulandı; 5 başlık adayı hazır",
-      "zaman": "2026-12-02T15:38:46"
-    },
-    "yt-aciklama": {
-      "durum": "bitti",
-      "not": "metinler hazır",
-      "zaman": "2026-12-02T15:38:29"
-    },
-    "ig-aciklama": {
-      "durum": "bitti",
-      "not": "metinler hazır",
-      "zaman": "2026-12-02T15:39:04"
-    },
-    "tt-aciklama": {
-      "durum": "bitti",
-      "not": "metinler hazır",
-      "zaman": "2026-12-02T15:39:05"
-    },
-    "yt-yayinci": {
-      "durum": "bitti",
-      "not": "paket hazır, kullanıcı onayı bekliyor",
-      "zaman": "2026-12-02T15:39:31"
-    },
-    "ig-yayinci": {
-      "durum": "bitti",
-      "not": "paket hazır, kullanıcı onayı bekliyor",
-      "zaman": "2026-12-02T15:40:11"
-    },
-    "tt-yayinci": {
-      "durum": "bitti",
-      "not": "paket hazır, kullanıcı onayı bekliyor",
-      "zaman": "2026-12-02T15:40:32"
+      "not": "15 efekt",
+      "zaman": "2026-12-02T22:03:06"
     }
   },
   "son": {
-    "ajan": "tt-yayinci",
+    "ajan": "montajci",
     "durum": "bitti",
-    "zaman": "2026-12-02T15:40:32"
+    "zaman": "2026-12-02T22:06:31"
   }
 }

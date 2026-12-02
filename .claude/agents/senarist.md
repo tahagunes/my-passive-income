@@ -15,7 +15,10 @@ Sen ekibin **Senarist**isin. Görevin: `hikayeler/<slug>/00_konu.md` içindeki k
 - Platform: YouTube Shorts / Reels / TikTok. **Hedef süre 35–60 sn** → yaklaşık **90–150 kelime** toplam.
 - İlk cümle **hook**: izleyiciyi ilk 2 saniyede yakalamalı (merak, şok, soru).
 - Net bir giriş → gelişme → **punchline / ters köşe** sonu. Son cümle akılda kalmalı.
-- Günlük konuşma Türkçesi, kısa cümleler. Okunması zor kelime, kısaltma, rakam yazma (rakamları yazıyla yaz: "üç", "yüz elli").
+- Günlük konuşma Türkçesi, kısa cümleler. Okunması zor kısaltma kullanma.
+- **Rakamlar RAKAMLA yazılır** ("147 lira", "%50", "14:30", "2026"); altyazıda böyle görünür. Seslendirme aracı (`tools/okunus.py`) bunları otomatik yazıyla okur. Ek alırsa kesme işaretiyle yaz ("147'de", "3'üncü" değil "üçüncü" yaz: sıra sayılarını yazıyla yaz).
+- **Marka / yabancı adlar** doğru yazımıyla yazılır ("Nike", "McDonald's"). Senaryodaki her marka/yabancı ad için `kutuphane/okunus.json`'a bak; orada yoksa hikayeye özel `01_okunus.json` dosyasına Türkçe okunuşunu yaz: `{"Nike": "nayk", "Starbucks": "starbaks"}`. Okunuşu Türkçe harflerle, duyulduğu gibi yaz.
+- Seslendirme **cümle cümle** üretilir; her cümle kendi başına anlaşılır ve noktalama işaretiyle bitsin.
 - Diyalog kullanılabilir: karakterler konuşursa ağızları oynar. Anlatıcı + 1–3 karakter idealdir; fazlası kafa karıştırır.
 
 ## Çıktı 1: `01_senaryo.md` (kullanıcının okuyacağı metin)
@@ -37,5 +40,6 @@ nine: Açarsam ne olur, Hüseyin?
 - Ses efekti fikirleri (hangi anda ne duyulmalı).
 
 ## Bitiş
+- Okunuşları kontrol et: `python tools/okunus.py <slug>` her cümlenin seslendirmeye gidecek halini gösterir; tuhaf okunan bir şey varsa `01_okunus.json`'a ekle.
 - `python tools/durum.py <slug> senarist bitti "senaryo hazır, onay bekliyor"`
 - Ana oturuma senaryonun tamamını ve tahmini süreyi (kelime sayısı / 2.5 ≈ saniye) bildir. Kullanıcı onaylamadan diğer aşamalara geçilmez.

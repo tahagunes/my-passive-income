@@ -20,7 +20,8 @@ Sen ekibin **Karakter Tasarımcısı**sın. Her hikaye için karakterleri sıfı
 - Yaş ipuçları: yaşlılar → kel_yan/beyaz saç, sakal, takke/başörtüsü, gözlük, cuppe. Çocuk → `vucut: cocuk`, kivircik/diken saç.
 - Şemada olmayan bir aksesuar gerekiyorsa `ekSvg` ile çiz (koordinatlar şemada).
 - `ses.perde` / `ses.hiz`: sadece test sesi için. Karakterler arasında belirgin fark ver (ör. dede 0.88, nine 1.12, çocuk 1.22).
-- `elevenlabs`: tüm karakterler kullanıcının klon sesiyle konuşur; karakterler bu ayarlarla ayrışır (bkz. `docs/sema.md`). Ör. dede `{"speed": 0.9, "stability": 0.6}`, heyecanlı çocuk `{"speed": 1.1, "style": 0.4, "stability": 0.35}`, anlatıcı `{"stability": 0.55}`.
+- `chatterbox` (VARSAYILAN seslendirme): tüm karakterler kullanıcının klon sesiyle konuşur; karakterler bu ayarlarla ayrışır (bkz. `docs/sema.md`). Ör. anlatıcı `{"exaggeration": 0.45, "cfg_weight": 0.5}`, sakin dede `{"exaggeration": 0.35, "hiz": 0.92}`, heyecanlı nine `{"exaggeration": 0.75, "cfg_weight": 0.35, "hiz": 1.05}`, çocuk `{"exaggeration": 0.8, "cfg_weight": 0.3, "hiz": 1.1}`.
+- `elevenlabs` (yedek, ücretli): tüm karakterler kullanıcının klon sesiyle konuşur; karakterler bu ayarlarla ayrışır (bkz. `docs/sema.md`). Ör. dede `{"speed": 0.9, "stability": 0.6}`, heyecanlı çocuk `{"speed": 1.1, "style": 0.4, "stability": 0.35}`, anlatıcı `{"stability": 0.55}`.
 
 ## Kontrol (zorunlu)
 1. `python tools/karakter_onizle.py <slug>` → `04_karakterler.png`

@@ -14,6 +14,7 @@ import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
 from ortak import PIPER_SES, durum, hikaye_dir, oku_json, senaryo_satirlari
+from okunus import okunus, sozluk
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
@@ -44,17 +45,18 @@ def sentezle(metin: str, perde: float, hiz: float) -> np.ndarray:
 
 
 parcalar = [np.zeros(int(sr * 0.3), dtype=np.float32)]
+sz = sozluk(slug)
 for s in satirlar:
     k = karakterler.get(s["konusan"], {})
     v = k.get("ses", {}) if isinstance(k, dict) else {}
-    parcalar.append(sentezle(s["metin"], float(v.get("perde", 1.0)), float(v.get("hiz", 1.0))))
+    parcalar.append(sentezle(okunus(s["metin"], sz=sz), float(v.get("perde", 1.0)), float(v.get("hiz", 1.0))))
     parcalar.append(np.zeros(int(sr * ARA), dtype=np.float32))
 x = np.concatenate(parcalar)
 x = np.clip(x, -32768, 32767).astype(np.int16)
 
 cikti = d / "02_ses" / "kayit.wav"
 cikti.parent.mkdir(exist_ok=True)
-for eski in list(cikti.parent.glob("kayit.*")) + [cikti.parent / "elevenlabs.json"]:
+for eski in list(cikti.parent.glob("kayit.*")) + [cikti.parent / "elevenlabs.json", cikti.parent / "chatterbox.json"]:
     eski.unlink(missing_ok=True)  # başka kaynaktan kalan kayıt/zamanlama karışmasın
 with wave.open(str(cikti), "wb") as w:
     w.setnchannels(1)

@@ -3,63 +3,91 @@
     "anlatici": {
       "ad": "Anlatıcı",
       "gorunmez": true,
-      "ten": "#000",
+      "ten": "#000000",
       "ses": {
         "perde": 1.0,
-        "hiz": 1.05
+        "hiz": 1.0
+      },
+      "chatterbox": {
+        "exaggeration": 0.45,
+        "cfg_weight": 0.5
       }
     },
     "dede": {
-      "ad": "Hüseyin Dede",
-      "ten": "#eebc94",
+      "ad": "Dede Hüseyin",
+      "ten": "#e8b48c",
       "kafa": "yuvarlak",
       "sac": {
         "stil": "kel_yan",
-        "renk": "#d6d6d6"
+        "renk": "#b8bcc2"
       },
       "goz": "buyuk",
       "kas": "kalin",
       "burun": "buyuk",
       "biyik": "biyik",
       "sakal": "yok",
-      "sakalRenk": "#e8e8e8",
       "gozluk": "kare",
       "allik": true,
-      "kiyafet": {
-        "tip": "hirka",
-        "renk": "#8d6e63",
-        "renk2": "#f4e9d8"
+      "sapka": {
+        "tip": "yok",
+        "renk": "#000000"
       },
-      "pantolon": "#4a4e69",
-      "ayakkabi": "#3b2a20",
-      "vucut": "normal",
+      "kiyafet": {
+        "tip": "onluk",
+        "renk": "#2f5d8a",
+        "renk2": "#c0392b"
+      },
+      "pantolon": "#4a3b32",
+      "ayakkabi": "#2a2320",
+      "vucut": "sisman",
       "ses": {
-        "perde": 0.86,
-        "hiz": 0.95
-      }
+        "perde": 0.88,
+        "hiz": 0.92
+      },
+      "chatterbox": {
+        "exaggeration": 0.4,
+        "cfg_weight": 0.5,
+        "hiz": 0.92
+      },
+      "ekSvg": ""
     },
     "nine": {
       "ad": "Nine",
-      "ten": "#f2c6a0",
+      "ten": "#f0c19c",
+      "kafa": "oval",
+      "sac": {
+        "stil": "topuz",
+        "renk": "#f2f2f2"
+      },
       "goz": "buyuk",
       "kas": "ince",
-      "burun": "yuvarlak",
+      "burun": "kucuk",
+      "biyik": "yok",
+      "sakal": "yok",
       "gozluk": "yuvarlak",
       "allik": true,
       "sapka": {
-        "tip": "basortusu",
-        "renk": "#5b6fa8"
+        "tip": "yok",
+        "renk": "#000000"
       },
       "kiyafet": {
-        "tip": "cuppe",
-        "renk": "#6a4c93",
-        "renk2": "#e9c46a"
+        "tip": "hirka",
+        "renk": "#e07aa0",
+        "renk2": "#fff3c4"
       },
-      "vucut": "sisman",
+      "pantolon": "#6b4a8c",
+      "ayakkabi": "#3b2a20",
+      "vucut": "normal",
       "ses": {
-        "perde": 1.14,
+        "perde": 1.12,
         "hiz": 1.05
-      }
+      },
+      "chatterbox": {
+        "exaggeration": 0.7,
+        "cfg_weight": 0.35,
+        "hiz": 1.05
+      },
+      "ekSvg": ""
     }
   },
   "ifade": "normal",

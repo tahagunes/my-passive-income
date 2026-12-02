@@ -153,7 +153,7 @@ for s, govde, anahtar, var in isler:
 
 x = np.clip(np.concatenate(parcalar), -32768, 32767).astype(np.int16)
 ses_dir = d / "02_ses"
-for eski in list(ses_dir.glob("kayit.*")) + [ses_dir / "test_sesi.txt"]:
+for eski in list(ses_dir.glob("kayit.*")) + [ses_dir / "test_sesi.txt", ses_dir / "chatterbox.json"]:
     eski.unlink(missing_ok=True)
 with wave.open(str(ses_dir / "kayit.wav"), "wb") as w:
     w.setnchannels(1)

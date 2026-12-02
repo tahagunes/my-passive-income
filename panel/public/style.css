@@ -81,7 +81,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
 .yeni-rozet { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--vurgu2); color: #fff; margin-left: 6px; font-weight: 700; }
 /* ofis svg */
 .cam { fill: #cfeaf3; fill-opacity: .45; stroke: #2a2320; stroke-width: 1; }
-.bina-yazi { font: 900 22px "Segoe UI", sans-serif; fill: #8a7656; letter-spacing: 4px; }
+.bina-yazi { font: 900 20px "Segoe UI", sans-serif; fill: #f5c518; letter-spacing: 3px; }
 .koridor-yazi { font: 800 12px "Segoe UI", sans-serif; fill: #fff3e4; letter-spacing: 2px; }
 .balon circle { animation: nokta 1s ease-in-out infinite; }
 .balon .n1 { animation-delay: .15s; }

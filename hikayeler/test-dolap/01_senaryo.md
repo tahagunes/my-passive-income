@@ -1,9 +1,15 @@
 # Dedenin Dolabı
 
-anlatici: Dedemin otuz yıldır kimseye açtırmadığı bir dolabı vardı.
-dede: O dolaba kimse dokunmayacak, anlaşıldı mı?
-anlatici: Ama bir gece, dedem uyurken ninem dayanamadı.
-nine: Otuz yıldır merak ediyorum, bu gece açılıyor!
-anlatici: Kapağı yavaşça açtı ve içinden tam yüz kırk yedi tane televizyon kumandası döküldü.
-nine: Hüseyin! Kumandalar burada mıydı?
-dede: Sen hep kanalı değiştiriyordun hanım, ben de saklıyordum!
+anlatici: Dedemin dolabını kimse açamazdı, tam 40 yıl boyunca.
+dede: O dolaba kimse dokunmayacak!
+nine: İçinde ne var, Hüseyin?
+dede: Hiçbir şey yok. Sen karışma.
+anlatici: Bir gün dede çarşıya çıktı. Nine de o anı bekliyordu.
+nine: 50 yıllık evliyiz, bir dolap mı beni durduracak?
+anlatici: Kapı gıcırdayarak açıldı. Ve içeriden kumandalar yağdı.
+nine: Hüseyin! Bütün kumandalar burada!
+anlatici: 40 yılda kaybolan ne kadar kumanda varsa hepsi oradaydı.
+anlatici: Tam o sırada dede kapıdan girdi. Yüzü bembeyaz oldu.
+nine: Biz 40 yıldır kumanda arıyoruz!
+dede: Bulunca kanalı değiştirirsin diye saklıyordum.
+anlatici: Nine sakince en yeni kumandayı aldı. O akşam dede hayatında ilk kez dizi izledi.

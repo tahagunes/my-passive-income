@@ -15,6 +15,7 @@ import wave
 
 import numpy as np
 
+from okunus import sozluk, tokenlar
 from ortak import FFMPEG, FPS, calistir, durum, hikaye_dir, normallestir, oku_json, senaryo_satirlari, yaz_json
 
 ap = argparse.ArgumentParser()
@@ -53,44 +54,90 @@ else:
     durum(a.slug, "hizalayici", "calisiyor", f"whisper ({a.model}) çalışıyor")
     from faster_whisper import WhisperModel  # noqa: E402
 
-    ipucu = " ".join(s["metin"] for s in satirlar)[:800]
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(ses_wav), language="tr", word_timestamps=True, initial_prompt=ipucu, vad_filter=True)
     wk = []
-    for s in segs:
-        for w in s.words or []:
-            wk.append({"k": w.word.strip(), "bas": float(w.start), "bit": float(w.end)})
+    cb_p = d / "02_ses" / "chatterbox.json"
+    cb = oku_json(cb_p) if cb_p.exists() and kayit.name == "kayit.wav" else None
+    if cb and [s["metin"] for s in cb["satirlar"]] == [s["metin"] for s in satirlar]:
+        # Satır sınırları biliniyor (Chatterbox): her satırı ayrı çöz. Uzun dosyada whisper
+        # bağlamı kayıp uydurabiliyor; satır satır hem sağlam hem daha hassas.
+        from faster_whisper.audio import decode_audio
+
+        x16 = decode_audio(str(ses_wav), sampling_rate=16000)
+        for s in cb["satirlar"]:
+            b0 = max(0.0, s["bas"] - 0.1)
+            parca = x16[int(b0 * 16000): int((s["bit"] + 0.1) * 16000)]
+            segs, _ = model.transcribe(parca, language="tr", word_timestamps=True, initial_prompt=s["metin"])
+            for g in segs:
+                for w in g.words or []:
+                    wk.append({"k": w.word.strip(), "bas": b0 + float(w.start), "bit": b0 + float(w.end)})
+    else:
+        ipucu = " ".join(s["metin"] for s in satirlar)[:800]
+        segs, _ = model.transcribe(str(ses_wav), language="tr", word_timestamps=True, initial_prompt=ipucu, vad_filter=True)
+        for g in segs:
+            for w in g.words or []:
+                wk.append({"k": w.word.strip(), "bas": float(w.start), "bit": float(w.end)})
 yaz_json(d / "03_whisper.json", {"kaynak": "elevenlabs" if el else "whisper", "kelimeler": wk})
 
 # ---- 3) senaryo kelimelerini whisper kelimeleriyle eşle ----
-sk = []  # senaryo kelimeleri
+# İki taraf da OKUNUŞ biçiminde eşlenir ("147" ~ "yüz kırk yedi", "Nike" ~ "nayk");
+# zamanlar sonra yazılı kelimelere geri taşınır (altyazı senaryodaki yazımla kalır).
+sz = sozluk(a.slug)
+sk = []  # senaryo kelimeleri (yazılı)
+alt = []  # okunuş alt-kelimeleri: (normal biçim, sk indeksi)
 for si, s in enumerate(satirlar):
-    for k in s["metin"].split():
-        if normallestir(k):
-            sk.append({"k": k, "satir": si, "bas": None, "bit": None})
+    for yazili, ok in tokenlar(s["metin"], sz=sz):
+        parcalar = [normallestir(p) for p in ok.split() if normallestir(p)]
+        if normallestir(yazili) or parcalar:
+            sk.append({"k": yazili, "satir": si, "bas": None, "bit": None})
+            alt += [(p, len(sk) - 1) for p in parcalar]
         elif sk and sk[-1]["satir"] == si:
-            sk[-1]["k"] += " " + k  # tek başına noktalama vb. önceki kelimeye eklenir
+            sk[-1]["k"] += " " + yazili  # tek başına noktalama vb. önceki kelimeye eklenir
 
-A = [normallestir(k["k"]) for k in sk]
-B = [normallestir(k["k"]) for k in wk]
+wk_alt = []  # whisper kelimeleri de okunuşa çevrilir ("147" yazdıysa)
+for w in wk:
+    ps = [normallestir(p) for _, o in tokenlar(w["k"], sz=sz) for p in o.split() if normallestir(p)] or [normallestir(w["k"])]
+    dt = (w["bit"] - w["bas"]) / len(ps)
+    wk_alt += [{"k": p, "bas": w["bas"] + n * dt, "bit": w["bas"] + (n + 1) * dt} for n, p in enumerate(ps)]
+
+A = [p for p, _ in alt]
+B = [w["k"] for w in wk_alt]
+at = [{"bas": None, "bit": None} for _ in alt]  # alt-kelime zamanları
 sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
 eslesen = 0
 for op, i1, i2, j1, j2 in sm.get_opcodes():
     if op == "equal":
         for o in range(i2 - i1):
-            sk[i1 + o]["bas"] = wk[j1 + o]["bas"]
-            sk[i1 + o]["bit"] = wk[j1 + o]["bit"]
-            eslesen += 1
+            at[i1 + o]["bas"] = wk_alt[j1 + o]["bas"]
+            at[i1 + o]["bit"] = wk_alt[j1 + o]["bit"]
     elif op == "replace" and j2 > j1:
         # farklı yazılmış ama aynı bölge: whisper aralığını senaryo kelimelerine harf uzunluğuna göre dağıt
-        t0, t1 = wk[j1]["bas"], wk[j2 - 1]["bit"]
+        t0, t1 = wk_alt[j1]["bas"], wk_alt[j2 - 1]["bit"]
         uz = [max(1, len(A[i])) for i in range(i1, i2)]
         top = sum(uz)
         t = t0
         for n, i in enumerate(range(i1, i2)):
             dt = (t1 - t0) * uz[n] / top
-            sk[i]["bas"], sk[i]["bit"] = t, t + dt
+            at[i]["bas"], at[i]["bit"] = t, t + dt
             t += dt
+
+# alt-kelimelerden yazılı kelimelere: ilk alt-kelimenin başı, sonuncunun sonu.
+# Bir yazılı kelime, tüm alt-kelimeleri birebir eşleştiyse "eşleşti" sayılır.
+esit = set()
+for op, i1, i2, _, _ in sm.get_opcodes():
+    if op == "equal":
+        esit.update(range(i1, i2))
+for n, (_, ki) in enumerate(alt):
+    if at[n]["bas"] is None:
+        continue
+    k = sk[ki]
+    k["bas"] = at[n]["bas"] if k["bas"] is None else min(k["bas"], at[n]["bas"])
+    k["bit"] = at[n]["bit"] if k["bit"] is None else max(k["bit"], at[n]["bit"])
+for ki in range(len(sk)):
+    idx = [n for n, (_, k) in enumerate(alt) if k == ki]
+    if idx and all(n in esit for n in idx):
+        eslesen += 1
+A = [normallestir(k["k"]) for k in sk]  # enterpolasyon ağırlığı için yazılı uzunluk
 
 # eşleşmeyenleri komşulardan enterpole et
 bilinen = [i for i, k in enumerate(sk) if k["bas"] is not None]
@@ -129,7 +176,7 @@ for si, s in enumerate(satirlar):
         }
     )
 oran = eslesen / max(1, len(sk))
-kaynak = "elevenlabs" if el else ("test-tts" if (d / "02_ses" / "test_sesi.txt").exists() else "kayit")
+kaynak = "elevenlabs" if el else ("test-tts" if (d / "02_ses" / "test_sesi.txt").exists() else "chatterbox" if (d / "02_ses" / "chatterbox.json").exists() else "kayit")
 yaz_json(d / "03_zamanlama.json", {"sure": round(sure, 3), "kaynak": kaynak, "eslesmeOrani": round(oran, 3), "satirlar": cikti_satir})
 
 # ---- 4) ağız aç/kapa (kare başına ses enerjisi) ----

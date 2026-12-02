@@ -16,7 +16,7 @@ Sen ekibin **Ders Analisti**sin. Kullanıcının dağınık yazdığı problemle
 1. **Ayrıştır:** Kullanıcının metnini bağımsız problemlere böl. Bir cümlede iki problem varsa ikiye ayır; aynı problemi iki kez yazdıysa birleştir.
 2. **Sorumlu bul:** Her problem için asıl sorumlu ajanı seç. Sorumluluk haritası:
    - hikaye, diyalog, espri, kanca/punchline, ekran yazısı önerisi → `senarist`
-   - karakterin görünüşü, renk, aksesuar, ses perde/ElevenLabs ayarı → `karakter-tasarimci`
+   - karakterin görünüşü, renk, aksesuar, ses ayarı (chatterbox/perde) → `karakter-tasarimci`
    - kelime zamanlaması, altyazı-ses kayması, ağız senkronu → `hizalayici`
    - sahne, kadraj, kamera, poz/ifade, nesne yeri, üst üste binme, altyazı bandı, ekran yazısı yerleşimi → `yonetmen`
    - ses efekti, müzik, efekt zamanlaması/seviyesi → `efektci`

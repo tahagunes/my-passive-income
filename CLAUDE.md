@@ -11,7 +11,7 @@ Kullanıcıyla Türkçe konuş.
 | 1 | `senarist` | 00_konu.md | 01_senaryo.md, 01_notlar.md |
 | — | **Kullanıcı onayı** | | |
 | 2 | `karakter-tasarimci` | senaryo + notlar | 04_karakterler.json, 04_karakterler.png |
-| — | **Ses**: ElevenLabs (kullanıcının klon sesi, `python tools/elevenlabs_ses.py <slug>`), kullanıcının kendi kaydı (`02_ses/kayit.*`) ya da Piper test sesi | | 02_ses/kayit.wav |
+| — | **Ses**: varsayılan **Chatterbox** (kullanıcının klon sesi, ücretsiz/yerel, `python tools/chatterbox_ses.py <slug>`); alternatifler kullanıcının kendi kaydı (`02_ses/kayit.*`), ElevenLabs (ücretli) ya da Piper test sesi | | 02_ses/kayit.wav |
 | 3 | `hizalayici` | kayıt + senaryo | 02_ses/ses.wav, 03_zamanlama.json, 03_agiz.json |
 | 4 | `yonetmen` | zamanlama + karakterler + notlar | 05_storyboard.json |
 | 5 | `efektci` | storyboard + kütüphane | 06_efektler.json |
@@ -41,8 +41,10 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 
 ## Teknik notlar
 - **ffmpeg**: Sistemdeki `C:\ffmpeg\...\ffmpeg.exe` Windows Akıllı Uygulama Denetimi tarafından engelli. Her zaman `animator/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe` (ve `ffprobe.exe`) kullan (`tools/ortak.py` → `FFMPEG`).
+- **Komut kuralı (tüm ajanlar)**: Bash'te tek komut: `python tools/<araç>.py ...` ya da `python hikayeler/<slug>/_gecici/<betik>.py`. `cd`, `&&`, `|`, heredoc, `python -c`, `sed`, proje dışı yollar panelde reddedilir. Okuma/arama için Read/Glob/Grep. Yardımcı betikler `hikayeler/<slug>/_gecici/` altına yazılır (git'e gitmez), `tools/` altına değil.
 - **pip**: `pip.exe` de engelli; `python -m pip ...` kullan. Python 3.10 (`python`).
 - Ekran kartı GTX 760 (eski, CUDA kullanılamaz): Whisper CPU'da `int8` çalışır; yerel görsel üretim yok. Tüm görseller kodla (SVG/Remotion) çizilir.
+- Seslendirme: Chatterbox Multilingual (MIT, `language_id="tr"`) ayrı sanal ortamda (`models/chatterbox-venv`, torch 2.6 CPU) çalışır; `tools/chatterbox_ses.py` normal `python` ile çağrılınca kendini o ortamda yeniden başlatır. Çıktılarda duyulmayan Perth filigranı vardır. Seslendirme kuralları: her cümle ayrı üretilir; senaryo/altyazı yazıldığı gibi kalır, TTS'e okunuş gider (rakamlar yazıyla, markalar okunuş sözlüğüyle); `hizala.py` iki tarafı okunuşla eşler, zamanları yazılı kelimelere taşır.
 - TTS testi: Piper, `models/piper/tr_TR-dfki-medium.onnx` (tek Türkçe ses; karakterler perde/hız ile ayrışır).
 - Animasyon motoru: `animator/` (Remotion 4.0.539, React). Veri sözleşmesi: `docs/sema.md`. Motor kodu değişirse şemayı da güncelle.
 - Önizleme: `cd animator && npx remotion studio` (tarayıcıda canlı önizleme; props olarak `hikayeler/<slug>/07_props.json` içeriği yapıştırılabilir).
@@ -64,7 +66,9 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 | `render.py <slug> [--taslak] [--kareler 1,5.5]` | video veya kontrol kareleri |
 | `sfx_uret.py` / `kutuphane_tara.py` | efekt kütüphanesi |
 | `durum.py` | dashboard durum kaydı |
-| `elevenlabs_ses.py <slug>` / `--sesler` / `--kredi` / `<slug> --tahmin` | ElevenLabs seslendirme (önbellekli) |
+| `chatterbox_ses.py <slug>` / `<slug> --tahmin` / `<slug> --yenile "<ifade>"` / `--referans <dosya> --bas S --bit S` | Chatterbox ile klon sesle seslendirme, cümle cümle (önbellekli; `--yenile` o ifadenin geçtiği cümleyi yeni tohumla tekrar üretir, CPU'da ~13x gerçek zaman: 30 sn ses ≈ 6-8 dk; uzun sürer, arka planda çalıştır) |
+| `okunus.py <slug>` / `--metin "..."` | TTS'e gidecek okunuş (rakam→yazı, marka→`kutuphane/okunus.json` + `01_okunus.json`) |
+| `elevenlabs_ses.py <slug>` / `--sesler` / `--kredi` / `<slug> --tahmin` | ElevenLabs seslendirme (önbellekli, ücretli yedek) |
 | `seo_oneri.py "<ifade>" [--kaynak yt\|google] [--genislet]` | ücretsiz anahtar kelime önerileri |
 | `yayin_paketi.py <slug> <platform> --kapak-saniye S` | paket.json + kapak doğrula/üret |
 | `yayinla.py <slug> <platform>` / `--baglan youtube` | yalnızca kullanıcı onayıyla yayın |
@@ -73,5 +77,5 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 - [x] Faz 1: Altyapı, motor, ajanlar, ders defterleri
 - [ ] Faz 2: Gerçek hikayelerle test, motoru derslere göre geliştirme (yeni poz/arka plan/geçiş)
 - [x] Faz 3: Dashboard (`panel/`, izometrik ofisler, tam yönetim)
-- [x] Faz 4: ElevenLabs klon ses (anahtar + klon bekleniyor)
+- [x] Faz 4: Klon ses: Chatterbox (yerel, ücretsiz, varsayılan; ayrı sanal ortam `models/chatterbox-venv`, referans `gizli/chatterbox_ref.wav`). ElevenLabs yedek olarak duruyor.
 - [x] Faz 5: Sosyal Medya Ofisi + tek tuş yayın (YouTube hazır; Instagram/TikTok geliştirici uygulaması bekleniyor)

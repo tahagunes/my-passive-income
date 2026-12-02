@@ -1,0 +1,23 @@
+{
+  "_aciklama": "Marka/yabancı ad -> Türkçe okunuşu. TTS'e okunuş gider, altyazıda yazılı hali kalır. Hikayeye özel girdiler hikayeler/<slug>/01_okunus.json içine.",
+  "Nike": "nayk",
+  "Adidas": "adidas",
+  "McDonald's": "mekdonılds",
+  "Burger King": "börgır king",
+  "iPhone": "ayfon",
+  "Apple": "epıl",
+  "Samsung": "samsung",
+  "Google": "gugıl",
+  "YouTube": "yutub",
+  "Instagram": "instagram",
+  "TikTok": "tiktok",
+  "WhatsApp": "vatsap",
+  "Netflix": "netfliks",
+  "Starbucks": "starbaks",
+  "Coca-Cola": "koka kola",
+  "PlayStation": "pleysteyşın",
+  "Amazon": "amazon",
+  "Facebook": "feysbuk",
+  "Twitter": "tivitır",
+  "Spotify": "spotifay"
+}

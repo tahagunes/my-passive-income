@@ -1,4 +1,4 @@
-// Ajan Ofisi — arayüz. Bağımlılık yok.
+// Video Üretim Ofisi — arayüz. Bağımlılık yok.
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...cocuk) => {
   const e = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag);
@@ -145,9 +145,12 @@ function ofisCiz() {
   );
   for (let x = 1.4; x < BW - 1; x += 2.75) kok.append(el('svg:polygon', {class: 'pencere', points: nok([x, 0, 1.75], [x + 1.6, 0, 1.75], [x + 1.6, 0, 2.6], [x, 0, 2.6]), fill: '#bfe3f0', stroke: '#2a2320', 'stroke-width': 1}));
   for (let y = 1.4; y < BD - 1; y += 2.75) kok.append(el('svg:polygon', {class: 'pencere', points: nok([0, y, 1.75], [0, y + 1.6, 1.75], [0, y + 1.6, 2.6], [0, y, 2.6]), fill: '#a9d3e3', stroke: '#2a2320', 'stroke-width': 1}));
-  // bina tabelası
-  const [tx, ty] = iso(BW / 2 - 3.2, 0, DH - 0.25);
-  kok.append(el('svg:text', {class: 'bina-yazi', transform: `matrix(0.866,0.5,0,1,${tx},${ty})`}, 'AJAN OFİSİ'));
+  // bina tabelası: çatıda, direklerle taşınan levha (ajan etiketlerinin üstünde kalır)
+  const TL = 9.6, tx0 = BW / 2 - TL / 2, Z1 = DH + 0.55, Z2 = Z1 + 0.68;
+  for (const px of [tx0 + 0.8, tx0 + TL - 0.8]) kok.append(el('svg:polyline', {points: nok([px, -0.12, DH], [px, -0.12, Z1]), stroke: '#2a2320', 'stroke-width': 3, fill: 'none'}));
+  kok.append(el('svg:polygon', {points: nok([tx0, -0.12, Z1], [tx0 + TL, -0.12, Z1], [tx0 + TL, -0.12, Z2], [tx0, -0.12, Z2]), fill: '#2a2320', stroke: '#c9a227', 'stroke-width': 2}));
+  const [tx, ty] = iso(tx0 + 0.45, -0.12, Z1 + 0.15);
+  kok.append(el('svg:text', {class: 'bina-yazi', transform: `matrix(0.866,0.5,0,1,${tx},${ty})`}, 'VİDEO ÜRETİM OFİSİ'));
 
   const odaCiz = (o) => {
     const {x, y, w, d, renk} = o;
@@ -343,12 +346,18 @@ function detayCiz() {
   if (ad.onay) {
     const dosya = el('input', {type: 'file', accept: 'audio/*'});
     const ses = el('div', {class: 'kart'},
-      el('h3', {}, 'Ses', h.sesKaynak ? el('small', {}, ` · mevcut: ${{elevenlabs: 'ElevenLabs', piper: 'Piper test', kayit: 'kendi kaydın'}[h.sesKaynak]}`) : ''),
+      el('h3', {}, 'Ses', h.sesKaynak ? el('small', {}, ` · mevcut: ${{chatterbox: 'Chatterbox (sesin)', elevenlabs: 'ElevenLabs', piper: 'Piper test', kayit: 'kendi kaydın'}[h.sesKaynak]}`) : ''),
       ad.ses ? el('audio', {controls: true, src: `/dosya/${h.slug}/02_ses/${h.sesKaynak === 'kayit' ? '' : ''}kayit.wav?${Date.now()}`, style: 'width:100%'}) : null,
       el('div', {class: 'satir'},
-        el('button', {class: 'birincil', disabled: !D.ayarlar.elevenlabs, title: D.ayarlar.elevenlabs ? '' : '.env içinde ElevenLabs ayarları yok', on: {click: () => confirm('ElevenLabs kredisi harcanacak (önbellekte olan satırlar hariç). Devam?') && islem('ses', {kaynak: 'elevenlabs'})}}, 'ElevenLabs (sesim)'),
-        el('button', {on: {click: () => islem('ses', {kaynak: 'piper'})}}, 'Piper test sesi')
+        el('button', {class: 'birincil', disabled: !D.ayarlar.chatterbox, title: D.ayarlar.chatterbox ? 'Ücretsiz, bilgisayarında çalışır; 30 sn ses ≈ 6-8 dk' : 'Chatterbox ortamı ya da gizli/chatterbox_ref.wav yok', on: {click: () => islem('ses', {kaynak: 'chatterbox'})}}, 'Chatterbox (sesim)'),
+        el('button', {on: {click: () => islem('ses', {kaynak: 'piper'})}}, 'Piper test sesi'),
+        el('button', {disabled: !D.ayarlar.elevenlabs, title: D.ayarlar.elevenlabs ? '' : '.env içinde ElevenLabs ayarları yok', on: {click: () => confirm('ElevenLabs kredisi harcanacak (önbellekte olan satırlar hariç). Devam?') && islem('ses', {kaynak: 'elevenlabs'})}}, 'ElevenLabs')
       ),
+      el('p', {class: 'ipucu'}, 'Chatterbox ücretsizdir ve bilgisayarında çalışır; yavaştır (30 sn ses ≈ 6-8 dk). Her cümle ayrı üretilir ve saklanır; rakamlar yazıyla, markalar okunuş sözlüğüyle okunur (altyazıda yazıldığı gibi kalır).'),
+      h.sesKaynak === 'chatterbox' ? (() => {
+        const yen = el('input', {type: 'text', placeholder: 'Kötü okunan kelime/ifade (ör. ninem)'});
+        return el('div', {class: 'satir'}, yen, el('button', {on: {click: () => yen.value.trim() && islem('ses', {kaynak: 'chatterbox', yenile: yen.value.trim()})}}, 'O cümleyi tekrar üret'));
+      })() : null,
       el('label', {}, 'veya kendi kaydını yükle'),
       dosya,
       el('button', {on: {click: async () => {
@@ -430,7 +439,7 @@ function ustCiz() {
   const r = $('#rozetler');
   r.innerHTML = '';
   const a = D.ayarlar;
-  for (const [k, ad] of [['elevenlabs', 'ElevenLabs'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok']]) r.append(el('span', {class: 'rozet ' + (a[k] ? 'ok' : 'yok'), title: a[k] ? 'bağlı' : '.env içinde ayar yok'}, ad));
+  for (const [k, ad] of [['chatterbox', 'Chatterbox'], ['elevenlabs', 'ElevenLabs'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok']]) r.append(el('span', {class: 'rozet ' + (a[k] ? 'ok' : 'yok'), title: a[k] ? 'bağlı' : '.env içinde ayar yok'}, ad));
   if (D.kredi?.bagli) r.append(el('span', {class: 'rozet'}, `kredi ${D.kredi.kalan?.toLocaleString('tr-TR')}`));
   if (a.model) r.append(el('span', {class: 'rozet', title: 'Şef oturumunun modeli (.env: PANEL_MODEL)'}, 'model: ' + a.model));
   const c = $('#isCubugu');
