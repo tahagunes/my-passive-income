@@ -1,0 +1,328 @@
+{
+  "sure": 26.454,
+  "kaynak": "test-tts",
+  "eslesmeOrani": 1.0,
+  "satirlar": [
+    {
+      "konusan": "anlatici",
+      "metin": "Dedemin otuz yıldır kimseye açtırmadığı bir dolabı vardı.",
+      "bas": 0.0,
+      "bit": 3.6,
+      "kelimeler": [
+        {
+          "k": "Dedemin",
+          "bas": 0.0,
+          "bit": 0.72
+        },
+        {
+          "k": "otuz",
+          "bas": 0.72,
+          "bit": 1.18
+        },
+        {
+          "k": "yıldır",
+          "bas": 1.18,
+          "bit": 1.58
+        },
+        {
+          "k": "kimseye",
+          "bas": 1.58,
+          "bit": 2.06
+        },
+        {
+          "k": "açtırmadığı",
+          "bas": 2.06,
+          "bit": 2.68
+        },
+        {
+          "k": "bir",
+          "bas": 2.68,
+          "bit": 2.84
+        },
+        {
+          "k": "dolabı",
+          "bas": 2.84,
+          "bit": 3.28
+        },
+        {
+          "k": "vardı.",
+          "bas": 3.28,
+          "bit": 3.6
+        }
+      ]
+    },
+    {
+      "konusan": "dede",
+      "metin": "O dolaba kimse dokunmayacak, anlaşıldı mı?",
+      "bas": 4.3,
+      "bit": 7.2,
+      "kelimeler": [
+        {
+          "k": "O",
+          "bas": 4.3,
+          "bit": 4.5
+        },
+        {
+          "k": "dolaba",
+          "bas": 4.5,
+          "bit": 4.88
+        },
+        {
+          "k": "kimse",
+          "bas": 4.88,
+          "bit": 5.18
+        },
+        {
+          "k": "dokunmayacak,",
+          "bas": 5.18,
+          "bit": 6.22
+        },
+        {
+          "k": "anlaşıldı",
+          "bas": 6.44,
+          "bit": 6.96
+        },
+        {
+          "k": "mı?",
+          "bas": 6.96,
+          "bit": 7.2
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Ama bir gece, dedem uyurken ninem dayanamadı.",
+      "bas": 7.68,
+      "bit": 10.44,
+      "kelimeler": [
+        {
+          "k": "Ama",
+          "bas": 7.68,
+          "bit": 7.86
+        },
+        {
+          "k": "bir",
+          "bas": 7.86,
+          "bit": 8.12
+        },
+        {
+          "k": "gece,",
+          "bas": 8.12,
+          "bit": 8.36
+        },
+        {
+          "k": "dedem",
+          "bas": 8.36,
+          "bit": 8.84
+        },
+        {
+          "k": "uyurken",
+          "bas": 8.84,
+          "bit": 9.36
+        },
+        {
+          "k": "ninem",
+          "bas": 9.36,
+          "bit": 9.76
+        },
+        {
+          "k": "dayanamadı.",
+          "bas": 9.76,
+          "bit": 10.44
+        }
+      ]
+    },
+    {
+      "konusan": "nine",
+      "metin": "Otuz yıldır merak ediyorum, bu gece açılıyor!",
+      "bas": 11.06,
+      "bit": 13.46,
+      "kelimeler": [
+        {
+          "k": "Otuz",
+          "bas": 11.06,
+          "bit": 11.38
+        },
+        {
+          "k": "yıldır",
+          "bas": 11.38,
+          "bit": 11.7
+        },
+        {
+          "k": "merak",
+          "bas": 11.7,
+          "bit": 11.92
+        },
+        {
+          "k": "ediyorum,",
+          "bas": 11.92,
+          "bit": 12.36
+        },
+        {
+          "k": "bu",
+          "bas": 12.62,
+          "bit": 12.72
+        },
+        {
+          "k": "gece",
+          "bas": 12.72,
+          "bit": 12.92
+        },
+        {
+          "k": "açılıyor!",
+          "bas": 12.92,
+          "bit": 13.46
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Kapağı yavaşça açtı ve içinden tam yüz kırk yedi tane televizyon kumandası döküldü.",
+      "bas": 14.08,
+      "bit": 19.08,
+      "kelimeler": [
+        {
+          "k": "Kapağı",
+          "bas": 14.08,
+          "bit": 14.48
+        },
+        {
+          "k": "yavaşça",
+          "bas": 14.48,
+          "bit": 14.92
+        },
+        {
+          "k": "açtı",
+          "bas": 14.92,
+          "bit": 15.3
+        },
+        {
+          "k": "ve",
+          "bas": 15.3,
+          "bit": 15.44
+        },
+        {
+          "k": "içinden",
+          "bas": 15.44,
+          "bit": 15.86
+        },
+        {
+          "k": "tam",
+          "bas": 15.86,
+          "bit": 16.18
+        },
+        {
+          "k": "yüz",
+          "bas": 16.18,
+          "bit": 16.42
+        },
+        {
+          "k": "kırk",
+          "bas": 16.42,
+          "bit": 16.74
+        },
+        {
+          "k": "yedi",
+          "bas": 16.74,
+          "bit": 16.94
+        },
+        {
+          "k": "tane",
+          "bas": 16.94,
+          "bit": 17.22
+        },
+        {
+          "k": "televizyon",
+          "bas": 17.22,
+          "bit": 17.88
+        },
+        {
+          "k": "kumandası",
+          "bas": 17.88,
+          "bit": 18.52
+        },
+        {
+          "k": "döküldü.",
+          "bas": 18.52,
+          "bit": 19.08
+        }
+      ]
+    },
+    {
+      "konusan": "nine",
+      "metin": "Hüseyin! Kumandalar burada mıydı?",
+      "bas": 19.7,
+      "bit": 21.56,
+      "kelimeler": [
+        {
+          "k": "Hüseyin!",
+          "bas": 19.7,
+          "bit": 20.14
+        },
+        {
+          "k": "Kumandalar",
+          "bas": 20.32,
+          "bit": 20.82
+        },
+        {
+          "k": "burada",
+          "bas": 20.82,
+          "bit": 21.06
+        },
+        {
+          "k": "mıydı?",
+          "bas": 21.06,
+          "bit": 21.56
+        }
+      ]
+    },
+    {
+      "konusan": "dede",
+      "metin": "Sen hep kanalı değiştiriyordun hanım, ben de saklıyordum!",
+      "bas": 22.06,
+      "bit": 25.88,
+      "kelimeler": [
+        {
+          "k": "Sen",
+          "bas": 22.06,
+          "bit": 22.44
+        },
+        {
+          "k": "hep",
+          "bas": 22.44,
+          "bit": 22.76
+        },
+        {
+          "k": "kanalı",
+          "bas": 22.76,
+          "bit": 23.14
+        },
+        {
+          "k": "değiştiriyordun",
+          "bas": 23.14,
+          "bit": 24.14
+        },
+        {
+          "k": "hanım,",
+          "bas": 24.14,
+          "bit": 24.6
+        },
+        {
+          "k": "ben",
+          "bas": 24.8,
+          "bit": 24.96
+        },
+        {
+          "k": "de",
+          "bas": 24.96,
+          "bit": 25.16
+        },
+        {
+          "k": "saklıyordum!",
+          "bas": 25.16,
+          "bit": 25.88
+        }
+      ]
+    }
+  ]
+}

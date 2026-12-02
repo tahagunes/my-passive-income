@@ -1,0 +1,10 @@
+node_modules/
+animator/out/
+animator/public/hikayeler/
+animator/public/kutuphane/
+models/
+hikayeler/*/02_ses/
+hikayeler/*/cikti/
+__pycache__/
+durum/
+*.pyc

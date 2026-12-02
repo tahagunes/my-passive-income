@@ -1,0 +1,159 @@
+{
+  "sfx": [
+    {
+      "dosya": "sfx/alkis.wav",
+      "aciklama": "Alkış",
+      "etiketler": [
+        "alkis",
+        "kutlama",
+        "basari"
+      ],
+      "sure": 1.5,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/boing.wav",
+      "aciklama": "Yay/zıplama",
+      "etiketler": [
+        "zipla",
+        "komik",
+        "yay"
+      ],
+      "sure": 0.6,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/ding.wav",
+      "aciklama": "Ding: fikir/doğru cevap",
+      "etiketler": [
+        "fikir",
+        "dogru",
+        "zil"
+      ],
+      "sure": 1.2,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/dramatik.wav",
+      "aciklama": "Dramatik vuruş (dun-dun)",
+      "etiketler": [
+        "dramatik",
+        "gerilim",
+        "ifsa"
+      ],
+      "sure": 1.8,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/dusus.wav",
+      "aciklama": "Düşme/güm",
+      "etiketler": [
+        "dusme",
+        "darbe",
+        "gum"
+      ],
+      "sure": 0.4,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/kalp_atisi.wav",
+      "aciklama": "Kalp atışı/gerilim",
+      "etiketler": [
+        "gerilim",
+        "kalp",
+        "korku"
+      ],
+      "sure": 0.9,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/kayma.wav",
+      "aciklama": "Kayıp düşme/iniş (alçalan)",
+      "etiketler": [
+        "dusme",
+        "alcalan",
+        "komik"
+      ],
+      "sure": 0.7,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/pop.wav",
+      "aciklama": "Baloncuk/pop: bir şey belirince",
+      "etiketler": [
+        "pop",
+        "belirme",
+        "komik"
+      ],
+      "sure": 0.08,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/saat.wav",
+      "aciklama": "Saat tik-tak / bekleme",
+      "etiketler": [
+        "saat",
+        "bekleme",
+        "zaman"
+      ],
+      "sure": 2.0,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/sasirma.wav",
+      "aciklama": "Şaşırma (yükselen)",
+      "etiketler": [
+        "sasirma",
+        "soru",
+        "yukselen"
+      ],
+      "sure": 0.5,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/sihir.wav",
+      "aciklama": "Sihir/parıltı",
+      "etiketler": [
+        "sihir",
+        "parilti",
+        "belirme"
+      ],
+      "sure": 0.72,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/tik.wav",
+      "aciklama": "Tık/klik",
+      "etiketler": [
+        "klik",
+        "tik",
+        "ui"
+      ],
+      "sure": 0.03,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/uzgun_trombon.wav",
+      "aciklama": "Wah-wah-wah başarısızlık",
+      "etiketler": [
+        "basarisiz",
+        "uzgun",
+        "komik"
+      ],
+      "sure": 1.95,
+      "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/whoosh.wav",
+      "aciklama": "Hızlı geçiş/rüzgâr",
+      "etiketler": [
+        "gecis",
+        "hareket",
+        "hizli"
+      ],
+      "sure": 0.45,
+      "kaynak": "uretildi"
+    }
+  ],
+  "muzik": []
+}

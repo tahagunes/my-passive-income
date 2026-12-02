@@ -1,0 +1,29 @@
+{
+  "ajanlar": {
+    "orkestra": {
+      "durum": "calisiyor",
+      "not": "hikaye oluşturuldu",
+      "zaman": "2026-12-02T14:54:39"
+    },
+    "ses": {
+      "durum": "bitti",
+      "not": "test sesi 26.5 sn",
+      "zaman": "2026-12-02T14:55:00"
+    },
+    "hizalayici": {
+      "durum": "bitti",
+      "not": "53 kelime, eşleşme %100, süre 26.5 sn",
+      "zaman": "2026-12-02T14:55:17"
+    },
+    "montajci": {
+      "durum": "bitti",
+      "not": "render: test-dolap.mp4",
+      "zaman": "2026-12-02T15:16:59"
+    }
+  },
+  "son": {
+    "ajan": "montajci",
+    "durum": "bitti",
+    "zaman": "2026-12-02T15:16:59"
+  }
+}

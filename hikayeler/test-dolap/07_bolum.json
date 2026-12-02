@@ -1,0 +1,1011 @@
+{
+  "slug": "test-dolap",
+  "fps": 30,
+  "genislik": 1080,
+  "yukseklik": 1920,
+  "sure": 26.454,
+  "sesDosyasi": "hikayeler/test-dolap/ses.wav",
+  "muzik": null,
+  "karakterler": {
+    "anlatici": {
+      "ad": "Anlatıcı",
+      "gorunmez": true,
+      "ten": "#000",
+      "ses": {
+        "perde": 1.0,
+        "hiz": 1.05
+      }
+    },
+    "dede": {
+      "ad": "Hüseyin Dede",
+      "ten": "#eebc94",
+      "kafa": "yuvarlak",
+      "sac": {
+        "stil": "kel_yan",
+        "renk": "#d6d6d6"
+      },
+      "goz": "buyuk",
+      "kas": "kalin",
+      "burun": "buyuk",
+      "biyik": "biyik",
+      "sakal": "yok",
+      "sakalRenk": "#e8e8e8",
+      "gozluk": "kare",
+      "allik": true,
+      "kiyafet": {
+        "tip": "hirka",
+        "renk": "#8d6e63",
+        "renk2": "#f4e9d8"
+      },
+      "pantolon": "#4a4e69",
+      "ayakkabi": "#3b2a20",
+      "vucut": "normal",
+      "ses": {
+        "perde": 0.86,
+        "hiz": 0.95
+      }
+    },
+    "nine": {
+      "ad": "Nine",
+      "ten": "#f2c6a0",
+      "goz": "buyuk",
+      "kas": "ince",
+      "burun": "yuvarlak",
+      "gozluk": "yuvarlak",
+      "allik": true,
+      "sapka": {
+        "tip": "basortusu",
+        "renk": "#5b6fa8"
+      },
+      "kiyafet": {
+        "tip": "cuppe",
+        "renk": "#6a4c93",
+        "renk2": "#e9c46a"
+      },
+      "vucut": "sisman",
+      "ses": {
+        "perde": 1.14,
+        "hiz": 1.05
+      }
+    }
+  },
+  "sahneler": [
+    {
+      "id": "s1",
+      "bas": 0.0,
+      "bit": 4.3,
+      "gecis": "zoom",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#f4d6a0",
+          "zemin": "#b9784a",
+          "vurgu": "#2a9d8f"
+        },
+        "ogeler": [
+          "tablo",
+          "saat",
+          "hali"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "odakX": [
+          0.5,
+          0.6
+        ],
+        "odakY": [
+          0.55,
+          0.55
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "dede",
+          "x": 0.28,
+          "y": 0.9,
+          "poz": "bel",
+          "ifade": "supheli",
+          "giris": "sol"
+        }
+      ],
+      "nesneler": [
+        {
+          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><rect x='155' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><circle cx='130' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><circle cx='170' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><rect x='128' y='270' width='44' height='38' rx='6' fill='#f5c518' stroke='#2a2320' stroke-width='5'/><path d='M136 270 v-14 a14 14 0 0 1 28 0 v14' fill='none' stroke='#2a2320' stroke-width='6'/></svg>",
+          "x": 0.7,
+          "y": 0.48,
+          "g": 0.42
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "bas": 4.3,
+      "bit": 7.68,
+      "gecis": "kesme",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#f4d6a0",
+          "zemin": "#b9784a",
+          "vurgu": "#2a9d8f"
+        },
+        "ogeler": [
+          "tablo",
+          "saat",
+          "hali"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.4,
+          1.55
+        ],
+        "odakX": [
+          0.35,
+          0.33
+        ],
+        "odakY": [
+          0.46,
+          0.45
+        ],
+        "sarsinti": [
+          {
+            "t": 5.18,
+            "sure": 0.35,
+            "guc": 10
+          }
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "dede",
+          "x": 0.33,
+          "y": 0.9,
+          "poz": "isaret",
+          "ifade": "kizgin",
+          "aksiyonlar": [
+            {
+              "t": 5.18,
+              "tip": "titre",
+              "sure": 0.6
+            }
+          ],
+          "ifadeler": [
+            {
+              "t": 6.44,
+              "ifade": "supheli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "bas": 7.68,
+      "bit": 11.06,
+      "gecis": "solma",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#5a5f8a",
+          "zemin": "#4a3f5c",
+          "vurgu": "#3d405b"
+        },
+        "ogeler": [
+          "pencere",
+          "gece",
+          "tablo"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.0,
+          1.0
+        ],
+        "odakX": [
+          0.5,
+          0.5
+        ],
+        "odakY": [
+          0.5,
+          0.5
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "dede",
+          "x": 0.27,
+          "y": 0.62,
+          "olcek": 0.55,
+          "durus": "yatik",
+          "poz": "normal",
+          "ifade": "uykulu"
+        },
+        {
+          "id": "nine",
+          "x": 0.82,
+          "y": 0.9,
+          "poz": "dusun",
+          "ifade": "supheli",
+          "giris": "sag",
+          "hareketler": [
+            {
+              "t": 9.76,
+              "x": 0.78,
+              "sure": 0.8
+            }
+          ],
+          "ifadeler": [
+            {
+              "t": 9.76,
+              "ifade": "kizgin"
+            }
+          ]
+        }
+      ],
+      "nesneler": [
+        {
+          "svg": "<svg viewBox='0 0 700 300'><rect x='4' y='10' width='56' height='286' rx='14' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='40' y='195' width='650' height='55' rx='10' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='60' y='245' width='26' height='50' fill='#6b4423' stroke='#2a2320' stroke-width='6'/><rect x='650' y='245' width='26' height='50' fill='#6b4423' stroke='#2a2320' stroke-width='6'/><rect x='40' y='118' width='650' height='86' rx='22' fill='#f4efe6' stroke='#2a2320' stroke-width='8'/><ellipse cx='125' cy='108' rx='78' ry='36' fill='#ffffff' stroke='#2a2320' stroke-width='7'/></svg>",
+          "x": 0.33,
+          "y": 0.633,
+          "g": 0.55,
+          "katman": "arka"
+        },
+        {
+          "svg": "<svg viewBox='0 0 430 200'><path d='M20 40 Q10 20 40 15 L400 10 Q425 12 425 40 L425 185 Q425 196 410 196 L30 196 Q15 196 15 180 Z' fill='#e76f51' stroke='#2a2320' stroke-width='8' stroke-linejoin='round'/><path d='M20 40 L425 34 L425 70 L22 78 Z' fill='#f4efe6' stroke='#2a2320' stroke-width='6'/><g stroke='#c4553a' stroke-width='5' fill='none'><path d='M120 78 L118 190'/><path d='M230 76 L230 190'/><path d='M340 74 L342 190'/><path d='M22 135 L425 130'/></g></svg>",
+          "x": 0.403,
+          "y": 0.575,
+          "g": 0.38,
+          "derinlik": 0.621
+        },
+        {
+          "svg": "<svg viewBox='0 0 200 120'><text x='10' y='60' font-family='Arial Black' font-size='60' fill='#ffffff' stroke='#2a2320' stroke-width='4'>Z</text><text x='70' y='40' font-family='Arial Black' font-size='45' fill='#ffffff' stroke='#2a2320' stroke-width='4'>z</text><text x='120' y='25' font-family='Arial Black' font-size='30' fill='#ffffff' stroke='#2a2320' stroke-width='3'>z</text></svg>",
+          "bagli": "dede",
+          "x": 0.06,
+          "y": -0.1,
+          "g": 0.16,
+          "animasyon": "yuz"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "bas": 11.06,
+      "bit": 14.08,
+      "gecis": "kesme",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#5a5f8a",
+          "zemin": "#4a3f5c",
+          "vurgu": "#3d405b"
+        },
+        "ogeler": [
+          "pencere",
+          "gece",
+          "tablo"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.35,
+          1.6
+        ],
+        "odakX": [
+          0.5,
+          0.5
+        ],
+        "odakY": [
+          0.46,
+          0.44
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "nine",
+          "x": 0.5,
+          "y": 0.9,
+          "poz": "bel",
+          "ifade": "supheli",
+          "pozlar": [
+            {
+              "t": 12.92,
+              "poz": "kollar_havada"
+            }
+          ],
+          "ifadeler": [
+            {
+              "t": 12.92,
+              "ifade": "mutlu"
+            }
+          ],
+          "aksiyonlar": [
+            {
+              "t": 12.92,
+              "tip": "zipla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "bas": 14.08,
+      "bit": 19.7,
+      "gecis": "kesme",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#5a5f8a",
+          "zemin": "#4a3f5c",
+          "vurgu": "#3d405b"
+        },
+        "ogeler": [
+          "gece"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.15,
+          1.25
+        ],
+        "odakX": [
+          0.5,
+          0.55
+        ],
+        "odakY": [
+          0.58,
+          0.6
+        ],
+        "sarsinti": [
+          {
+            "t": 18.52,
+            "sure": 0.5,
+            "guc": 18
+          }
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "nine",
+          "x": 0.3,
+          "y": 0.92,
+          "poz": "tut",
+          "ifade": "supheli",
+          "pozlar": [
+            {
+              "t": 15.3,
+              "poz": "eller_yuzde"
+            }
+          ],
+          "ifadeler": [
+            {
+              "t": 15.3,
+              "ifade": "saskin"
+            },
+            {
+              "t": 18.52,
+              "ifade": "korkmus"
+            }
+          ],
+          "aksiyonlar": [
+            {
+              "t": 18.52,
+              "tip": "titre",
+              "sure": 0.8
+            }
+          ]
+        }
+      ],
+      "nesneler": [
+        {
+          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><rect x='155' y='30' width='115' height='440' rx='6' fill='#a0522d' stroke='#2a2320' stroke-width='6'/><circle cx='130' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/><circle cx='170' cy='250' r='9' fill='#f5c518' stroke='#2a2320' stroke-width='4'/></svg>",
+          "x": 0.7,
+          "y": 0.48,
+          "g": 0.42,
+          "bit": 14.92,
+          "katman": "arka"
+        },
+        {
+          "svg": "<svg viewBox='0 0 300 500'><rect x='10' y='10' width='280' height='480' rx='12' fill='#8b5a2b' stroke='#2a2320' stroke-width='8'/><rect x='30' y='30' width='240' height='440' fill='#2b1a10' stroke='#2a2320' stroke-width='6'/><g stroke='#2a2320' stroke-width='3'><rect x='45' y='300' width='40' height='110' rx='10' fill='#222'/><rect x='95' y='320' width='40' height='110' rx='10' fill='#444' transform='rotate(15 115 375)'/><rect x='150' y='290' width='40' height='110' rx='10' fill='#333' transform='rotate(-20 170 345)'/><rect x='200' y='310' width='40' height='110' rx='10' fill='#555'/><rect x='70' y='200' width='40' height='110' rx='10' fill='#333' transform='rotate(-30 90 255)'/><rect x='130' y='190' width='40' height='110' rx='10' fill='#222' transform='rotate(25 150 245)'/><rect x='190' y='180' width='40' height='110' rx='10' fill='#444'/><rect x='100' y='80' width='40' height='110' rx='10' fill='#555' transform='rotate(10 120 135)'/><rect x='160' y='70' width='40' height='110' rx='10' fill='#333' transform='rotate(-15 180 125)'/></g><rect x='30' y='30' width='60' height='440' fill='#a0522d' stroke='#2a2320' stroke-width='6' transform='skewY(-8)'/></svg>",
+          "x": 0.7,
+          "y": 0.48,
+          "g": 0.42,
+          "bas": 14.92,
+          "animasyon": "pop",
+          "katman": "arka"
+        },
+        {
+          "svg": "<svg viewBox='0 0 60 150'><rect x='5' y='5' width='50' height='140' rx='16' fill='#2b2b2b' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#e63946'/><circle cx='20' cy='65' r='6' fill='#ddd'/><circle cx='40' cy='65' r='6' fill='#ddd'/><circle cx='20' cy='90' r='6' fill='#ddd'/><circle cx='40' cy='90' r='6' fill='#ddd'/></svg>",
+          "x": 0.55,
+          "y": 0.655,
+          "g": 0.06,
+          "bas": 16.18,
+          "animasyon": "pop"
+        },
+        {
+          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(70 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#444' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#3a86ff'/><circle cx='20' cy='70' r='6' fill='#ddd'/><circle cx='40' cy='70' r='6' fill='#ddd'/></g></svg>",
+          "x": 0.66,
+          "y": 0.64,
+          "g": 0.07,
+          "bas": 16.42,
+          "animasyon": "pop"
+        },
+        {
+          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(-40 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#333' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#e63946'/><circle cx='20' cy='70' r='6' fill='#ddd'/><circle cx='40' cy='70' r='6' fill='#ddd'/></g></svg>",
+          "x": 0.78,
+          "y": 0.655,
+          "g": 0.07,
+          "bas": 16.74,
+          "animasyon": "pop"
+        },
+        {
+          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(100 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#555' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#2a9d8f'/></g></svg>",
+          "x": 0.6,
+          "y": 0.62,
+          "g": 0.07,
+          "bas": 17.22,
+          "animasyon": "pop"
+        },
+        {
+          "svg": "<svg viewBox='0 0 60 150'><g transform='rotate(20 30 75)'><rect x='5' y='5' width='50' height='140' rx='16' fill='#2b2b2b' stroke='#2a2320' stroke-width='5'/><circle cx='30' cy='30' r='9' fill='#f4a261'/></g></svg>",
+          "x": 0.86,
+          "y": 0.645,
+          "g": 0.07,
+          "bas": 17.88,
+          "animasyon": "pop"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "bas": 19.7,
+      "bit": 22.06,
+      "gecis": "zoom",
+      "arkaplan": {
+        "tip": "oda",
+        "renkler": {
+          "duvar": "#5a5f8a",
+          "zemin": "#4a3f5c",
+          "vurgu": "#3d405b"
+        },
+        "ogeler": [
+          "pencere",
+          "gece"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.1,
+          1.2
+        ],
+        "odakX": [
+          0.5,
+          0.5
+        ],
+        "odakY": [
+          0.52,
+          0.52
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "dede",
+          "x": 0.3,
+          "y": 0.9,
+          "poz": "normal",
+          "ifade": "korkmus",
+          "aksiyonlar": [
+            {
+              "t": 19.8,
+              "tip": "titre",
+              "sure": 1.0
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "x": 0.72,
+          "y": 0.9,
+          "yon": "sol",
+          "poz": "isaret",
+          "ifade": "kizgin",
+          "aksiyonlar": [
+            {
+              "t": 19.7,
+              "tip": "buyu",
+              "sure": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "bas": 22.06,
+      "bit": 26.454,
+      "gecis": "kesme",
+      "arkaplan": {
+        "tip": "duz",
+        "renkler": {
+          "renk1": "#ffd166",
+          "renk2": "#ef476f"
+        },
+        "ogeler": [
+          "isinlar"
+        ]
+      },
+      "kamera": {
+        "zoom": [
+          1.3,
+          1.45
+        ],
+        "odakX": [
+          0.5,
+          0.5
+        ],
+        "odakY": [
+          0.47,
+          0.46
+        ]
+      },
+      "oyuncular": [
+        {
+          "id": "dede",
+          "x": 0.5,
+          "y": 0.9,
+          "poz": "omuz_silk",
+          "ifade": "uzgun",
+          "pozlar": [
+            {
+              "t": 24.8,
+              "poz": "kollar_havada"
+            }
+          ],
+          "ifadeler": [
+            {
+              "t": 24.8,
+              "ifade": "mutlu"
+            }
+          ],
+          "aksiyonlar": [
+            {
+              "t": 25.16,
+              "tip": "zipla"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yazilar": [
+    {
+      "metin": "DEDEMİN GİZLİ DOLABI",
+      "bas": 0.0,
+      "bit": 2.6,
+      "stil": "baslik"
+    },
+    {
+      "metin": "147 KUMANDA!",
+      "bas": 16.18,
+      "bit": 17.9,
+      "stil": "patlama",
+      "x": 0.62,
+      "y": 0.16,
+      "olcek": 0.55
+    }
+  ],
+  "satirlar": [
+    {
+      "konusan": "anlatici",
+      "metin": "Dedemin otuz yıldır kimseye açtırmadığı bir dolabı vardı.",
+      "bas": 0.0,
+      "bit": 3.6,
+      "kelimeler": [
+        {
+          "k": "Dedemin",
+          "bas": 0.0,
+          "bit": 0.72
+        },
+        {
+          "k": "otuz",
+          "bas": 0.72,
+          "bit": 1.18
+        },
+        {
+          "k": "yıldır",
+          "bas": 1.18,
+          "bit": 1.58
+        },
+        {
+          "k": "kimseye",
+          "bas": 1.58,
+          "bit": 2.06
+        },
+        {
+          "k": "açtırmadığı",
+          "bas": 2.06,
+          "bit": 2.68
+        },
+        {
+          "k": "bir",
+          "bas": 2.68,
+          "bit": 2.84
+        },
+        {
+          "k": "dolabı",
+          "bas": 2.84,
+          "bit": 3.28
+        },
+        {
+          "k": "vardı.",
+          "bas": 3.28,
+          "bit": 3.6
+        }
+      ]
+    },
+    {
+      "konusan": "dede",
+      "metin": "O dolaba kimse dokunmayacak, anlaşıldı mı?",
+      "bas": 4.3,
+      "bit": 7.2,
+      "kelimeler": [
+        {
+          "k": "O",
+          "bas": 4.3,
+          "bit": 4.5
+        },
+        {
+          "k": "dolaba",
+          "bas": 4.5,
+          "bit": 4.88
+        },
+        {
+          "k": "kimse",
+          "bas": 4.88,
+          "bit": 5.18
+        },
+        {
+          "k": "dokunmayacak,",
+          "bas": 5.18,
+          "bit": 6.22
+        },
+        {
+          "k": "anlaşıldı",
+          "bas": 6.44,
+          "bit": 6.96
+        },
+        {
+          "k": "mı?",
+          "bas": 6.96,
+          "bit": 7.2
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Ama bir gece, dedem uyurken ninem dayanamadı.",
+      "bas": 7.68,
+      "bit": 10.44,
+      "kelimeler": [
+        {
+          "k": "Ama",
+          "bas": 7.68,
+          "bit": 7.86
+        },
+        {
+          "k": "bir",
+          "bas": 7.86,
+          "bit": 8.12
+        },
+        {
+          "k": "gece,",
+          "bas": 8.12,
+          "bit": 8.36
+        },
+        {
+          "k": "dedem",
+          "bas": 8.36,
+          "bit": 8.84
+        },
+        {
+          "k": "uyurken",
+          "bas": 8.84,
+          "bit": 9.36
+        },
+        {
+          "k": "ninem",
+          "bas": 9.36,
+          "bit": 9.76
+        },
+        {
+          "k": "dayanamadı.",
+          "bas": 9.76,
+          "bit": 10.44
+        }
+      ]
+    },
+    {
+      "konusan": "nine",
+      "metin": "Otuz yıldır merak ediyorum, bu gece açılıyor!",
+      "bas": 11.06,
+      "bit": 13.46,
+      "kelimeler": [
+        {
+          "k": "Otuz",
+          "bas": 11.06,
+          "bit": 11.38
+        },
+        {
+          "k": "yıldır",
+          "bas": 11.38,
+          "bit": 11.7
+        },
+        {
+          "k": "merak",
+          "bas": 11.7,
+          "bit": 11.92
+        },
+        {
+          "k": "ediyorum,",
+          "bas": 11.92,
+          "bit": 12.36
+        },
+        {
+          "k": "bu",
+          "bas": 12.62,
+          "bit": 12.72
+        },
+        {
+          "k": "gece",
+          "bas": 12.72,
+          "bit": 12.92
+        },
+        {
+          "k": "açılıyor!",
+          "bas": 12.92,
+          "bit": 13.46
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Kapağı yavaşça açtı ve içinden tam yüz kırk yedi tane televizyon kumandası döküldü.",
+      "bas": 14.08,
+      "bit": 19.08,
+      "kelimeler": [
+        {
+          "k": "Kapağı",
+          "bas": 14.08,
+          "bit": 14.48
+        },
+        {
+          "k": "yavaşça",
+          "bas": 14.48,
+          "bit": 14.92
+        },
+        {
+          "k": "açtı",
+          "bas": 14.92,
+          "bit": 15.3
+        },
+        {
+          "k": "ve",
+          "bas": 15.3,
+          "bit": 15.44
+        },
+        {
+          "k": "içinden",
+          "bas": 15.44,
+          "bit": 15.86
+        },
+        {
+          "k": "tam",
+          "bas": 15.86,
+          "bit": 16.18
+        },
+        {
+          "k": "yüz",
+          "bas": 16.18,
+          "bit": 16.42
+        },
+        {
+          "k": "kırk",
+          "bas": 16.42,
+          "bit": 16.74
+        },
+        {
+          "k": "yedi",
+          "bas": 16.74,
+          "bit": 16.94
+        },
+        {
+          "k": "tane",
+          "bas": 16.94,
+          "bit": 17.22
+        },
+        {
+          "k": "televizyon",
+          "bas": 17.22,
+          "bit": 17.88
+        },
+        {
+          "k": "kumandası",
+          "bas": 17.88,
+          "bit": 18.52
+        },
+        {
+          "k": "döküldü.",
+          "bas": 18.52,
+          "bit": 19.08
+        }
+      ]
+    },
+    {
+      "konusan": "nine",
+      "metin": "Hüseyin! Kumandalar burada mıydı?",
+      "bas": 19.7,
+      "bit": 21.56,
+      "kelimeler": [
+        {
+          "k": "Hüseyin!",
+          "bas": 19.7,
+          "bit": 20.14
+        },
+        {
+          "k": "Kumandalar",
+          "bas": 20.32,
+          "bit": 20.82
+        },
+        {
+          "k": "burada",
+          "bas": 20.82,
+          "bit": 21.06
+        },
+        {
+          "k": "mıydı?",
+          "bas": 21.06,
+          "bit": 21.56
+        }
+      ]
+    },
+    {
+      "konusan": "dede",
+      "metin": "Sen hep kanalı değiştiriyordun hanım, ben de saklıyordum!",
+      "bas": 22.06,
+      "bit": 25.88,
+      "kelimeler": [
+        {
+          "k": "Sen",
+          "bas": 22.06,
+          "bit": 22.44
+        },
+        {
+          "k": "hep",
+          "bas": 22.44,
+          "bit": 22.76
+        },
+        {
+          "k": "kanalı",
+          "bas": 22.76,
+          "bit": 23.14
+        },
+        {
+          "k": "değiştiriyordun",
+          "bas": 23.14,
+          "bit": 24.14
+        },
+        {
+          "k": "hanım,",
+          "bas": 24.14,
+          "bit": 24.6
+        },
+        {
+          "k": "ben",
+          "bas": 24.8,
+          "bit": 24.96
+        },
+        {
+          "k": "de",
+          "bas": 24.96,
+          "bit": 25.16
+        },
+        {
+          "k": "saklıyordum!",
+          "bas": 25.16,
+          "bit": 25.88
+        }
+      ]
+    }
+  ],
+  "agiz": "00000000000111110111110000111000111110111110111000011111011111000011001111100111110111101111101111101111100010000000000000000000000011111011111011110000111110011001110000111110111110011100000001111101111100110111110000000000000000011111011111000111100111101111101111001111100000111110111110111110111110111110000000000000000000000000111100011111011111011111010000010011111000000001111101101111101100011111000000000000000000000110011111011111001100111110001100111110100110111110111000111110111110000011000011111000111110000111110111110111110000111110111110111110100011110000000000000000000000001111101111100000001111101111101111101111101111101100010000000000000000000011111011100111100000111110111110111110110001111101111001111000111110111110000111110111110111011000001111100000110000000000000000",
+  "efektler": [
+    {
+      "dosya": "kutuphane/sfx/whoosh.wav",
+      "t": 0.0,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/dramatik.wav",
+      "t": 5.18,
+      "ses": 0.45
+    },
+    {
+      "dosya": "kutuphane/sfx/saat.wav",
+      "t": 7.7,
+      "ses": 0.35
+    },
+    {
+      "dosya": "kutuphane/sfx/sasirma.wav",
+      "t": 9.76,
+      "ses": 0.35
+    },
+    {
+      "dosya": "kutuphane/sfx/boing.wav",
+      "t": 12.92,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/kalp_atisi.wav",
+      "t": 14.1,
+      "ses": 0.6
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 14.92,
+      "ses": 0.6
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 16.18,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 16.42,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 16.74,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 17.22,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/pop.wav",
+      "t": 17.88,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/dusus.wav",
+      "t": 18.52,
+      "ses": 0.8
+    },
+    {
+      "dosya": "kutuphane/sfx/whoosh.wav",
+      "t": 19.7,
+      "ses": 0.5
+    },
+    {
+      "dosya": "kutuphane/sfx/uzgun_trombon.wav",
+      "t": 22.0,
+      "ses": 0.25
+    },
+    {
+      "dosya": "kutuphane/sfx/boing.wav",
+      "t": 25.16,
+      "ses": 0.5
+    }
+  ],
+  "altyazi": {
+    "y": 0.72
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "muzik": null,
+  "efektler": [
+    {"dosya": "sfx/whoosh.wav", "t": 0.0, "ses": 0.5},
+    {"dosya": "sfx/dramatik.wav", "t": 5.18, "ses": 0.45},
+    {"dosya": "sfx/saat.wav", "t": 7.7, "ses": 0.35},
+    {"dosya": "sfx/sasirma.wav", "t": 9.76, "ses": 0.35},
+    {"dosya": "sfx/boing.wav", "t": 12.92, "ses": 0.5},
+    {"dosya": "sfx/kalp_atisi.wav", "t": 14.1, "ses": 0.6},
+    {"dosya": "sfx/pop.wav", "t": 14.92, "ses": 0.6},
+    {"dosya": "sfx/pop.wav", "t": 16.18, "ses": 0.5},
+    {"dosya": "sfx/pop.wav", "t": 16.42, "ses": 0.5},
+    {"dosya": "sfx/pop.wav", "t": 16.74, "ses": 0.5},
+    {"dosya": "sfx/pop.wav", "t": 17.22, "ses": 0.5},
+    {"dosya": "sfx/pop.wav", "t": 17.88, "ses": 0.5},
+    {"dosya": "sfx/dusus.wav", "t": 18.52, "ses": 0.8},
+    {"dosya": "sfx/whoosh.wav", "t": 19.7, "ses": 0.5},
+    {"dosya": "sfx/uzgun_trombon.wav", "t": 22.0, "ses": 0.25},
+    {"dosya": "sfx/boing.wav", "t": 25.16, "ses": 0.5}
+  ]
+}

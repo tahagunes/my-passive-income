@@ -1,0 +1,39 @@
+{
+  "slug": "ornek",
+  "fps": 30,
+  "genislik": 1080,
+  "yukseklik": 1920,
+  "sure": 6,
+  "sesDosyasi": "",
+  "karakterler": {
+    "asci": {"ad": "Aşçı Rıza", "ten": "#f2c09a", "sac": {"stil": "kisa", "renk": "#2b2b2b"}, "goz": "nokta", "burun": "buyuk", "allik": true, "sapka": {"tip": "asci", "renk": "#ffffff"}, "kiyafet": {"tip": "onluk", "renk": "#f7f7f7"}, "pantolon": "#3d3d3d"},
+    "dedektif": {"ad": "Dedektif Cemil", "ten": "#f0b98d", "sac": {"stil": "kisa", "renk": "#3b2a20"}, "goz": "nokta", "burun": "buyuk", "biyik": "burma", "allik": true, "sapka": {"tip": "fotr", "renk": "#7a4e2d"}, "kiyafet": {"tip": "ceket", "renk": "#2f8f83", "renk2": "#f4e9d8", "kravat": "#c0392b"}},
+    "kral": {"ad": "Kral Kerem", "ten": "#f7d2b4", "sac": {"stil": "diken", "renk": "#2b2b2b"}, "goz": "buyuk", "kas": "kalin", "sapka": {"tip": "tac", "renk": "#f5c518"}, "kiyafet": {"tip": "kapusonlu", "renk": "#3a3d46", "renk2": "#9fd8ff"}},
+    "nine": {"ad": "Nine", "ten": "#f2c6a0", "goz": "buyuk", "gozluk": "yuvarlak", "allik": true, "sapka": {"tip": "basortusu", "renk": "#5b6fa8"}, "kiyafet": {"tip": "cuppe", "renk": "#6a4c93", "renk2": "#e9c46a"}, "vucut": "sisman"},
+    "dede": {"ad": "Dede", "ten": "#eebc94", "sac": {"stil": "kel_yan", "renk": "#cfcfcf"}, "goz": "buyuk", "sakal": "sakal", "sakalRenk": "#e8e8e8", "sapka": {"tip": "takke", "renk": "#ffffff"}, "kiyafet": {"tip": "cuppe", "renk": "#d1495b", "renk2": "#f4d35e"}},
+    "cocuk": {"ad": "Ali", "ten": "#e8b48a", "sac": {"stil": "kivircik", "renk": "#5a3825"}, "goz": "buyuk", "kiyafet": {"tip": "tisort", "renk": "#f4a261"}, "vucut": "cocuk", "pantolon": "#264653"}
+  },
+  "sahneler": [
+    {
+      "id": "s1", "bas": 0, "bit": 3,
+      "arkaplan": {"tip": "mutfak"},
+      "kamera": {"zoom": [1.0, 1.15], "odakY": [0.55, 0.6]},
+      "oyuncular": [
+        {"id": "asci", "x": 0.3, "poz": "kollar_havada", "ifade": "mutlu"},
+        {"id": "dedektif", "x": 0.72, "poz": "tut", "elde": "buyutec", "ifade": "supheli", "giris": "sag"}
+      ]
+    },
+    {
+      "id": "s2", "bas": 3, "bit": 6, "gecis": "zoom",
+      "arkaplan": {"tip": "gece_sehir"},
+      "oyuncular": [
+        {"id": "nine", "x": 0.3, "ifade": "uykulu"},
+        {"id": "dede", "x": 0.72, "ifade": "saskin", "aksiyonlar": [{"t": 4, "tip": "zipla"}]}
+      ]
+    }
+  ],
+  "yazilar": [{"metin": "utanç arşivi", "bas": 3, "bit": 6, "stil": "etiket"}],
+  "satirlar": [],
+  "agiz": "",
+  "efektler": []
+}
