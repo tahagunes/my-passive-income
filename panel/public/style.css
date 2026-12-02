@@ -31,6 +31,7 @@ body { background: var(--zemin); color: var(--metin); font: 14px/1.45 "Segoe UI"
 .duzen { display: grid; grid-template-columns: minmax(0, 1fr) 430px; height: calc(100% - 52px); }
 .sahne { position: relative; overflow: hidden; display: flex; flex-direction: column; }
 .ofis-kap { flex: 1; overflow: auto; padding: 8px 16px; }
+.ofis-baslik { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .ofis-ad { margin: 8px 0 0; font-size: 16px; font-weight: 800; }
 .ofis-ad small { font-weight: 500; color: var(--soluk); font-size: 13px; margin-left: 6px; }
 svg.ofis { width: 100%; display: block; }
@@ -75,7 +76,18 @@ details summary { cursor: pointer; font-weight: 700; }
 .ders pre { white-space: pre-wrap; font: 12px/1.45 "Segoe UI", sans-serif; margin: 6px 0 0; }
 dialog { border: 1px solid var(--cizgi); border-radius: 14px; background: var(--kart); color: var(--metin); max-width: 560px; width: 92vw; box-shadow: var(--golge); }
 dialog::backdrop { background: rgba(0,0,0,.35); }
+.ders-rapor pre { white-space: pre-wrap; font: 13px/1.5 "Segoe UI", sans-serif; margin: 0; }
+.ders-rapor .ilerleme { color: var(--soluk); font-size: 12px; }
+.yeni-rozet { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--vurgu2); color: #fff; margin-left: 6px; font-weight: 700; }
 /* ofis svg */
+.cam { fill: #cfeaf3; fill-opacity: .45; stroke: #2a2320; stroke-width: 1; }
+.bina-yazi { font: 900 22px "Segoe UI", sans-serif; fill: #8a7656; letter-spacing: 4px; }
+.koridor-yazi { font: 800 12px "Segoe UI", sans-serif; fill: #fff3e4; letter-spacing: 2px; }
+.balon circle { animation: nokta 1s ease-in-out infinite; }
+.balon .n1 { animation-delay: .15s; }
+.balon .n2 { animation-delay: .3s; }
+@keyframes nokta { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.zarf { pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
 .oda { cursor: pointer; }
 .oda:hover .zeminp { filter: brightness(1.06); }
 .etiket-kutu { fill: #fffdf8; stroke: #d9ccb6; }

@@ -27,6 +27,7 @@ const MODEL = ENV.PANEL_MODEL || 'sonnet';
 // ---------- Ajan kadrosu (ofis düzeni arayüzde) ----------
 const KADRO = [
   {id: 'sef', ad: 'Şef (Orkestra)', ofis: 'uretim'},
+  {id: 'ders-analisti', ad: 'Ders Analisti', ofis: 'uretim'},
   {id: 'senarist', ad: 'Senarist', ofis: 'uretim'},
   {id: 'karakter-tasarimci', ad: 'Karakter Tasarımcı', ofis: 'uretim'},
   {id: 'ses', ad: 'Seslendirme', ofis: 'uretim'},
@@ -143,8 +144,8 @@ function hikayeler() {
 function durumOzeti() {
   const g = TOKEN[BUGUN()] || {};
   return {
-    ajanlar: KADRO.map((k) => ({...k, ...AJAN[k.id], tokenBugun: g[k.id] || 0})),
-    tokenBugun: Object.values(g).reduce((a, b) => a + b, 0),
+    ajanlar: KADRO.map((k) => ({...k, ...AJAN[k.id], tokenBugun: (g[k.id] || 0) + (DEMO_TOKEN[k.id] || 0)})),
+    tokenBugun: Object.values(g).reduce((a, b) => a + b, 0) + Object.values(DEMO_TOKEN).reduce((a, b) => a + b, 0),
     is: AKTIF ? isOzeti(AKTIF) : null,
     kuyruk: KUYRUK.map(isOzeti),
   };
@@ -178,7 +179,7 @@ function sonraki() {
   AKTIF.durum = 'calisiyor';
   AKTIF.baslangic = Date.now();
   yayinla('durum', durumOzeti());
-  (AKTIF.tur === 'claude' ? claudeCalistir : komutCalistir)(AKTIF);
+  ({claude: claudeCalistir, demo: demoCalistir}[AKTIF.tur] || komutCalistir)(AKTIF);
 }
 function isBitti(is, basarili, ozet) {
   is.durum = basarili ? 'bitti' : 'hata';
@@ -202,7 +203,8 @@ const IZINLI_ARACLAR = [
 ];
 const PANEL_ONSOZ = (slug) =>
   `PANEL MODU: Kullanıcı seninle web panelinden konuşuyor. Ona soru sorma, onay bekleme; sadece istenen adımı yap ve CLAUDE.md'deki akış ile ders kurallarına uy. ` +
-  `Hikaye: ${slug} (klasör hikayeler/${slug}/). Ajanları Task aracıyla çağır; Task'ı ASLA run_in_background ile çağırma (arka plandaki ajanlar araç izni alamaz). Birbirinden bağımsız ajanları aynı mesajda birden çok Task ile paralel çağırabilirsin. Bash komutlarını tek başına ve yalnızca 'python tools/<araç>.py ...' biçiminde yaz: cd, &&, ;, |, sleep kullanma (izin verilmez). İş bitince kullanıcıya 2-4 cümlelik Türkçe özet yaz; bir sonraki adımda kullanıcının panelden ne yapması gerektiğini söyle.\n\n`;
+  (slug ? `Hikaye: ${slug} (klasör hikayeler/${slug}/). ` : 'Belirli bir hikaye yok. ') +
+  `Ajanları Task aracıyla çağır; Task'ı ASLA run_in_background ile çağırma (arka plandaki ajanlar araç izni alamaz). Birbirinden bağımsız ajanları aynı mesajda birden çok Task ile paralel çağırabilirsin. Bash komutlarını tek başına ve yalnızca 'python tools/<araç>.py ...' biçiminde yaz: cd, &&, ;, |, sleep kullanma (izin verilmez). İş bitince kullanıcıya 2-4 cümlelik Türkçe özet yaz; bir sonraki adımda kullanıcının panelden ne yapması gerektiğini söyle.\n\n`;
 
 function etkinlikMetni(ad, girdi) {
   const dosya = (p) => (p ? path.basename(String(p)) : '');
@@ -229,13 +231,14 @@ function etkinlikMetni(ad, girdi) {
 }
 
 function claudeCalistir(is) {
-  const panelP = path.join(HIK, is.slug, 'panel.json');
-  const panel = okuJson(panelP, {});
+  // taze: hikaye oturumundan bağımsız, her seferinde yeni oturum (ör. ders analizi)
+  const panelP = is.slug && !is.taze ? path.join(HIK, is.slug, 'panel.json') : null;
+  const panel = panelP ? okuJson(panelP, {}) : {};
   const args = ['-p', PANEL_ONSOZ(is.slug) + is.istem, '--output-format', 'stream-json', '--verbose', '--model', MODEL, '--permission-mode', 'acceptEdits', '--allowedTools', ...IZINLI_ARACLAR];
   if (panel.oturum) args.push('--resume', panel.oturum);
   else {
     panel.oturum = randomUUID();
-    yazJson(panelP, panel);
+    if (panelP) yazJson(panelP, panel);
     args.push('--session-id', panel.oturum);
   }
   logla(is, 'basla', is.baslik, 'sef');
@@ -343,6 +346,126 @@ function komutCalistir(is) {
   p.on('close', (kod) => {
     if (is.ajan) ajanAyarla(is.ajan, kod === 0 ? 'uyuyor' : 'hata', kod === 0 ? 'bitti' : son);
     isBitti(is, kod === 0, son);
+  });
+}
+
+// ---------- Sanal senaryo (demo) ----------
+// Claude çağırmadan, gerçek işle aynı olayları (görev, araç, bitti) zamanlı olarak üretir.
+// Token sayaçları sadece bellekte tutulur ve demo bitince sıfırlanır.
+const DEMO_TOKEN = {};
+function demoAkisi() {
+  const A = [];
+  let t = 0;
+  const ek = (dt, f) => A.push([(t += dt), f]);
+  const gorev = (dt, ajan, aciklama) => ek(dt, {gorev: ajan, m: aciklama});
+  const is_ = (dt, ajan, etk) => ek(dt, {a: ajan, e: etk});
+  const bit = (dt, ajan, etk) => ek(dt, {bitti: ajan, e: etk});
+  const sef = (dt, metin) => ek(dt, {sef: metin});
+  sef(0.5, 'Yeni hikaye (sanal): "Kedi her gece televizyon kumandasını saklıyor."');
+  gorev(1.5, 'senarist', 'Senaryoyu yaz');
+  is_(1, 'senarist', 'okuyor: dersler/senarist.md');
+  is_(3, 'senarist', 'okuyor: 00_konu.md');
+  is_(3, 'senarist', 'yazıyor: 01_senaryo.md');
+  is_(4, 'senarist', 'yazıyor: 01_notlar.md');
+  bit(3, 'senarist', '7 satır, 3 karakter, 24 sn');
+  sef(1, 'Senaryo onaylandı (sanal). Karakter tasarımı ve seslendirme paralel başlıyor.');
+  gorev(1, 'karakter-tasarimci', 'Karakterleri tasarla');
+  gorev(0.3, 'ses', 'ElevenLabs seslendirme');
+  is_(0.7, 'karakter-tasarimci', 'okuyor: 01_notlar.md');
+  is_(0.4, 'ses', 'ElevenLabs: 1/7 satır');
+  is_(2.5, 'karakter-tasarimci', 'yazıyor: 04_karakterler.json');
+  is_(0.5, 'ses', 'ElevenLabs: 4/7 satır');
+  is_(3, 'ses', 'ElevenLabs: 7/7 satır');
+  is_(0.5, 'karakter-tasarimci', 'çalıştırıyor: karakter_onizle');
+  bit(1.5, 'ses', 'kayit.wav 24,3 sn (612 kredi)');
+  is_(2, 'karakter-tasarimci', 'okuyor: 04_karakterler.png');
+  bit(3, 'karakter-tasarimci', 'nine, dede, kedi Pamuk');
+  gorev(1, 'hizalayici', 'Sesi hizala');
+  is_(1, 'hizalayici', 'çalıştırıyor: hizala');
+  is_(3, 'hizalayici', 'yazıyor: 03_agiz.json');
+  bit(2, 'hizalayici', '61 kelime, eşleşme %100');
+  gorev(1, 'yonetmen', 'Storyboard çiz');
+  is_(1, 'yonetmen', 'okuyor: dersler/yonetmen.md');
+  is_(3, 'yonetmen', 'yazıyor: storyboard · sahne 1-3');
+  is_(4, 'yonetmen', 'yazıyor: storyboard · sahne 4-6');
+  is_(4, 'yonetmen', 'çalıştırıyor: render (kontrol)');
+  is_(3, 'yonetmen', 'okuyor: kontrol kareleri');
+  bit(2, 'yonetmen', '6 sahne, 2 kamera hareketi');
+  gorev(1, 'efektci', 'Efekt ve müzik yerleştir');
+  is_(1, 'efektci', 'okuyor: kutuphane/katalog.json');
+  is_(3, 'efektci', 'yazıyor: 06_efektler.json');
+  bit(2, 'efektci', '9 efekt + müzik');
+  gorev(1, 'montajci', 'Birleştir ve render et');
+  is_(1, 'montajci', 'çalıştırıyor: birlestir');
+  for (const y of [15, 40, 65, 90]) is_(2.5, 'montajci', `render %${y}`);
+  bit(2, 'montajci', 'kedi-kumanda.mp4 hazır (24 sn)');
+  sef(1, 'Video hazır. Sosyal Medya Ofisi üç platformda paralel çalışıyor.');
+  const ad = {yt: 'YouTube', ig: 'Instagram', tt: 'TikTok'};
+  const pt = t + 1;
+  ['yt', 'ig', 'tt'].forEach((p, i) => {
+    t = pt + i * 0.8;
+    gorev(0, `${p}-seo`, `${ad[p]} SEO`);
+    is_(1, `${p}-seo`, 'okuyor: 01_senaryo.md');
+    is_(2 + i, `${p}-seo`, 'çalıştırıyor: seo_oneri');
+    is_(3, `${p}-seo`, 'yazıyor: seo.json');
+    bit(2, `${p}-seo`, 'ana ifade: "kedi kumanda"');
+    gorev(1, `${p}-aciklama`, `${ad[p]} açıklama`);
+    is_(1, `${p}-aciklama`, 'okuyor: seo.json');
+    is_(3, `${p}-aciklama`, 'yazıyor: metin.json');
+    bit(2 + i, `${p}-aciklama`, 'başlık + açıklama + hashtag');
+    gorev(1, `${p}-yayinci`, `${ad[p]} yayın paketi`);
+    is_(1, `${p}-yayinci`, 'çalıştırıyor: yayin_paketi');
+    is_(3, `${p}-yayinci`, 'okuyor: kapak.png');
+    bit(2, `${p}-yayinci`, 'paket hazır, yayın bekliyor');
+  });
+  t = Math.max(...A.map((x) => x[0]));
+  sef(1.5, 'Bitti: üç platformun paketi hazır. Hiçbir şey yayınlanmadı (sanal senaryo, token harcanmadı).');
+  return A.sort((a, b) => a[0] - b[0]);
+}
+function demoCalistir(is) {
+  for (const k of Object.keys(DEMO_TOKEN)) delete DEMO_TOKEN[k];
+  const zam = [];
+  const jeton = (a, n) => (DEMO_TOKEN[a] = (DEMO_TOKEN[a] || 0) + n);
+  const rnd = (a, b) => Math.round(a + Math.random() * (b - a));
+  const bitir = (ok, ozet) => {
+    zam.forEach(clearTimeout);
+    for (const a of Object.values(AJAN)) if (a.isId === is.id) Object.assign(a, {durum: 'uyuyor', etkinlik: ok ? 'görev bitti' : 'durduruldu'});
+    setTimeout(() => {
+      for (const k of Object.keys(DEMO_TOKEN)) delete DEMO_TOKEN[k];
+      yayinla('durum', durumOzeti());
+    }, 8000);
+    isBitti(is, ok, ozet);
+  };
+  is.surec = {kill: () => bitir(false, 'Sanal senaryo durduruldu.')};
+  const akis = demoAkisi();
+  akis.forEach(([sn, f], i) => {
+    zam.push(setTimeout(() => {
+      if (f.sef) {
+        AJAN.sef.isId = is.id;
+        jeton('sef', rnd(400, 1500));
+        ajanAyarla('sef', 'calisiyor', 'yönetiyor');
+        logla(is, 'metin', f.sef, 'sef');
+      } else if (f.gorev) {
+        AJAN[f.gorev].isId = is.id;
+        jeton('sef', rnd(300, 900));
+        ajanAyarla('sef', 'calisiyor', `görev veriyor: ${f.gorev}`);
+        ajanAyarla(f.gorev, 'calisiyor', 'başlıyor…', 'sanal');
+        logla(is, 'gorev', `${f.gorev}: ${f.m}`, 'sef');
+      } else if (f.a) {
+        jeton(f.a, rnd(900, 4000));
+        ajanAyarla(f.a, 'calisiyor', f.e);
+        logla(is, 'arac', f.e, f.a);
+      } else if (f.bitti) {
+        jeton(f.bitti, rnd(500, 1500));
+        ajanAyarla(f.bitti, 'uyuyor', f.e);
+        logla(is, 'gorev-bitti', f.bitti, f.bitti);
+        logla(is, 'metin', f.e, f.bitti);
+      }
+      if (i === akis.length - 1) {
+        ajanAyarla('sef', 'uyuyor', 'beklemede');
+        bitir(true, 'Sanal senaryo tamamlandı.');
+      }
+    }, sn * 1000));
   });
 }
 
@@ -481,9 +604,22 @@ const sunucu = http.createServer(async (req, res) => {
     }
     if (yol === '/api/ders' && req.method === 'POST') {
       const g = JSON.parse((await govde(req)).toString('utf8'));
-      if (!g.slug) return json(res, 400, {hata: 'hikaye seç'});
-      const is = isEkle({tur: 'claude', slug: g.slug, baslik: `Ders kaydı: ${g.ajan}`, istem: `ders: ${g.ajan}: ${g.metin}\nCLAUDE.md'deki "Ders kaydı" kuralına göre dersler/${g.ajan}.md dosyasına yaz. Başka bir şey yapma.`});
+      const metin = String(g.metin || '').trim();
+      if (!metin) return json(res, 400, {hata: 'problem metni boş'});
+      const slug = g.slug && fs.existsSync(path.join(HIK, g.slug)) ? g.slug : null;
+      const is = isEkle({
+        tur: 'claude', slug, taze: true, ders: true, baslik: 'Ders analizi',
+        istem:
+          `Kullanıcı ekipte gördüğü problemleri yazdı. ders-analisti ajanını Task ile çağır ve şu metni olduğu gibi ver; ` +
+          `problemleri ayrıştırıp ilgili ajanların ders defterlerine yazsın. ${slug ? `Bağlam hikayesi: ${slug} (gerekirse hikayeler/${slug}/ dosyalarına bakabilir). ` : 'Belirli bir hikaye bağlamı yok; hikaye alanına "genel" yazılsın. '}` +
+          `Sen ve ajan YALNIZCA dersler/*.md dosyalarını düzenleyin; video, senaryo veya kodu düzeltmeyin. ` +
+          `Bitince ajanın raporunu (hangi problem hangi deftere, yeni/güncellendi) kullanıcıya aynen aktar.\n\n` +
+          `KULLANICININ PROBLEMLERİ:\n---\n${metin}\n---`,
+      });
       return json(res, 200, isOzeti(is));
+    }
+    if (yol === '/api/demo' && req.method === 'POST') {
+      return json(res, 200, isOzeti(isEkle({tur: 'demo', slug: null, baslik: 'Sanal senaryo: Kedi ve kumanda'})));
     }
     if (yol === '/api/is/durdur' && req.method === 'POST') {
       if (AKTIF?.surec) AKTIF.surec.kill();

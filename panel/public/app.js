@@ -32,23 +32,29 @@ const ton = (hex, a) => {
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 };
 
+// Tek büyük ofis binası (x: 0..22.3, y: 0..18). Arka-sol (x=0) ve arka-sağ (y=0) dış duvar.
+const BINA = {w: 22.3, d: 19.6, koridor: [10.55, 14.05]};
+const PW = 5.35, PD = 5.1; // prodüksiyon odası
 const ODALAR = [
-  // Prodüksiyon Ofisi (4x2)
-  {id: 'sef', baslik: 'ŞEF', renk: '#e9c46a', x: 0, y: 0, w: 5, d: 5, ajanlar: ['sef'], ofis: 'uretim'},
-  {id: 'senarist', baslik: 'SENARYO', renk: '#e76f51', x: 5.6, y: 0, w: 5, d: 5, ajanlar: ['senarist']},
-  {id: 'karakter', baslik: 'KARAKTER', renk: '#f4a261', x: 11.2, y: 0, w: 5, d: 5, ajanlar: ['karakter-tasarimci']},
-  {id: 'ses', baslik: 'SES STÜDYOSU', renk: '#5fa8d3', x: 16.8, y: 0, w: 5, d: 5, ajanlar: ['ses']},
-  {id: 'hizalayici', baslik: 'HİZALAMA', renk: '#90be6d', x: 0, y: 5.6, w: 5, d: 5, ajanlar: ['hizalayici']},
-  {id: 'yonetmen', baslik: 'YÖNETMEN', renk: '#577590', x: 5.6, y: 5.6, w: 5, d: 5, ajanlar: ['yonetmen']},
-  {id: 'efektci', baslik: 'EFEKT', renk: '#b5838d', x: 11.2, y: 5.6, w: 5, d: 5, ajanlar: ['efektci']},
-  {id: 'montajci', baslik: 'MONTAJ', renk: '#6d597a', x: 16.8, y: 5.6, w: 5, d: 5, ajanlar: ['montajci']},
-  // Sosyal Medya Ofisi
-  {id: 'yt', baslik: 'YOUTUBE', renk: '#e63946', x: 0, y: 0, w: 7, d: 5.4, sosyal: true, ajanlar: ['yt-seo', 'yt-aciklama', 'yt-yayinci']},
-  {id: 'ig', baslik: 'INSTAGRAM', renk: '#c13584', x: 7.6, y: 0, w: 7, d: 5.4, sosyal: true, ajanlar: ['ig-seo', 'ig-aciklama', 'ig-yayinci']},
-  {id: 'tt', baslik: 'TIKTOK', renk: '#2b2d42', x: 15.2, y: 0, w: 7, d: 5.4, sosyal: true, ajanlar: ['tt-seo', 'tt-aciklama', 'tt-yayinci']},
-];
+  {id: 'sef', baslik: 'ŞEF', renk: '#e9c46a', ajanlar: ['sef', 'ders-analisti']},
+  {id: 'senarist', baslik: 'SENARYO', renk: '#e76f51', ajanlar: ['senarist']},
+  {id: 'karakter', baslik: 'KARAKTER', renk: '#f4a261', ajanlar: ['karakter-tasarimci']},
+  {id: 'ses', baslik: 'SES STÜDYOSU', renk: '#5fa8d3', ajanlar: ['ses']},
+  {id: 'hizalayici', baslik: 'HİZALAMA', renk: '#90be6d', ajanlar: ['hizalayici']},
+  {id: 'yonetmen', baslik: 'YÖNETMEN', renk: '#577590', ajanlar: ['yonetmen']},
+  {id: 'efektci', baslik: 'EFEKT', renk: '#b5838d', ajanlar: ['efektci']},
+  {id: 'montajci', baslik: 'MONTAJ', renk: '#6d597a', ajanlar: ['montajci']},
+].map((o, i) => ({...o, x: 0.15 + (i % 4) * (PW + 0.2), y: 0.15 + Math.floor(i / 4) * (PD + 0.2), w: PW, d: PD}));
+ODALAR.push(
+  ...[
+    {id: 'yt', baslik: 'YOUTUBE', renk: '#e63946', ajanlar: ['yt-seo', 'yt-aciklama', 'yt-yayinci']},
+    {id: 'ig', baslik: 'INSTAGRAM', renk: '#c13584', ajanlar: ['ig-seo', 'ig-aciklama', 'ig-yayinci']},
+    {id: 'tt', baslik: 'TIKTOK', renk: '#2b2d42', ajanlar: ['tt-seo', 'tt-aciklama', 'tt-yayinci']},
+  ].map((o, i) => ({...o, sosyal: true, x: 0.15 + i * 7.4, y: BINA.koridor[1], w: 7.2, d: 5.4}))
+);
 const AVATAR = {
   sef: {sac: '#3b2a20', sapka: 'tac', giysi: '#264653'},
+  'ders-analisti': {sac: '#7a7a7a', sapka: 'gozluk', giysi: '#8d6a9f'},
   senarist: {sac: '#5a3825', sapka: 'bere', giysi: '#e76f51'},
   'karakter-tasarimci': {sac: '#2b2b2b', sapka: 'bere2', giysi: '#f4a261'},
   ses: {sac: '#8d5524', sapka: 'kulaklik', giysi: '#5fa8d3'},
@@ -89,6 +95,7 @@ function avatarCiz(id, durum, [px, py]) {
   const dis = el('svg:g', {transform: `translate(${px},${py})`}, g);
   if (durum === 'uyuyor') dis.append(el('svg:text', {class: 'zzz', x: 12, y: -30, 'font-size': 13, 'font-weight': 800, fill: '#7a6f63'}, 'z z'));
   if (durum === 'hata') dis.append(el('svg:text', {x: 14, y: -28, 'font-size': 20, 'font-weight': 900, fill: '#d62828'}, '!'));
+  if (durum === 'calisiyor') dis.append(el('svg:g', {class: 'balon', transform: 'translate(20,-34)'}, el('svg:rect', {x: -2, y: -11, width: 30, height: 18, rx: 9, fill: '#fffaf1', stroke: '#2a2320', 'stroke-width': 1.3}), ...[0, 1, 2].map((i) => el('svg:circle', {class: 'n' + i, cx: 6 + i * 7, cy: -2, r: 2.4, fill: '#e76f51'}))));
   return dis;
 }
 
@@ -107,41 +114,70 @@ function etiketCiz(ajan, [px, py], genis) {
   return g;
 }
 
-function ofisCiz() {
-  odalariCiz($('#ofis-uretim'), ODALAR.filter((o) => !o.sosyal));
-  odalariCiz($('#ofis-sosyal'), ODALAR.filter((o) => o.sosyal));
+const POZ = {}; // ajan id -> masa ekran koordinatı (uçan zarflar için)
+const ucanlar = el('svg:g', {class: 'ucanlar'});
+
+function bolme(points, renk) {
+  // alt kısım dolu, üst kısım cam
+  return el('svg:polygon', {points, fill: renk, stroke: '#2a2320', 'stroke-width': 1});
 }
 
-function odalariCiz(svg, odalar) {
+function ofisCiz() {
+  const svg = $('#ofis');
   const ajanlar = Object.fromEntries((D.durum?.ajanlar || []).map((a) => [a.id, a]));
   svg.innerHTML = '';
-  svg.append(
-    el('svg:defs', {}, el('svg:filter', {id: 'golge', x: '-20%', y: '-20%', width: '140%', height: '160%'}, el('svg:feDropShadow', {dx: 0, dy: 2, stdDeviation: 2, 'flood-opacity': 0.18})))
-  );
+  svg.append(el('svg:defs', {}, el('svg:filter', {id: 'golge', x: '-20%', y: '-20%', width: '140%', height: '160%'}, el('svg:feDropShadow', {dx: 0, dy: 2, stdDeviation: 2, 'flood-opacity': 0.18}))));
   const kok = el('svg:g');
+  const ust = el('svg:g');
   svg.append(kok);
-  const ust = el('svg:g'); // etiketler en üstte
-  const mx_ = Math.max(...odalar.map((o) => o.x + o.w));
-  const my_ = Math.max(...odalar.map((o) => o.y + o.d));
-  kok.append(el('svg:polygon', {points: nok([-0.8, -0.8, -0.05], [mx_ + 0.8, -0.8, -0.05], [mx_ + 0.8, my_ + 0.8, -0.05], [-0.8, my_ + 0.8, -0.05]), fill: 'var(--zemin2)', stroke: 'var(--cizgi)', 'stroke-width': 2}));
-  for (const o of [...odalar].sort((a, b) => a.x + a.y - (b.x + b.y))) {
+  const {w: BW, d: BD} = BINA;
+  const [k1, k2] = BINA.koridor;
+  const DH = 2.9; // dış duvar yüksekliği
+
+  // zemin döşemesi (kalınlıklı)
+  kok.append(...kutu(-0.25, -0.25, -0.35, BW + 0.5, BD + 0.5, 0.35, '#cdbb9a'));
+  kok.append(el('svg:polygon', {points: nok([0, 0], [BW, 0], [BW, BD], [0, BD]), fill: '#e8dcc4', stroke: '#2a2320', 'stroke-width': 1}));
+  // dış duvarlar (arka-sağ y=0, arka-sol x=0) + pencereler
+  kok.append(
+    el('svg:polygon', {points: nok([0, 0, 0], [BW, 0, 0], [BW, 0, DH], [0, 0, DH]), fill: '#f3ead8', stroke: '#2a2320', 'stroke-width': 1.2}),
+    el('svg:polygon', {points: nok([0, 0, 0], [0, BD, 0], [0, BD, DH], [0, 0, DH]), fill: '#e2d6bf', stroke: '#2a2320', 'stroke-width': 1.2}),
+    el('svg:polygon', {points: nok([0, 0, DH], [BW, 0, DH], [BW, -0.25, DH], [-0.25, -0.25, DH], [-0.25, BD, DH], [0, BD, DH]), fill: '#b9a685', stroke: '#2a2320', 'stroke-width': 1})
+  );
+  for (let x = 1.4; x < BW - 1; x += 2.75) kok.append(el('svg:polygon', {class: 'pencere', points: nok([x, 0, 1.75], [x + 1.6, 0, 1.75], [x + 1.6, 0, 2.6], [x, 0, 2.6]), fill: '#bfe3f0', stroke: '#2a2320', 'stroke-width': 1}));
+  for (let y = 1.4; y < BD - 1; y += 2.75) kok.append(el('svg:polygon', {class: 'pencere', points: nok([0, y, 1.75], [0, y + 1.6, 1.75], [0, y + 1.6, 2.6], [0, y, 2.6]), fill: '#a9d3e3', stroke: '#2a2320', 'stroke-width': 1}));
+  // bina tabelası
+  const [tx, ty] = iso(BW / 2 - 3.2, 0, DH - 0.25);
+  kok.append(el('svg:text', {class: 'bina-yazi', transform: `matrix(0.866,0.5,0,1,${tx},${ty})`}, 'AJAN OFİSİ'));
+
+  const odaCiz = (o) => {
     const {x, y, w, d, renk} = o;
-    const H = 2.1;
+    const H = o.sosyal ? 1.05 : 1.55, CAM = o.sosyal ? 0.5 : 0.85; // koridora bakan duvar alçak
     const g = el('svg:g', {class: 'oda', on: {click: () => ajanAc(o.ajanlar.length === 1 ? o.ajanlar[0] : null, o)}});
-    g.append(
-      el('svg:polygon', {class: 'zeminp', points: nok([x, y], [x + w, y], [x + w, y + d], [x, y + d]), fill: ton(renk, 0.78), stroke: '#2a2320', 'stroke-width': 1}),
-      el('svg:polygon', {points: nok([x, y, 0], [x + w, y, 0], [x + w, y, H], [x, y, H]), fill: renk, stroke: '#2a2320', 'stroke-width': 1}),
-      el('svg:polygon', {points: nok([x, y, 0], [x, y + d, 0], [x, y + d, H], [x, y, H]), fill: ton(renk, -0.15), stroke: '#2a2320', 'stroke-width': 1}),
-      // duvar süsleri
-      el('svg:polygon', {points: nok([x + 0.8, y, 1.0], [x + 1.6, y, 1.0], [x + 1.6, y, 1.7], [x + 0.8, y, 1.7]), fill: '#fff8e7', stroke: '#2a2320', 'stroke-width': 1}),
-      el('svg:polygon', {points: nok([x, y + 1.2, 0.9], [x, y + 2.4, 0.9], [x, y + 2.4, 1.6], [x, y + 1.2, 1.6]), fill: ton(renk, 0.5), stroke: '#2a2320', 'stroke-width': 1}),
-      // halı
-      el('svg:polygon', {points: nok([x + 0.9, y + d - 2.2], [x + w - 0.9, y + d - 2.2], [x + w - 0.9, y + d - 0.7], [x + 0.9, y + d - 0.7]), fill: ton(renk, 0.25), stroke: ton(renk, -0.3), 'stroke-width': 2, 'stroke-dasharray': '6 4'})
-    );
-    // oda adı (zemine yazılı)
-    const [ex, ey] = iso(x + 0.35, y + d - 0.35);
+    g.append(el('svg:polygon', {class: 'zeminp', points: nok([x, y], [x + w, y], [x + w, y + d], [x, y + d]), fill: ton(renk, 0.8), stroke: ton(renk, -0.35), 'stroke-width': 1.2}));
+    // bölme duvarlar: binanın dış duvarına dayanmayan kenarlar
+    if (y > 0.5) {
+      g.append(
+        bolme(nok([x, y, 0], [x + w, y, 0], [x + w, y, CAM], [x, y, CAM]), renk),
+        el('svg:polygon', {class: 'cam', points: nok([x, y, CAM], [x + w, y, CAM], [x + w, y, H], [x, y, H])}),
+        el('svg:polyline', {points: nok([x, y, H], [x + w, y, H]), stroke: '#2a2320', 'stroke-width': 1.5, fill: 'none'})
+      );
+      for (let i = 1; i < w; i += 1.5) g.append(el('svg:polyline', {points: nok([x + i, y, CAM], [x + i, y, H]), stroke: ton(renk, -0.3), 'stroke-width': 1}));
+    } else {
+      g.append(el('svg:polygon', {points: nok([x, y + 0.02, 0], [x + w, y + 0.02, 0], [x + w, y + 0.02, 0.35], [x, y + 0.02, 0.35]), fill: renk, stroke: '#2a2320', 'stroke-width': 1}));
+    }
+    if (x > 0.5) {
+      g.append(
+        bolme(nok([x, y, 0], [x, y + d, 0], [x, y + d, CAM], [x, y, CAM]), ton(renk, -0.15)),
+        el('svg:polygon', {class: 'cam', points: nok([x, y, CAM], [x, y + d, CAM], [x, y + d, H], [x, y, H])}),
+        el('svg:polyline', {points: nok([x, y, H], [x, y + d, H]), stroke: '#2a2320', 'stroke-width': 1.5, fill: 'none'})
+      );
+    } else {
+      g.append(el('svg:polygon', {points: nok([x + 0.02, y, 0], [x + 0.02, y + d, 0], [x + 0.02, y + d, 0.35], [x + 0.02, y, 0.35]), fill: ton(renk, -0.15), stroke: '#2a2320', 'stroke-width': 1}));
+    }
+    // halı
+    g.append(el('svg:polygon', {points: nok([x + 0.9, y + d - 2.1], [x + w - 0.9, y + d - 2.1], [x + w - 0.9, y + d - 0.6], [x + 0.9, y + d - 0.6]), fill: ton(renk, 0.3), stroke: ton(renk, -0.3), 'stroke-width': 2, 'stroke-dasharray': '6 4'}));
+    const [ex, ey] = iso(x + 0.35, y + d - 0.3);
     g.append(el('svg:text', {class: 'oda-yazi', transform: `matrix(0.866,0.5,-0.866,0.5,${ex},${ey})`}, o.baslik));
-    // masalar + avatarlar
     const n = o.ajanlar.length;
     o.ajanlar.forEach((id, i) => {
       const a = ajanlar[id] || {id, ad: id, durum: 'uyuyor'};
@@ -149,23 +185,67 @@ function odalariCiz(svg, odalar) {
       const mw = n === 1 ? 2.2 : 1.7;
       const my = y + 1.9;
       const ag = el('svg:g', {class: a.durum});
-      ag.append(avatarCiz(id, a.durum, iso(mx + mw / 2, my - 0.55, 0.55)));
+      const av = iso(mx + mw / 2, my - 0.55, 0.55);
+      POZ[id] = [av[0], av[1] - 20];
+      ag.append(avatarCiz(id, a.durum, av));
       ag.append(...kutu(mx, my, 0, mw, 0.9, 0.7, '#c9a27a'));
-      // monitör
       ag.append(el('svg:polygon', {class: 'ekran', points: nok([mx + 0.35, my + 0.3, 0.75], [mx + mw - 0.35, my + 0.3, 0.75], [mx + mw - 0.35, my + 0.3, 1.45], [mx + 0.35, my + 0.3, 1.45]), fill: '#3b4a5a', stroke: '#2a2320', 'stroke-width': 1.2}));
       g.append(ag);
       const [lx, ly] = iso(mx + mw / 2, my - 0.6, 2.25 + (n > 1 && i % 2 ? 0.9 : 0));
       ust.append(etiketCiz(a, [lx, ly - 4], n === 1));
     });
-    // bitki
     const [bx, by] = iso(x + w - 0.6, y + 0.6);
     g.append(el('svg:rect', {x: bx - 6, y: by - 12, width: 12, height: 12, rx: 2, fill: '#e07a5f', stroke: '#2a2320'}), el('svg:circle', {cx: bx, cy: by - 22, r: 11, fill: '#5aa469', stroke: '#2a2320'}));
     kok.append(g);
+  };
+
+  const sirala = (l) => [...l].sort((a, b) => a.x + a.y - (b.x + b.y));
+  sirala(ODALAR.filter((o) => !o.sosyal)).forEach(odaCiz);
+
+  // koridor: yolluk, kanat yazıları, su sebili, kanepe, bitkiler
+  kok.append(el('svg:polygon', {points: nok([0, k1], [BW, k1], [BW, k2], [0, k2]), fill: '#d9ceb8', stroke: 'none'}));
+  kok.append(el('svg:polygon', {points: nok([1.2, k1 + 0.55], [BW - 1.2, k1 + 0.55], [BW - 1.2, k2 - 0.55], [1.2, k2 - 0.55]), fill: '#c97b63', stroke: '#2a2320', 'stroke-width': 1}));
+  kok.append(el('svg:polygon', {points: nok([1.4, k1 + 0.7], [BW - 1.4, k1 + 0.7], [BW - 1.4, k2 - 0.7], [1.4, k2 - 0.7]), fill: 'none', stroke: '#f1d3b3', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}));
+  for (const [x0, metin] of [[2.4, '▲ PRODÜKSİYON KANADI'], [12.4, '▼ SOSYAL MEDYA KANADI']]) {
+    const [ex, ey] = iso(x0, k1 + 1.95);
+    kok.append(el('svg:text', {class: 'koridor-yazi', transform: `matrix(0.866,0.5,-0.866,0.5,${ex},${ey})`}, metin));
   }
+  kok.append(...kutu(BW - 0.9, k1 + 0.45, 0, 0.6, 0.6, 1.1, '#e9eef2'));
+  kok.append(...kutu(BW - 0.85, k1 + 0.5, 1.1, 0.5, 0.5, 0.5, '#7cc6e6'));
+  kok.append(...kutu(0.35, k1 + 0.4, 0, 0.7, 1.2, 0.45, '#6d8a96'), ...kutu(0.35, k1 + 0.4, 0.45, 0.25, 1.2, 0.45, '#5b7783'));
+  for (const xx of [8.4, 15.9]) {
+    const [bx, by] = iso(xx, k1 + 0.3);
+    kok.append(el('svg:rect', {x: bx - 7, y: by - 14, width: 14, height: 14, rx: 2, fill: '#e07a5f', stroke: '#2a2320'}), el('svg:circle', {cx: bx, cy: by - 26, r: 13, fill: '#4f9a5f', stroke: '#2a2320'}));
+  }
+
+  sirala(ODALAR.filter((o) => o.sosyal)).forEach(odaCiz);
   kok.append(ust);
   const b = kok.getBBox();
   svg.setAttribute('viewBox', `${b.x - 10} ${b.y - 10} ${b.width + 20} ${b.height + 20}`);
   svg.style.aspectRatio = `${b.width + 20} / ${b.height + 20}`;
+  svg.append(ucanlar);
+}
+
+// Görev zarfı: Şef'ten ajana (gidiş) ya da ajandan Şef'e (bitti, yeşil onay)
+function ucur(kimden, kime, bitti) {
+  const A = POZ[kimden], B = POZ[kime];
+  if (!A || !B || kimden === kime) return;
+  const g = el('svg:g', {class: 'zarf'});
+  if (bitti) g.append(el('svg:circle', {r: 11, fill: '#2a9d8f', stroke: '#fff', 'stroke-width': 2}), el('svg:path', {d: 'M -5 0 l 3.5 4 l 6.5 -8', stroke: '#fff', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round'}));
+  else g.append(el('svg:rect', {x: -12, y: -8, width: 24, height: 16, rx: 2, fill: '#fffaf1', stroke: '#2a2320', 'stroke-width': 1.5}), el('svg:path', {d: 'M -12 -8 L 0 2 L 12 -8', fill: 'none', stroke: '#2a2320', 'stroke-width': 1.5}), el('svg:circle', {cx: 0, cy: 2, r: 3, fill: '#e76f51'}));
+  ucanlar.append(g);
+  const sure = 1300, t0 = performance.now();
+  const tepe = Math.min(A[1], B[1]) - 90;
+  const adim = (now) => {
+    const t = Math.min(1, (now - t0) / sure);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const x = A[0] + (B[0] - A[0]) * e;
+    const y = (1 - e) * (1 - e) * A[1] + 2 * (1 - e) * e * tepe + e * e * B[1];
+    g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(1 + Math.sin(t * Math.PI) * 0.35).toFixed(2)})`);
+    if (t < 1) requestAnimationFrame(adim);
+    else g.remove();
+  };
+  requestAnimationFrame(adim);
 }
 
 // ---------------- Ajan detayı ----------------
@@ -327,15 +407,18 @@ function detayCiz() {
 // ---------------- Kayıt ----------------
 function kayitSatiri(s) {
   const ajan = (D.durum?.ajanlar || []).find((a) => a.id === s.ajan);
-  return el('div', {class: 's ' + s.tur}, el('span', {class: 'z'}, saat(s.t).slice(0, 5)), el('span', {class: 'a', title: s.ajan || ''}, ajan?.ad || s.ajan || ''), el('span', {class: 'm'}, s.metin));
+  return el('div', {class: 's ' + s.tur}, el('span', {class: 'z'}, saat(s.t).slice(0, 5)), el('span', {class: 'a', title: s.ajan || ''}, ({yt: 'YT ', ig: 'IG ', tt: 'TT '}[String(s.ajan).slice(0, 2)] && String(s.ajan)[2] === '-' ? {yt: 'YT ', ig: 'IG ', tt: 'TT '}[String(s.ajan).slice(0, 2)] : '') + (ajan?.ad || s.ajan || '')), el('span', {class: 'm'}, s.tur === 'gorev-bitti' ? '✓ görev bitti' : s.metin));
 }
 function kayitEkle(s) {
+  if (D.dersIs && s.is === D.dersIs) dersIlerleme(s);
+  if (s.tur === 'gorev') ucur('sef', String(s.metin).split(':')[0].trim());
+  if (s.tur === 'gorev-bitti') ucur(s.metin, 'sef', true);
   D.kayit.push(s);
   if (D.kayit.length > 600) D.kayit.shift();
   const k = $('#canliKayit');
-  k.append(kayitSatiri(s));
-  if (k.children.length > 600) k.firstChild.remove();
-  k.parentElement.scrollTop = k.parentElement.scrollHeight;
+  k.prepend(kayitSatiri(s)); // en yeni en üstte
+  if (k.children.length > 600) k.lastChild.remove();
+  if (k.parentElement.scrollTop < 40) k.parentElement.scrollTop = 0;
 }
 
 // ---------------- Üst bilgi ----------------
@@ -355,7 +438,7 @@ function ustCiz() {
   if (d.is) {
     c.append(...[
       el('b', {}, '⏳ ' + d.is.baslik),
-      el('span', {class: 'ipucu'}, `${d.is.slug} · ${Math.round((Date.now() - d.is.baslangic) / 1000)} sn`),
+      el('span', {class: 'ipucu'}, `${d.is.slug || 'sanal'} · ${Math.round((Date.now() - d.is.baslangic) / 1000)} sn`),
       d.kuyruk.length ? el('span', {class: 'ipucu'}, `+${d.kuyruk.length} sırada`) : null,
       el('button', {class: 'tehlike', on: {click: () => confirm('Çalışan iş durdurulsun mu?') && api('/api/is/durdur', {})}}, 'Durdur')
     ].filter(Boolean));
@@ -363,24 +446,58 @@ function ustCiz() {
 }
 
 // ---------------- Dersler ----------------
-async function derslerCiz() {
+async function derslerCiz(onceki) {
   D.dersler = await api('/api/dersler');
-  const sec = $('#dersAjan');
-  sec.innerHTML = '';
+  const ad = (id) => (D.durum?.ajanlar || []).find((a) => a.id === id);
+  const etiket = (id) => {
+    const a = ad(id);
+    const p = {yt: 'YouTube ', ig: 'Instagram ', tt: 'TikTok '}[id.slice(0, 2)];
+    return (p && id[2] === '-' ? p : '') + (a?.ad || id);
+  };
+  $('#dersBaglamAd').textContent = D.secili ? `Seçili hikayeyi bağlam olarak ver (${D.secili})` : 'Hikaye seçili değil, genel ders olarak yazılır';
+  $('#dersBaglam').disabled = !D.secili;
   const liste = $('#dersListe');
   liste.innerHTML = '';
   for (const [ajan, metin] of Object.entries(D.dersler)) {
-    sec.append(el('option', {value: ajan}, ajan));
     const sayi = (metin.match(/^## D\d+/gm) || []).length;
-    liste.append(el('details', {class: 'kart ders'}, el('summary', {}, `${ajan} `, el('small', {}, `(${sayi} ders)`)), el('pre', {}, metin)));
+    const degisti = onceki && onceki[ajan] !== metin;
+    liste.append(el('details', {class: 'kart ders', open: degisti || null}, el('summary', {}, `${etiket(ajan)} `, el('small', {}, `(${sayi} ders)`), degisti ? el('span', {class: 'yeni-rozet'}, 'güncellendi') : null), el('pre', {}, metin)));
   }
+}
+// güvenli: önce kaçış, sonra yalnızca **kalın** ve `kod`
+const basitMd = (t) =>
+  String(t)
+    .replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c])
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+function dersIlerleme(s) {
+  const k = $('#dersSonuc');
+  if (s.tur === 'bitti' || s.tur === 'hata') {
+    const onceki = D.dersOnceki;
+    D.dersIs = null;
+    k.innerHTML = '';
+    k.append(el('div', {class: 'kart ders-rapor'}, el('h3', {}, s.tur === 'bitti' ? 'Analiz tamam' : 'Analiz hata verdi'), el('pre', {html: basitMd(s.metin)})));
+    $('#dersEkle').disabled = false;
+    derslerCiz(onceki);
+    return;
+  }
+  const ajan = (D.durum?.ajanlar || []).find((a) => a.id === s.ajan);
+  const satir = s.tur === 'gorev-bitti' ? '✓ görev bitti' : s.metin;
+  const ilerleme = k.querySelector('.ilerleme');
+  if (ilerleme) ilerleme.textContent = `${ajan?.ad || s.ajan || ''}: ${String(satir).slice(0, 140)}`;
 }
 $('#dersEkle').addEventListener('click', async () => {
   const metin = $('#dersMetin').value.trim();
   if (!metin) return;
-  if (!D.secili) return alert('Önce Hikayeler sekmesinden bir hikaye seç (ders o bağlamda yazılır).');
-  await api('/api/ders', {ajan: $('#dersAjan').value, metin, slug: D.secili});
+  const slug = $('#dersBaglam').checked && D.secili ? D.secili : null;
+  D.dersOnceki = {...D.dersler};
+  const is = await api('/api/ders', {metin, slug});
+  D.dersIs = is.id;
+  $('#dersEkle').disabled = true;
   $('#dersMetin').value = '';
+  const k = $('#dersSonuc');
+  k.innerHTML = '';
+  k.append(el('div', {class: 'kart ders-rapor'}, el('h3', {}, '⏳ Ders Analisti çalışıyor'), el('div', {class: 'ilerleme'}, is.durum === 'bekliyor' ? 'sırada bekliyor…' : 'başlıyor…'), el('details', {}, el('summary', {}, 'Gönderdiğin metin'), el('pre', {}, metin))));
 });
 
 // ---------------- Başlangıç ----------------
@@ -391,6 +508,10 @@ document.querySelectorAll('.sekmeler button').forEach((b) =>
     if (b.dataset.sekme === 'dersler') derslerCiz();
   })
 );
+$('#demoBtn').addEventListener('click', async () => {
+  if (D.durum?.is && !confirm('Şu an bir iş çalışıyor; sanal senaryo sıraya eklensin mi?')) return;
+  await api('/api/demo', {});
+});
 $('#yeniForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const konu = $('#konu').value.trim();

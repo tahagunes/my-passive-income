@@ -30,6 +30,8 @@ Adım 2 senaryo onayından hemen sonra, kullanıcı kayıt yaparken çalışabil
 - **"<aşama> tekrar"** → ilgili ajanı geri bildirimle tekrar çalıştır, sonra ona bağlı sonraki aşamaları da yenile.
 
 ## Ders kaydı (öğrenen ekip)
+Kullanıcı birden çok problemi serbest metinle verdiğinde (panelde "Ders defterleri" sekmesi), `ders-analisti` ajanını çağır: problemleri ayrıştırır, sorumlu ajanları bulur, defterlere yazar ve rapor verir. Tek bir geri bildirimde aşağıdaki kuralı kendin uygulayabilirsin.
+
 Kullanıcı bir eksik/yanlış söylediğinde:
 1. Hatanın hangi ajanın sorumluluğu olduğunu belirle (emin değilsen kullanıcıya sor).
 2. `dersler/<ajan>.md` dosyasına, dosyadaki biçimle yeni bir ders ekle: kısa başlık, tarih, hikaye slug'ı, **Sorun**, **Kural** (genellenebilir ve uygulanabilir yaz; tek seferlik düzeltme değil), varsa **Örnek**.

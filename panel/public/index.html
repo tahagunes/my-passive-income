@@ -15,10 +15,11 @@
 <main class="duzen">
   <section class="sahne">
     <div class="ofis-kap" id="ofisKap">
-      <h2 class="ofis-ad">Prodüksiyon Ofisi <small>hikaye → video</small></h2>
-      <svg id="ofis-uretim" class="ofis" xmlns="http://www.w3.org/2000/svg"></svg>
-      <h2 class="ofis-ad">Sosyal Medya Ofisi <small>SEO → açıklama → yayın paketi</small></h2>
-      <svg id="ofis-sosyal" class="ofis" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ofis-baslik">
+        <h2 class="ofis-ad">Ofis <small>prodüksiyon kanadı → koridor → sosyal medya kanadı</small></h2>
+        <button id="demoBtn" class="ikincil" title="Claude çağırmadan, token harcamadan tüm ekibin bir hikayeyi işleyişini canlı oynatır">▶ Sanal senaryo</button>
+      </div>
+      <svg id="ofis" class="ofis" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
     <div class="is-cubugu" id="isCubugu"></div>
   </section>
@@ -39,12 +40,13 @@
     </div>
     <div class="sekme gizli" id="sekme-dersler">
       <div class="kart">
-        <label for="dersAjan">Ajana ders ekle</label>
-        <select id="dersAjan"></select>
-        <textarea id="dersMetin" rows="3" placeholder="Ne yanlış gitti, bundan sonra ne yapmalı?"></textarea>
-        <button id="dersEkle" class="birincil">Deftere yazdır</button>
-        <p class="ipucu">Seçili hikaye bağlamında Şef bu notu genellenebilir bir kurala çevirip deftere yazar.</p>
+        <label for="dersMetin">Gördüğün problemler</label>
+        <textarea id="dersMetin" rows="7" placeholder="Aklına gelen her şeyi serbestçe yaz, ajan ayırmana gerek yok. Ör:&#10;- 5. saniyede altyazı sesten önce geliyor&#10;- dede çok kısa kalmış, nineyle aynı boyda olmalı&#10;- YouTube başlığı çok uzun, hashtag'ler alakasız&#10;- kapı açılınca hiç ses yok"></textarea>
+        <label class="satir ipucu" style="font-weight:500"><input type="checkbox" id="dersBaglam" checked> <span id="dersBaglamAd">Seçili hikayeyi bağlam olarak ver</span></label>
+        <button id="dersEkle" class="birincil">Analiz et, derslere yazdır</button>
+        <p class="ipucu">Ders Analisti problemleri ayrıştırır, her birini sorumlu ajanın defterine genellenebilir bir kural olarak yazar; aynı konuda eski ders varsa onu günceller.</p>
       </div>
+      <div id="dersSonuc"></div>
       <div id="dersListe"></div>
     </div>
     <div class="sekme gizli" id="sekme-kayit">
