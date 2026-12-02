@@ -1,0 +1,21 @@
+{
+  "anaKelimeler": ["kumanda kayboldu", "televizyon kumandası kayboldu", "kumanda nerede", "komik animasyon", "dede nine"],
+  "aramaIfadeleri": [
+    "kumanda kayboldu",
+    "evde kumanda kayboldu",
+    "televizyon kumandası kayboldu",
+    "kumanda nerede",
+    "komik animasyon",
+    "komik kısa animasyon"
+  ],
+  "hashtagHavuzu": ["#komedi", "#animasyon", "#komikanimasyon", "#kumanda", "#dedeninDolabi", "#dedemvenine"],
+  "baslikAdaylari": [
+    "Kumanda kayboldu mu? Dedenin 30 yıllık dolabında 147 tane çıktı (merak)",
+    "Nine dolabı açtı, dede suçüstü yakalandı: 147 kumanda (şok)",
+    "Evde kumanda kayboldu, suçlu kim? Cevap dedenin dolabında (soru)",
+    "Her evde kumandayı saklayan bir dede vardır (ilişkilendirme)",
+    "Komik animasyon: dedenin açtırmadığı dolaptan ne çıktı? (merak/soru)"
+  ],
+  "yayinSaatiOnerisi": "Akşam 19:00-22:00 (hafta içi) veya hafta sonu öğleden sonra; ölçülmüş veri değil, genel öneri. Yayından sonra kendi TikTok analitiğinden doğrulanmalı.",
+  "notlar": "DOĞRULAMA (seo_oneri.py, kaynak google, 2026-12-02): Google'ın otomatik tamamlama önerilerinde gerçekten görünenler: 'kumanda kayboldu', 'evde kumanda kayboldu', 'televizyon kumandası kayboldu', 'kumanda nerede', 'komik animasyon', 'komik kısa animasyon(lar)'. Bunlar aramaIfadeleri'nde. Hacim/istatistik iddiası yok. Çıkarılanlar: 'dedemin dolabı' (öneriler bir TV dizisine ait: kaç bölüm, final, izle; arama niyeti uyuşmuyor, ana kelime yapılmadı, sadece hikaye adı olarak #dedeninDolabi etiketinde kaldı), 'dede nine komik video', 'komik aile animasyonu', 'dede ve nine komik', 'kumandayı saklamak', 'kumanda saklayan dede' (hiç öneri dönmedi, doğrulanamadı), 'dedemin sırrı' (denenmedi, tahmindi). Not: 'kumanda kayboldu' aramaları çoğunlukla pratik çözüm arayanlar (marka/ne yapmalıyım); komik içerik için 'komik animasyon' ile birlikte kullan. Açıklama ilk kelimelerinde 'kumanda kayboldu' veya 'komik animasyon' geçsin, 1-2 cümle + 3-6 hashtag (öneri: #komedi #animasyon #kumanda #dedeninDolabi). #fyp kullanma. Kapak: nine şaşkın yüz ifadesi + kumanda yığını, yazı 'DOLAPTA NE VAR?'. Yorum sorusu: 'Sizin evde kumandayı kim saklıyor?'. Sayı senaryoyla tutarlı: yüz kırk yedi (147)."
+}

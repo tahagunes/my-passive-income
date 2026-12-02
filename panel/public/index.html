@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajan Ofisi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust">
+  <div class="logo">Ajan Ofisi</div>
+  <div class="ozet" id="ozet">yükleniyor…</div>
+  <div class="rozetler" id="rozetler"></div>
+</header>
+<main class="duzen">
+  <section class="sahne">
+    <div class="ofis-kap" id="ofisKap">
+      <h2 class="ofis-ad">Prodüksiyon Ofisi <small>hikaye → video</small></h2>
+      <svg id="ofis-uretim" class="ofis" xmlns="http://www.w3.org/2000/svg"></svg>
+      <h2 class="ofis-ad">Sosyal Medya Ofisi <small>SEO → açıklama → yayın paketi</small></h2>
+      <svg id="ofis-sosyal" class="ofis" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="is-cubugu" id="isCubugu"></div>
+  </section>
+  <aside class="yan">
+    <nav class="sekmeler">
+      <button data-sekme="hikaye" class="aktif">Hikayeler</button>
+      <button data-sekme="dersler">Ders defterleri</button>
+      <button data-sekme="kayit">Canlı kayıt</button>
+    </nav>
+    <div class="sekme" id="sekme-hikaye">
+      <form class="kart yeni" id="yeniForm">
+        <label for="konu">Yeni hikaye</label>
+        <textarea id="konu" rows="3" placeholder="Kaba olayı ya da konuyu yaz… (ör. Dedenin kimseye açtırmadığı bir dolabı var…)"></textarea>
+        <button type="submit" class="birincil">Senaryoyu yazdır</button>
+      </form>
+      <div id="hikayeListe" class="liste"></div>
+      <div id="hikayeDetay"></div>
+    </div>
+    <div class="sekme gizli" id="sekme-dersler">
+      <div class="kart">
+        <label for="dersAjan">Ajana ders ekle</label>
+        <select id="dersAjan"></select>
+        <textarea id="dersMetin" rows="3" placeholder="Ne yanlış gitti, bundan sonra ne yapmalı?"></textarea>
+        <button id="dersEkle" class="birincil">Deftere yazdır</button>
+        <p class="ipucu">Seçili hikaye bağlamında Şef bu notu genellenebilir bir kurala çevirip deftere yazar.</p>
+      </div>
+      <div id="dersListe"></div>
+    </div>
+    <div class="sekme gizli" id="sekme-kayit">
+      <div id="canliKayit" class="kayit"></div>
+    </div>
+  </aside>
+</main>
+<dialog id="ajanDialog">
+  <div id="ajanIcerik"></div>
+  <form method="dialog"><button class="ikincil">Kapat</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

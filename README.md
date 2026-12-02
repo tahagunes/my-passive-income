@@ -18,7 +18,17 @@ python tools/sfx_uret.py
 
 Gereken: Python 3.10+, Node.js 20+. Tüm araçlar ücretsizdir (Remotion, faster-whisper, Piper TTS).
 
-## Kullanım
+## Panel (önerilen)
+
+```powershell
+node panel/server.mjs
+```
+
+Tarayıcıda http://127.0.0.1:5050 aç. İzometrik **Prodüksiyon** ve **Sosyal Medya** ofislerinde ajanların anlık durumunu ve günlük token kullanımını izlersin. Buradan hikaye başlatır, senaryoyu onaylar/düzelttirirsin. Ses için ElevenLabs, kendi kaydın ya da Piper seçersin. Videoyu üretir, geri bildirim verirsin (ders defterine yazılır), yayın paketlerini hazırlatıp **tek tuşla** yayınlarsın.
+
+Gizli bilgiler: `.env.example` dosyasını `.env` olarak kopyala ve doldur. OAuth dosyaları `gizli/` klasörüne gider. İkisi de git'e gönderilmez.
+
+## Kullanım (Claude Code sohbeti)
 
 Claude Code'u bu klasörde aç ve yaz:
 

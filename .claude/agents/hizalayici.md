@@ -10,7 +10,7 @@ Sen ekibin **Hizalayıcı**sısın (ses → zamanlama). Sadece araç çalıştı
 ## Başlarken
 1. `dersler/hizalayici.md` dosyasını OKU; kurallar önceliklidir.
 2. `hikayeler/<slug>/02_ses/` klasörüne bak:
-   - `kayit.*` (wav/mp3/m4a/ogg/webm) varsa → gerçek kayıt var, onu kullan.
+   - `kayit.*` (wav/mp3/m4a/ogg/webm) varsa → kayıt var, onu kullan. Yanında `elevenlabs.json` varsa kayıt ElevenLabs'tan gelmiştir: `hizala.py` kelime zamanlarını doğrudan oradan alır (Whisper atlanır, `kaynak: elevenlabs`).
    - Yoksa ve ana oturum "test sesiyle devam" dediyse → `python tools/test_sesi.py <slug>` (Piper TTS; `04_karakterler.json`'daki perde/hız ayarlarını kullanır, bu yüzden karakter tasarımından SONRA çalıştır).
    - İkisi de yoksa dur ve kaydın beklendiğini bildir.
 

@@ -52,6 +52,7 @@ Koordinatlar 0..1 arası oranlardır: `x` = soldan sağa, `y` = yukarıdan aşa�
 | `vucut` | normal, sisman, zayif, cocuk (cocuk otomatik %80 boyut) |
 | `ses.perde` | test sesinde perde: 0.8 (kalın) … 1.25 (ince/çocuk). Sadece Piper test sesi için. |
 | `ses.hiz` | 0.85 … 1.2 |
+| `elevenlabs` | (ops.) ElevenLabs ses ayarı: `stability` 0–1 (düşük = daha duygulu/değişken), `similarity_boost` 0–1 (vars. 0.8), `style` 0–1 (abartı), `speed` 0.7–1.2. Ses kimliği `.env` → `ELEVENLABS_VOICE_ID`; karakterler aynı klon sesi bu ayarlarla ayrışır. |
 | `ekSvg` | Opsiyonel ek çizim (SVG içeriği, `<svg>` etiketi olmadan). Karakter koordinatları: genişlik 500, yükseklik 1000, kafa merkezi (250,260) yarıçap 165, gövde y=440..770, ayak y≈1000. Örn. yara bandı, kolye, papyon. |
 
 - **Anlatıcı** (ekranda görünmeyen ses) mutlaka `"gorunmez": true` ile tanımlanır.

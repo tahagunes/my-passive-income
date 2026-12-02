@@ -54,6 +54,8 @@ x = np.clip(x, -32768, 32767).astype(np.int16)
 
 cikti = d / "02_ses" / "kayit.wav"
 cikti.parent.mkdir(exist_ok=True)
+for eski in list(cikti.parent.glob("kayit.*")) + [cikti.parent / "elevenlabs.json"]:
+    eski.unlink(missing_ok=True)  # başka kaynaktan kalan kayıt/zamanlama karışmasın
 with wave.open(str(cikti), "wb") as w:
     w.setnchannels(1)
     w.setsampwidth(2)

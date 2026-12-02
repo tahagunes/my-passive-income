@@ -8,3 +8,9 @@ hikayeler/*/cikti/
 __pycache__/
 durum/
 *.pyc
+.env
+hikayeler/*/02_ses/elevenlabs_onbellek/
+gizli/
+hikayeler/*/panel_kayit.jsonl
+hikayeler/*/panel.json
+hikayeler/*/yayin/*/kapak_props.json

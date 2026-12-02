@@ -26,6 +26,27 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
+_AYAR: dict | None = None
+
+
+def ayar(ad: str, varsayilan: str = "") -> str:
+    """Gizli/ortam ayarı: önce ortam değişkeni, sonra proje kökündeki .env dosyası."""
+    global _AYAR
+    import os
+
+    if ad in os.environ:
+        return os.environ[ad]
+    if _AYAR is None:
+        _AYAR = {}
+        p = KOK / ".env"
+        if p.exists():
+            for satir in p.read_text(encoding="utf-8").splitlines():
+                if "=" in satir and not satir.strip().startswith("#"):
+                    k, v = satir.split("=", 1)
+                    _AYAR[k.strip()] = v.strip().strip('"').strip("'")
+    return _AYAR.get(ad) or varsayilan
+
+
 def hikaye_dir(slug: str) -> Path:
     d = HIKAYELER / slug
     if not d.exists():

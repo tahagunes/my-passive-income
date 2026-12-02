@@ -13,17 +13,62 @@
     "hizalayici": {
       "durum": "bitti",
       "not": "53 kelime, eşleşme %100, süre 26.5 sn",
-      "zaman": "2026-12-02T14:55:17"
+      "zaman": "2026-12-02T15:24:54"
     },
     "montajci": {
       "durum": "bitti",
       "not": "render: test-dolap.mp4",
       "zaman": "2026-12-02T15:16:59"
+    },
+    "yt-seo": {
+      "durum": "bitti",
+      "not": "5 baslik adayi, arama ifadeleri seo.json icinde",
+      "zaman": "2026-12-02T15:38:02"
+    },
+    "ig-seo": {
+      "durum": "bitti",
+      "not": "SEO hazır: 5 başlık adayı, 6 arama ifadesi, 8 hashtag",
+      "zaman": "2026-12-02T15:38:36"
+    },
+    "tt-seo": {
+      "durum": "bitti",
+      "not": "Arama ifadeleri Google önerileriyle doğrulandı; 5 başlık adayı hazır",
+      "zaman": "2026-12-02T15:38:46"
+    },
+    "yt-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T15:38:29"
+    },
+    "ig-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T15:39:04"
+    },
+    "tt-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T15:39:05"
+    },
+    "yt-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T15:39:31"
+    },
+    "ig-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T15:40:11"
+    },
+    "tt-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T15:40:32"
     }
   },
   "son": {
-    "ajan": "montajci",
+    "ajan": "tt-yayinci",
     "durum": "bitti",
-    "zaman": "2026-12-02T15:16:59"
+    "zaman": "2026-12-02T15:40:32"
   }
 }

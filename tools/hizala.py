@@ -15,7 +15,7 @@ import wave
 
 import numpy as np
 
-from ortak import FFMPEG, FPS, calistir, durum, hikaye_dir, normallestir, senaryo_satirlari, yaz_json
+from ortak import FFMPEG, FPS, calistir, durum, hikaye_dir, normallestir, oku_json, senaryo_satirlari, yaz_json
 
 ap = argparse.ArgumentParser()
 ap.add_argument("slug")
@@ -38,19 +38,29 @@ with wave.open(str(ses_wav), "rb") as w:
     x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
 sure = len(x) / sr
 
-# ---- 2) whisper ----
-durum(a.slug, "hizalayici", "calisiyor", f"whisper ({a.model}) çalışıyor")
-from faster_whisper import WhisperModel  # noqa: E402
-
 satirlar = senaryo_satirlari(a.slug)
-ipucu = " ".join(s["metin"] for s in satirlar)[:800]
-model = WhisperModel(a.model, device="cpu", compute_type="int8")
-segs, _ = model.transcribe(str(ses_wav), language="tr", word_timestamps=True, initial_prompt=ipucu, vad_filter=True)
-wk = []
-for s in segs:
-    for w in s.words or []:
-        wk.append({"k": w.word.strip(), "bas": float(w.start), "bit": float(w.end)})
-yaz_json(d / "03_whisper.json", {"kelimeler": wk})
+
+# ---- 2) kelime zamanları: ElevenLabs verdiyse onu kullan, yoksa whisper ----
+el_p = d / "02_ses" / "elevenlabs.json"
+el = oku_json(el_p) if el_p.exists() and kayit.name == "kayit.wav" else None
+if el and [s["metin"] for s in el["satirlar"]] != [s["metin"] for s in satirlar]:
+    print("UYARI: senaryo ElevenLabs sesinden sonra değişmiş; whisper ile hizalanacak. (Yeni ses için elevenlabs_ses.py tekrar çalıştır.)")
+    el = None
+if el:
+    durum(a.slug, "hizalayici", "calisiyor", "ElevenLabs zamanları kullanılıyor")
+    wk = [k for s in el["satirlar"] for k in s["kelimeler"]]
+else:
+    durum(a.slug, "hizalayici", "calisiyor", f"whisper ({a.model}) çalışıyor")
+    from faster_whisper import WhisperModel  # noqa: E402
+
+    ipucu = " ".join(s["metin"] for s in satirlar)[:800]
+    model = WhisperModel(a.model, device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(str(ses_wav), language="tr", word_timestamps=True, initial_prompt=ipucu, vad_filter=True)
+    wk = []
+    for s in segs:
+        for w in s.words or []:
+            wk.append({"k": w.word.strip(), "bas": float(w.start), "bit": float(w.end)})
+yaz_json(d / "03_whisper.json", {"kaynak": "elevenlabs" if el else "whisper", "kelimeler": wk})
 
 # ---- 3) senaryo kelimelerini whisper kelimeleriyle eşle ----
 sk = []  # senaryo kelimeleri
@@ -119,7 +129,7 @@ for si, s in enumerate(satirlar):
         }
     )
 oran = eslesen / max(1, len(sk))
-kaynak = "test-tts" if (d / "02_ses" / "test_sesi.txt").exists() else "kayit"
+kaynak = "elevenlabs" if el else ("test-tts" if (d / "02_ses" / "test_sesi.txt").exists() else "kayit")
 yaz_json(d / "03_zamanlama.json", {"sure": round(sure, 3), "kaynak": kaynak, "eslesmeOrani": round(oran, 3), "satirlar": cikti_satir})
 
 # ---- 4) ağız aç/kapa (kare başına ses enerjisi) ----
