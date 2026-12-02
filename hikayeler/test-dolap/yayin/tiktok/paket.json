@@ -16,6 +16,11 @@
   "etiketler": [],
   "ilkYorum": "Sizin evdeki dede ya da babanın 'kimse dokunmasın' dediği bir şey var mı? Yazın bakalım 👇",
   "gizlilik": "public",
-  "durum": "hazir",
-  "yayin": null
+  "durum": "taslakta",
+  "yayin": {
+    "id": "v_inbox_file~v2.7714819781731502100",
+    "url": "https://www.tiktok.com/@sonunuizletr",
+    "gizlilik": "taslak",
+    "zaman": "2026-12-03T00:23:07"
+  }
 }

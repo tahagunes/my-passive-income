@@ -238,13 +238,13 @@ def ig_hata_metni(d: dict) -> str:
     return f"{e.get('message', '?')} (kod {e.get('code', '?')}/{e.get('error_subcode', '-')})"
 
 
-def ig_kapakli_video(video: Path, kapak: Path) -> Path:
+def kapakli_video(video: Path, kapak: Path) -> Path:
     """Tasarlanan kapağı videonun EN BAŞINA tek kare olarak ekler (Reels kapağı = 0. ms).
     Ses aynı süre kaydırılır; izleyici fark etmez (1/30 sn). Çıktı hikayenin _gecici klasörüne."""
     from ortak import FFMPEG
     import subprocess
 
-    cikti = video.parent.parent / "_gecici" / f"{video.stem}_ig_kapakli.mp4"
+    cikti = video.parent.parent / "_gecici" / f"{video.stem}_kapakli.mp4"
     if cikti.exists() and cikti.stat().st_mtime > max(video.stat().st_mtime, kapak.stat().st_mtime):
         return cikti
     cikti.parent.mkdir(parents=True, exist_ok=True)
@@ -281,7 +281,7 @@ def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
     kapak_karesi = ayar("INSTAGRAM_KAPAK_KARESI", "1") != "0" and kapak is not None and kapak.exists()
     if kapak_karesi:
         print("Kapak videonun ilk karesine ekleniyor...", flush=True)
-        video = ig_kapakli_video(video, kapak)
+        video = kapakli_video(video, kapak)
     deneme = paket.get("igDeneme", ayar("INSTAGRAM_DENEME_REELS", "1") != "0")
 
     alanlar = {
@@ -344,6 +344,192 @@ def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
     return {"id": mid, "url": url, "gizlilik": "deneme" if deneme else "public"}
 
 
+# ---------------------------------------------------------------- TikTok
+TT_API = "https://open.tiktokapis.com/v2"
+TT_KAPSAM = "user.info.basic,video.publish,video.upload"
+
+
+def tt_yonlendirme() -> str:
+    return ayar("TIKTOK_REDIRECT_URI", "http://127.0.0.1:8765/callback")
+
+
+def tt_token_yolu() -> Path:
+    return KOK / ayar("TIKTOK_TOKEN_FILE", "gizli/tiktok_token.json")
+
+
+def tt_token_kaydet(tok: dict) -> dict:
+    tok["bitis"] = time.time() + int(tok.get("expires_in", 86400)) - 120
+    if tok.get("refresh_expires_in"):
+        tok["yenileme_bitis"] = time.time() + int(tok["refresh_expires_in"]) - 3600
+    yol = tt_token_yolu()
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(tok, indent=2), encoding="utf-8")
+    return tok
+
+
+def tt_token_iste(**alan) -> dict:
+    alan.update(client_key=ayar("TIKTOK_CLIENT_KEY"), client_secret=ayar("TIKTOK_CLIENT_SECRET"))
+    kod, _, govde = istek(f"{TT_API}/oauth/token/", urllib.parse.urlencode(alan).encode(),
+                          {"Content-Type": "application/x-www-form-urlencoded", "Cache-Control": "no-cache"})
+    try:
+        d = json.loads(govde)
+    except ValueError:
+        d = {}
+    if kod != 200 or "access_token" not in d:
+        hata(f"TikTok token alınamadı ({kod}): {d.get('error', '')} {d.get('error_description', govde[:300])}")
+    return d
+
+
+def tt_baglan() -> dict:
+    """Tarayıcıda TikTok girişi (kullanıcı kendisi yapar). Desktop PKCE: code_challenge = SHA256 hex."""
+    if not (ayar("TIKTOK_CLIENT_KEY") and ayar("TIKTOK_CLIENT_SECRET")):
+        hata(KURULUM["tiktok"], 2)
+    yon = tt_yonlendirme()
+    u = urllib.parse.urlparse(yon)
+    dogrulayici = secrets.token_urlsafe(48)
+    durum = secrets.token_urlsafe(16)
+    url = "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
+        "client_key": ayar("TIKTOK_CLIENT_KEY"), "scope": TT_KAPSAM, "response_type": "code",
+        "redirect_uri": yon, "state": durum,
+        "code_challenge": hashlib.sha256(dogrulayici.encode()).hexdigest(), "code_challenge_method": "S256",
+    })
+    sonuc: dict = {}
+
+    class Isleyici(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            if "code" in q or "error" in q:
+                sonuc.update({k: v[0] for k, v in q.items()})
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("<h2>TikTok bağlantısı tamam, bu sekmeyi kapatabilirsin.</h2>".encode())
+
+        def log_message(self, *a):
+            pass
+
+    sunucu = http.server.HTTPServer((u.hostname, u.port or 80), Isleyici)
+    sunucu.timeout = 5
+    print("Tarayıcıda TikTok girişi açılıyor. Açılmazsa bu adresi aç:\n" + url, flush=True)
+    webbrowser.open(url)
+    bitis = time.time() + 300
+    while not sonuc and time.time() < bitis:
+        sunucu.handle_request()
+    sunucu.server_close()
+    if not sonuc:
+        hata("5 dakika içinde TikTok girişi tamamlanmadı.")
+    if "error" in sonuc or sonuc.get("state") != durum:
+        hata(f"TikTok girişi reddedildi: {sonuc.get('error_description') or sonuc.get('error', 'state uyuşmadı')}")
+    tok = tt_token_kaydet(tt_token_iste(code=sonuc["code"], grant_type="authorization_code",
+                                        redirect_uri=yon, code_verifier=dogrulayici))
+    print(f"TikTok bağlandı (izinler: {tok.get('scope')}) → {tt_token_yolu().relative_to(KOK)}")
+    return tok
+
+
+def tt_erisim() -> str:
+    yol = tt_token_yolu()
+    tok = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else None
+    if not tok:
+        hata("TikTok bağlı değil: python tools/yayinla.py --baglan tiktok", 2)
+    if tok.get("bitis", 0) > time.time():
+        return tok["access_token"]
+    if tok.get("yenileme_bitis", time.time() + 1) <= time.time():
+        hata("TikTok oturumunun süresi doldu: python tools/yayinla.py --baglan tiktok", 2)
+    yeni = tt_token_iste(grant_type="refresh_token", refresh_token=tok["refresh_token"])
+    return tt_token_kaydet({**tok, **yeni})["access_token"]
+
+
+def tt_post(yol: str, govde: dict, erisim: str) -> dict:
+    kod, _, g = istek(f"{TT_API}/{yol}", json.dumps(govde).encode(),
+                      {"Authorization": f"Bearer {erisim}", "Content-Type": "application/json; charset=UTF-8"}, "POST")
+    try:
+        d = json.loads(g)
+    except ValueError:
+        d = {"error": {"code": f"http_{kod}", "message": g[:300].decode(errors="replace")}}
+    hata_ = d.get("error") or {}
+    if kod != 200 or (hata_.get("code") not in (None, "ok")):
+        d["_hata"] = f"{hata_.get('code')}: {hata_.get('message')} ({kod})"
+    return d
+
+
+def tt_yaratici(erisim: str) -> dict:
+    d = tt_post("post/publish/creator_info/query/", {}, erisim)
+    if d.get("_hata"):
+        hata(f"TikTok hesap bilgisi alınamadı: {d['_hata']}")
+    return d["data"]
+
+
+def tiktok_yukle(slug: str, paket: dict) -> dict:
+    """Varsayılan (TIKTOK_MOD=taslak): video TikTok uygulamasına TASLAK gider; kullanıcı telefondan paylaşır.
+    TIKTOK_MOD=dogrudan → doğrudan paylaşım, gizlilik TIKTOK_GIZLILIK (vars. SELF_ONLY). Denetlenmemiş
+    uygulama doğrudan paylaşımı yalnızca GİZLİ (private) TikTok hesabına yapabilir."""
+    erisim = tt_erisim()
+    video = hikaye_dir(slug) / paket["video"]
+    if not video.exists():
+        hata(f"Video yok: {video}")
+    kapak = hikaye_dir(slug) / paket["kapak"] if paket.get("kapak") else None
+    kapak_karesi = ayar("TIKTOK_KAPAK_KARESI", "1") != "0" and kapak is not None and kapak.exists()
+    if kapak_karesi:
+        print("Kapak videonun ilk karesine ekleniyor...", flush=True)
+        video = kapakli_video(video, kapak)
+    boyut = video.stat().st_size
+    if boyut > 64 * 1024 * 1024:
+        hata("Video 64 MB'tan büyük; parçalı yükleme henüz yok.")
+    kaynak = {"source": "FILE_UPLOAD", "video_size": boyut, "chunk_size": boyut, "total_chunk_count": 1}
+    taslak = ayar("TIKTOK_MOD", "taslak") != "dogrudan"
+
+    if taslak:
+        d = tt_post("post/publish/inbox/video/init/", {"source_info": kaynak}, erisim)
+        gizlilik = "taslak"
+    else:
+        bilgi = tt_yaratici(erisim)
+        secenek = bilgi.get("privacy_level_options") or []
+        gizlilik = paket.get("ttGizlilik") or ayar("TIKTOK_GIZLILIK", "SELF_ONLY")
+        if gizlilik not in secenek:
+            hata(f"TikTok bu gizliliğe izin vermiyor: {gizlilik}. Seçenekler: {secenek}")
+        if bilgi.get("max_video_post_duration_sec") and paket.get("sure") and paket["sure"] > bilgi["max_video_post_duration_sec"]:
+            hata("Video TikTok'un izin verdiği süreden uzun.")
+        post = {
+            "title": paket.get("aciklama", "")[:2200], "privacy_level": gizlilik,
+            "disable_comment": bool(bilgi.get("comment_disabled")), "disable_duet": bool(bilgi.get("duet_disabled")),
+            "disable_stitch": bool(bilgi.get("stitch_disabled")),
+            "video_cover_timestamp_ms": 0 if kapak_karesi else int(float(paket.get("kapakSaniye") or 0) * 1000),
+        }
+        d = tt_post("post/publish/video/init/", {"post_info": post, "source_info": kaynak}, erisim)
+    if d.get("_hata"):
+        ek = (" | Denetlenmemiş uygulama yalnızca gizli hesaba doğrudan paylaşabilir; TIKTOK_MOD=taslak kullan "
+              "ya da TikTok hesabını gizliye al.") if "unaudited" in d["_hata"] else ""
+        hata(f"TikTok yükleme başlatılamadı: {d['_hata']}{ek}")
+    yayin_id, adres = d["data"]["publish_id"], d["data"]["upload_url"]
+
+    print(f"Yükleniyor: {video.name} ({boyut / 1e6:.1f} MB)", flush=True)
+    kod, _, g = istek(adres, video.read_bytes(), {
+        "Content-Type": "video/mp4", "Content-Length": str(boyut), "Content-Range": f"bytes 0-{boyut - 1}/{boyut}",
+    }, "PUT", 900)
+    if kod not in (200, 201):
+        hata(f"TikTok video yüklemesi başarısız ({kod}): {g[:300].decode(errors='replace')}")
+
+    print("TikTok videoyu işliyor...", flush=True)
+    for _ in range(60):
+        s = tt_post("post/publish/status/fetch/", {"publish_id": yayin_id}, erisim)
+        if s.get("_hata"):
+            hata(f"TikTok durum alınamadı: {s['_hata']}")
+        st = s["data"].get("status")
+        if st in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"):
+            break
+        if st == "FAILED":
+            hata(f"TikTok yayını başarısız: {s['data'].get('fail_reason')}")
+        time.sleep(5)
+    else:
+        hata(f"TikTok işleme 5 dakikada bitmedi (publish_id {yayin_id}); uygulamadan kontrol et.")
+    kullanici = ayar("TIKTOK_KULLANICI", "sonunuizletr")
+    ids = s["data"].get("publicaly_available_post_id") or []
+    url = f"https://www.tiktok.com/@{kullanici}/video/{ids[0]}" if ids else f"https://www.tiktok.com/@{kullanici}"
+    print("Taslak TikTok uygulamasına gönderildi; bildirime dokunup paylaş." if st == "SEND_TO_USER_INBOX"
+          else f"Yayınlandı ({gizlilik}): {url}")
+    return {"id": ids[0] if ids else yayin_id, "url": url, "gizlilik": gizlilik}
+
+
 # ---------------------------------------------------------------- Diğer platformlar
 KURULUM = {
     "instagram": (
@@ -351,10 +537,8 @@ KURULUM = {
         "  Unified login → Generate token) ve INSTAGRAM_USER_ID yaz."
     ),
     "tiktok": (
-        "TikTok otomatik yayın henüz bağlı değil. Gerekenler:\n"
-        "  - developers.tiktok.com'da uygulama + Content Posting API (denetlenmemiş uygulama yalnızca 'sadece ben' paylaşabilir)\n"
-        "  - .env: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_ACCESS_TOKEN, TIKTOK_REFRESH_TOKEN\n"
-        "Şimdilik: panelden açıklamayı kopyala, videoyu indir, TikTok'a elle yükle."
+        "TikTok bağlı değil. developers.tiktok.com uygulamasının (Sandbox) Client key/secret'ını .env'e\n"
+        "  TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET olarak yaz, sonra: python tools/yayinla.py --baglan tiktok"
     ),
 }
 
@@ -366,9 +550,17 @@ def main():
     kuru = "--kuru" in args
     args = [a for a in args if a != "--kuru"]
     if len(args) == 2 and args[0] == "--baglan":
-        if args[1] != "youtube":
+        if args[1] == "youtube":
+            yt_baglan(yt_istemci())
+        elif args[1] == "tiktok":
+            tt_baglan()
+        else:
             hata(KURULUM.get(args[1], f"Bilinmeyen platform: {args[1]}"), 2)
-        yt_baglan(yt_istemci())
+        return
+    if args == ["--bilgi", "tiktok"]:
+        b = tt_yaratici(tt_erisim())
+        print(json.dumps({k: b.get(k) for k in ("creator_username", "creator_nickname", "privacy_level_options",
+                                                 "max_video_post_duration_sec")}, ensure_ascii=False))
         return
     if len(args) != 2:
         hata(__doc__)
@@ -390,9 +582,11 @@ def main():
             hata("--kuru yalnızca instagram için.")
         sonuc = youtube_yukle(slug, paket)
     else:
-        hata(KURULUM[platform], 2)
+        if kuru:
+            hata("--kuru yalnızca instagram için.")
+        sonuc = tiktok_yukle(slug, paket)
     paket["yayin"] = {**sonuc, "zaman": datetime.now().isoformat(timespec="seconds")}
-    paket["durum"] = "yayinlandi"
+    paket["durum"] = "taslakta" if sonuc.get("gizlilik") == "taslak" else "yayinlandi"
     yaz_json(paket_yolu, paket)
     print("paket.json güncellendi.")
 

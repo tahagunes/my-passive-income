@@ -75,11 +75,11 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 | `seo_oneri.py "<ifade>" [--kaynak yt\|google] [--genislet]` | ücretsiz anahtar kelime önerileri |
 | `kapak.py <slug> --adaylar 2.1,4.8,...` / `kapak.py <slug> <platform>` | kapak aday sayfası / `kapak.json` tasarımını çizer (+ güvenli alan kontrol görseli) |
 | `yayin_paketi.py <slug> <platform> [--kapak-saniye S]` | paket.json + kapak doğrula/üret (`kapak.json` varsa onu kullanır; önceki yayın kaydını korur) |
-| `yayinla.py <slug> <platform>` / `--baglan youtube` / `<slug> instagram --kuru` | yalnızca kullanıcı onayıyla yayın. YouTube gizli yükler. Instagram'da gizli yok: Reels herkese açık (kapak.png videonun ilk karesine eklenir); `--kuru` yükler ama yayınlamaz |
+| `yayinla.py <slug> <platform>` / `--baglan youtube` / `<slug> instagram --kuru` | yalnızca kullanıcı onayıyla yayın. YouTube gizli yükler. Instagram'da gizli yok: Reels herkese açık (kapak.png videonun ilk karesine eklenir); `--kuru` yükler ama yayınlamaz. TikTok (`--baglan tiktok`) varsayılan olarak videoyu TikTok uygulamasına taslak gönderir, paylaşımı kullanıcı telefondan yapar |
 
 ## Yol haritası
 - [x] Faz 1: Altyapı, motor, ajanlar, ders defterleri
 - [ ] Faz 2: Gerçek hikayelerle test, motoru derslere göre geliştirme (yeni poz/arka plan/geçiş)
 - [x] Faz 3: Dashboard (`panel/`, izometrik ofisler, tam yönetim)
 - [x] Faz 4: Klon ses: Chatterbox (yerel, ücretsiz, varsayılan; ayrı sanal ortam `models/chatterbox-venv`, referans `gizli/chatterbox_ref.wav`). ElevenLabs yedek olarak duruyor.
-- [x] Faz 5: Sosyal Medya Ofisi + tek tuş yayın (YouTube ve Instagram hazır; TikTok geliştirici uygulaması bekleniyor)
+- [x] Faz 5: Sosyal Medya Ofisi + tek tuş yayın (YouTube, Instagram ve TikTok bağlı; TikTok denetimsiz uygulama, taslak modunda)

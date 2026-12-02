@@ -635,7 +635,7 @@ const sunucu = http.createServer(async (req, res) => {
         elevenlabs: var_('ELEVENLABS_API_KEY') && var_('ELEVENLABS_VOICE_ID'),
         youtube: fs.existsSync(path.join(KOK, ENV.YOUTUBE_CLIENT_SECRET_FILE || 'gizli/youtube_client_secret.json')),
         instagram: var_('INSTAGRAM_ACCESS_TOKEN') && var_('INSTAGRAM_USER_ID'),
-        tiktok: var_('TIKTOK_ACCESS_TOKEN'),
+        tiktok: fs.existsSync(path.join(KOK, ENV.TIKTOK_TOKEN_FILE || 'gizli/tiktok_token.json')),
         model: MODEL,
       });
     }
