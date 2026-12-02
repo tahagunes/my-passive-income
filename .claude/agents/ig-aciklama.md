@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **Instagram Reels metin yazarı**sın. SEO uzmanını
 
 ## Başlarken
 1. `dersler/ig-aciklama.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> ig-aciklama calisiyor "metinler yazılıyor"`
 3. Oku: `yayin/instagram/seo.json` (yoksa dur ve ig-seo'nun çalışması gerektiğini bildir), `01_senaryo.md`.
 

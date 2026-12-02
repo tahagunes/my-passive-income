@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **Instagram Reels SEO uzmanı**sın. Ekibin ilk adım
 
 ## Başlarken
 1. `dersler/ig-seo.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> ig-seo calisiyor "SEO araştırması"`
 3. Oku: `01_senaryo.md`, `01_notlar.md`, `00_konu.md`.
 

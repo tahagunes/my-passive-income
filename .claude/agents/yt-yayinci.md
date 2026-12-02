@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **YouTube Shorts yayın sorumlusu**sun. Hiçbir şeyi
 
 ## Başlarken
 1. `dersler/yt-yayinci.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> yt-yayinci calisiyor "yayın paketi hazırlanıyor"`
 3. Oku: `yayin/youtube/metin.json`, `yayin/youtube/seo.json`, `03_zamanlama.json`, `05_storyboard.json`.
 

@@ -21,6 +21,9 @@ Kullanıcıyla Türkçe konuş.
 
 Adım 2 senaryo onayından hemen sonra, kullanıcı kayıt yaparken çalışabilir.
 
+## Kanal
+Videolar **Sonunu İzle** (`@sonunuizle`) kanalında YouTube, Instagram ve TikTok'ta yayınlanır. Kanal kimliği (ad, kullanıcı adları, ton, kanal hashtag'i) `kutuphane/kanal.json` içindedir; sosyal medya ajanları onu okur. Sabit bir konu yok: her video kısa bir olay anlatır ve ters köşe bir sonla biter.
+
 ## Komutlar (kullanıcının söyleyebileceği şeyler)
 - **"yeni hikaye: <konu>"** → kısa ASCII slug seç (ör. `dedenin-dolabi`), `python tools/yeni_hikaye.py <slug> "<konu>"`, sonra `senarist`i çağır. Senaryoyu kullanıcıya göster, onay iste.
 - **"senaryo tamam"** → `karakter-tasarimci`yı çağır, kullanıcıya `01_senaryo.md`'yi okuyup `02_ses/kayit.wav` (veya mp3/m4a) olarak kaydetmesini söyle.

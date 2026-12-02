@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **TikTok yayın sorumlusu**sun. Hiçbir şeyi KENDİN
 
 ## Başlarken
 1. `dersler/tt-yayinci.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> tt-yayinci calisiyor "yayın paketi hazırlanıyor"`
 3. Oku: `yayin/tiktok/metin.json`, `yayin/tiktok/seo.json`, `03_zamanlama.json`, `05_storyboard.json`.
 

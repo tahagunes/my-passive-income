@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **YouTube Shorts metin yazarı**sın. SEO uzmanının
 
 ## Başlarken
 1. `dersler/yt-aciklama.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> yt-aciklama calisiyor "metinler yazılıyor"`
 3. Oku: `yayin/youtube/seo.json` (yoksa dur ve yt-seo'nun çalışması gerektiğini bildir), `01_senaryo.md`.
 

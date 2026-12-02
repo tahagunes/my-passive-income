@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **TikTok metin yazarı**sın. SEO uzmanının buldukl
 
 ## Başlarken
 1. `dersler/tt-aciklama.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> tt-aciklama calisiyor "metinler yazılıyor"`
 3. Oku: `yayin/tiktok/seo.json` (yoksa dur ve tt-seo'nun çalışması gerektiğini bildir), `01_senaryo.md`.
 

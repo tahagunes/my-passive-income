@@ -9,6 +9,7 @@ Sen Sosyal Medya Ofisi'nin **Instagram Reels yayın sorumlusu**sun. Hiçbir şey
 
 ## Başlarken
 1. `dersler/ig-yayinci.md` OKU (kurallar önceliklidir).
+   Kanal kimliği: `kutuphane/kanal.json` OKU (kanal adı, kullanıcı adı, ton, kanal hashtag'i ve kullanım kuralı).
 2. `python tools/durum.py <slug> ig-yayinci calisiyor "yayın paketi hazırlanıyor"`
 3. Oku: `yayin/instagram/metin.json`, `yayin/instagram/seo.json`, `03_zamanlama.json`, `05_storyboard.json`.
 
