@@ -3,21 +3,33 @@ animator/out/
 animator/public/hikayeler/
 animator/public/kutuphane/
 models/
-hikayeler/*/02_ses/
-hikayeler/*/cikti/
 __pycache__/
-durum/
 *.pyc
+durum/
+
+# gizli bilgiler
 .env
-hikayeler/*/02_ses/elevenlabs_onbellek/
 gizli/
-hikayeler/*/panel_kayit.jsonl
-hikayeler/*/panel.json
-hikayeler/*/_gecici/
-hikayeler/*/yayin/*/kapak_props.json
+
 # kullanıcının ses örnekleri (kişisel)
 /*.m4a
 /*.wav
 /*.mp3
+
+# hikaye klasörlerinde üretilen / çalışma dosyaları
+hikayeler/*/02_ses/
+hikayeler/*/cikti/
+hikayeler/*/_gecici/
+hikayeler/*/durum.json
+hikayeler/*/panel.json
+hikayeler/*/panel_kayit.jsonl
+hikayeler/*/03_whisper.json
+hikayeler/*/04_onizleme_props.json
+hikayeler/*/07_bolum.json
+hikayeler/*/07_props.json
 hikayeler/*/yayin/kapak_props.json
+hikayeler/*/yayin/kapak_adaylar.png
+hikayeler/*/yayin/_aday/
 hikayeler/*/yayin/*/kapak_props.json
+hikayeler/*/yayin/*/kapak_kontrol.png
+hikayeler/*/yayin/*/kapak_ham.png

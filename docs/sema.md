@@ -136,7 +136,7 @@ Rakamlar (`147`, `1.500`, `3,5`, `%50`, `14:30`) sözlüğe gerek olmadan yazıy
 
 **Ağız**: Motor, konuşan karakterin ağzını sesin şiddetine göre otomatik açıp kapar (03_zamanlama.json'daki satırlar + 03_agiz.json). Yönetmen ağızla uğraşmaz; sadece konuşan karakterin sahnede görünür olmasını sağlar.
 
-**Altyazı**: Otomatik, kelime kelime vurgulu, en fazla 3 kelimelik parçalar. `altyazi.y` ile dikey konum (0.70 önerilir; platform arayüzü alt %20'yi kapatır). `"kapali": true` ile kapatılır.
+**Altyazı**: Otomatik, kelime kelime vurgulu, en fazla 3 kelimelik parçalar. `altyazi.y` ile dikey konum (0.72 önerilir; platform arayüzü alt %20'yi kapatır). `"kapali": true` ile kapatılır.
 
 `yazilar.stil`: etiket (üstte beyaz hap şeklinde seri/konu etiketi — sadece kullanıcı isterse), baslik (üstte büyük sarı başlık/hook), patlama (çizgi roman patlaması, punchline için).
 `patlama` ek alanları: `x` (varsayılan 0.5), `y` (varsayılan 0.2), `olcek` (varsayılan 0.7). Bunlar **ekran** koordinatıdır (kameradan etkilenmez). Yüzlerin önüne koyma.
@@ -171,4 +171,4 @@ Kapak (küçük resim) tasarımı; `python tools/kapak.py <slug> <platform>` çi
 | `karartma` | (ops.) 0-0.6 kenar karartma |
 
 ## 03_zamanlama.json  (hizalayici üretir — elle düzenlenmez)
-`{"sure", "kaynak": "test-tts|kayit", "eslesmeOrani", "satirlar": [{"konusan","metin","bas","bit","kelimeler":[{"k","bas","bit"}]}]}`
+`{"sure", "kaynak": "chatterbox|kayit|elevenlabs|test-tts", "eslesmeOrani", "satirlar": [{"konusan","metin","bas","bit","kelimeler":[{"k","bas","bit"}]}]}`

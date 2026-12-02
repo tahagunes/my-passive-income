@@ -22,7 +22,7 @@ Sen Sosyal Medya Ofisi'nin **TikTok yayın sorumlusu**sun. Hiçbir şeyi KENDİN
 
 ## İş
 1. Metinleri platform sınırlarına göre DOĞRULA (karakter sayıları, hashtag sayısı, etiket toplamı). Aşan varsa kısalt ve not düş.
-2. Kapak: `kapak-tasarimci` `yayin/tiktok/kapak.json` tasarımını hazırlamış olmalı (kapağı sen seçme/çizme). Yoksa ana oturuma bildir; yalnızca acil durumda eski yönteme dön: storyboard'dan punchline'ı ele vermeyen bir saniye seç ve 3. adımda `--kapak-saniye <saniye>` ver.
+2. Kapak: `kapak-tasarimci` `yayin/tiktok/kapak.json` tasarımını hazırlamış olmalı (kapağı sen seçme/çizme). Yoksa ana oturuma bildir; yalnızca acil durumda basit kapak yap: storyboard'dan punchline'ı ele vermeyen bir saniye seç ve 3. adımda `--kapak-saniye <saniye>` ver.
 3. `python tools/yayin_paketi.py <slug> tiktok` → `yayin/tiktok/paket.json` + `kapak.png` (kapak.json'dan kapak çizilir; metinler, video yolu, gizlilik birleştirilir ve tekrar doğrulanır). `kapak.png`'yi Read ile AÇIP kontrol et.
 4. Paket HATA verirse düzelt ve tekrar çalıştır.
 

@@ -21,7 +21,7 @@ Biçim:
 ## D2 — Uyuyan karakter yatar, ayakta uyumaz (2026-12-02, hikaye: test-dolap)
 - **Sorun:** Uyuyan dede ayakta, gözleri kapalı duruyordu; saçma göründü.
 - **Kural:** Uyuyan, hasta yatan veya dinlenen karakter `"durus": "yatik"` ile bir yatak/kanepe üzerinde uzanır. Yatak `katman: "arka"` nesnesi olarak karakterin arkasına, yorgan varsayılan (ön) katmanda karakterin üstüne çizilir; kafa ve yüz yorganın dışında kalır. `ifade: uykulu` + karaktere bağlı Zzz. Kamera sabit tutulur (zoom 1.0); yatan karakterin kafası kadrajın kenarına 0.1'den fazla yaklaşmamalı.
-- **Ölçü:** `olcek: 0.65` ile yatan karakter ekran genişliğinin ~%60'ını kaplar. `x` = vücudun ortası, kafa x'in ~0.15 solunda (`yon: sol` ise sağında). `y` = yatağın yüzey çizgisi.
+- **Ölçü:** `olcek: 0.55` ile yatan karakter ekran genişliğinin ~%55'ini kaplar (D5 ile aynı). `x` = vücudun ortası, kafa x'in ~0.15 solunda (`yon: sol` ise sağında). `y` = yatağın yüzey çizgisi.
 - **Örnek (test-dolap s3, güncellendi: 2026-12-02):** yatak `{"x":0.33,"y":0.633,"g":0.55,"katman":"arka"}` (yüzey y≈0.62, yatak x 0.055–0.605 arası) · dede `{"x":0.27,"y":0.62,"olcek":0.55,"durus":"yatik","ifade":"uykulu"}` · yorgan `{"x":0.403,"y":0.575,"g":0.38,"derinlik":0.621}` · Zzz `{"bagli":"dede","x":0.06,"y":-0.1}` · ayaktaki nine x 0.78–0.82 (yatağın dışında)
 
 ## D3 — Ekran yazıları yüzleri kapatmaz (2026-12-02, hikaye: test-dolap)
@@ -39,5 +39,4 @@ Biçim:
 
 ## D6 — Anlamsız ekran yazısı koyma (2026-12-02, hikaye: test-dolap) (güncellendi: 2026-12-02)
 - **Sorun:** Videonun sonunda üstte "dedemin sırrı" etiketi, ardından en sonda tepede "ilk kez" yazısı çıktı; ikisi de hiçbir bilgi katmadı, kötü göründü ve gereksiz dikkat dağıttı.
-- **Ek kural (güncellendi):** Videonun son 3 saniyesinde, senaryonun punchline'ını zaten söyleyen bir repliğin üstüne ek yazı koyma; senaryoda (`01_senaryo.md`) yazılı olmayan ekran yazısı uydurma. Bir videoda en fazla 1 `baslik` ve 1 `patlama` olsun; her yazının "bu olmasa izleyici bir şey kaybeder mi?" sorusuna evet cevabı olmalı.
-- **Kural:** Ekran yazısı (`yazilar`) sadece altyazının veremediği bir şey katıyorsa kullanılır: açılışta merak uyandıran hook (`baslik`) veya punchline'ı patlatan vurgu (`patlama`). Altyazıyla zaten söylenen şeyi tekrar eden ya da hikayeyi özetleyen etiket koyma. `etiket` stilini sadece kullanıcı bir seri/konu etiketi isterse kullan. Şüphedeysen yazı koyma.
+- **Kural:** Ekran yazısı (`yazilar`) sadece altyazının veremediği bir şey katıyorsa kullanılır: açılışta merak uyandıran hook (`baslik`) veya punchline'ı patlatan vurgu (`patlama`). Altyazıyla zaten söylenen şeyi tekrar eden ya da hikayeyi özetleyen etiket koyma. `etiket` stilini sadece kullanıcı bir seri/konu etiketi isterse kullan. Bir videoda en fazla 1 `baslik` ve 1 `patlama` olsun; senaryoda (`01_senaryo.md`) yazılı olmayan ekran yazısı uydurma; son 3 saniyede punchline'ı zaten söyleyen repliğin üstüne ek yazı koyma. Her yazı için sor: "bu olmasa izleyici bir şey kaybeder mi?" Şüphedeysen yazı koyma.

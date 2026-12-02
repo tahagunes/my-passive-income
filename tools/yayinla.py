@@ -2,12 +2,15 @@
 
 Kullanım:
   python tools/yayinla.py <slug> youtube      # paketi YouTube'a yükler
-  python tools/yayinla.py <slug> instagram    # Reels (varsayılan: deneme Reels'i, takipçilere gösterilmez)
+  python tools/yayinla.py <slug> instagram    # Reels, herkese açık (Instagram'da gizli paylaşım yok)
+  python tools/yayinla.py <slug> tiktok       # doğrudan paylaşım, SELF_ONLY (denetimsiz uygulama: hesap gizli olmalı)
+  python tools/yayinla.py --baglan tiktok     # TikTok girişi → gizli/tiktok_token.json
+  python tools/yayinla.py --bilgi tiktok      # bağlı TikTok hesabı ve izin verilen gizlilik seçenekleri
   python tools/yayinla.py <slug> instagram --kuru   # yükler + işletir, YAYINLAMAZ (bağlantı testi)
   python tools/yayinla.py --baglan youtube    # yalnızca hesap bağlantısı (OAuth) yapar
 
 Instagram: .env → INSTAGRAM_ACCESS_TOKEN (Meta Unified login sistem kullanıcısı token'ı, süresiz),
-INSTAGRAM_USER_ID. INSTAGRAM_DENEME_REELS=0 → normal Reels; INSTAGRAM_KAPAK_KARESI=0 → kapak.png
+INSTAGRAM_USER_ID. INSTAGRAM_DENEME_REELS=1 → deneme Reels'i (hesap uygunsa); INSTAGRAM_KAPAK_KARESI=0 → kapak.png
 videonun başına eklenmez (o zaman kapak olarak kapakSaniye karesi seçilir).
 
 Bu araç ajanlar tarafından ÇAĞRILMAZ; yalnızca kullanıcının paneldeki
@@ -269,8 +272,8 @@ def kapakli_video(video: Path, kapak: Path) -> Path:
 
 
 def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
-    """Reels yükler. Varsayılan 'deneme Reels'i' (takipçilere gösterilmez; uygulamadan
-    sonra herkese paylaşılabilir). kuru=True: yükler, işlenmesini bekler, YAYINLAMAZ."""
+    """Reels yükler (herkese açık; INSTAGRAM_DENEME_REELS=1 ise deneme Reels'i).
+    kuru=True: yükler, işlenmesini bekler, YAYINLAMAZ."""
     uid = ayar("INSTAGRAM_USER_ID")
     if not (ayar("INSTAGRAM_ACCESS_TOKEN") and uid):
         hata(KURULUM["instagram"], 2)
@@ -282,7 +285,7 @@ def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
     if kapak_karesi:
         print("Kapak videonun ilk karesine ekleniyor...", flush=True)
         video = kapakli_video(video, kapak)
-    deneme = paket.get("igDeneme", ayar("INSTAGRAM_DENEME_REELS", "1") != "0")
+    deneme = ayar("INSTAGRAM_DENEME_REELS", "0") == "1"
 
     alanlar = {
         "media_type": "REELS", "upload_type": "resumable",
@@ -460,9 +463,9 @@ def tt_yaratici(erisim: str) -> dict:
 
 
 def tiktok_yukle(slug: str, paket: dict) -> dict:
-    """Varsayılan (TIKTOK_MOD=taslak): video TikTok uygulamasına TASLAK gider; kullanıcı telefondan paylaşır.
-    TIKTOK_MOD=dogrudan → doğrudan paylaşım, gizlilik TIKTOK_GIZLILIK (vars. SELF_ONLY). Denetlenmemiş
-    uygulama doğrudan paylaşımı yalnızca GİZLİ (private) TikTok hesabına yapabilir."""
+    """Varsayılan (TIKTOK_MOD=dogrudan): doğrudan paylaşım, gizlilik TIKTOK_GIZLILIK (vars. SELF_ONLY).
+    Denetlenmemiş uygulama doğrudan paylaşımı yalnızca GİZLİ (private) TikTok hesabına yapabilir.
+    TIKTOK_MOD=taslak → video TikTok uygulamasına taslak gider (telefondan paylaşılır)."""
     erisim = tt_erisim()
     video = hikaye_dir(slug) / paket["video"]
     if not video.exists():
@@ -476,7 +479,7 @@ def tiktok_yukle(slug: str, paket: dict) -> dict:
     if boyut > 64 * 1024 * 1024:
         hata("Video 64 MB'tan büyük; parçalı yükleme henüz yok.")
     kaynak = {"source": "FILE_UPLOAD", "video_size": boyut, "chunk_size": boyut, "total_chunk_count": 1}
-    taslak = ayar("TIKTOK_MOD", "taslak") != "dogrudan"
+    taslak = ayar("TIKTOK_MOD", "dogrudan") == "taslak"
 
     if taslak:
         d = tt_post("post/publish/inbox/video/init/", {"source_info": kaynak}, erisim)
@@ -484,11 +487,9 @@ def tiktok_yukle(slug: str, paket: dict) -> dict:
     else:
         bilgi = tt_yaratici(erisim)
         secenek = bilgi.get("privacy_level_options") or []
-        gizlilik = paket.get("ttGizlilik") or ayar("TIKTOK_GIZLILIK", "SELF_ONLY")
+        gizlilik = paket.get("gizlilik") if paket.get("gizlilik") in secenek else ayar("TIKTOK_GIZLILIK", "SELF_ONLY")
         if gizlilik not in secenek:
             hata(f"TikTok bu gizliliğe izin vermiyor: {gizlilik}. Seçenekler: {secenek}")
-        if bilgi.get("max_video_post_duration_sec") and paket.get("sure") and paket["sure"] > bilgi["max_video_post_duration_sec"]:
-            hata("Video TikTok'un izin verdiği süreden uzun.")
         post = {
             "title": paket.get("aciklama", "")[:2200], "privacy_level": gizlilik,
             "disable_comment": bool(bilgi.get("comment_disabled")), "disable_duet": bool(bilgi.get("duet_disabled")),

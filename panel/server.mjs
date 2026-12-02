@@ -191,7 +191,6 @@ function isBitti(is, basarili, ozet) {
   GECMIS.unshift(isOzeti(is));
   GECMIS.length = Math.min(GECMIS.length, 50);
   AKTIF = null;
-  is.sonra?.(basarili);
   yayinla('durum', durumOzeti());
   if (is.slug) yayinla('hikaye', hikayeOzeti(is.slug));
   sonraki();
@@ -293,7 +292,7 @@ function claudeCalistir(is) {
             } else {
               const e = etkinlikMetni(c.name, c.input || {});
               let hedefAjan = ajan;
-              const arac = String(c.input?.command || '').match(/tools\/(elevenlabs_ses|test_sesi)\.py/);
+              const arac = String(c.input?.command || '').match(/tools\/(chatterbox_ses|elevenlabs_ses|test_sesi)\.py/);
               if (arac) hedefAjan = 'ses';
               if (hedefAjan === 'ses') AJAN.ses.isId = is.id;
               ajanAyarla(hedefAjan, 'calisiyor', e, is.slug);
@@ -378,14 +377,14 @@ function demoAkisi() {
   bit(3, 'senarist', '7 satır, 3 karakter, 24 sn');
   sef(1, 'Senaryo onaylandı (sanal). Karakter tasarımı ve seslendirme paralel başlıyor.');
   gorev(1, 'karakter-tasarimci', 'Karakterleri tasarla');
-  gorev(0.3, 'ses', 'ElevenLabs seslendirme');
+  gorev(0.3, 'ses', 'Chatterbox seslendirme');
   is_(0.7, 'karakter-tasarimci', 'okuyor: 01_notlar.md');
-  is_(0.4, 'ses', 'ElevenLabs: 1/7 satır');
+  is_(0.4, 'ses', 'Chatterbox: 1/7 cümle');
   is_(2.5, 'karakter-tasarimci', 'yazıyor: 04_karakterler.json');
-  is_(0.5, 'ses', 'ElevenLabs: 4/7 satır');
-  is_(3, 'ses', 'ElevenLabs: 7/7 satır');
+  is_(0.5, 'ses', 'Chatterbox: 4/7 cümle');
+  is_(3, 'ses', 'Chatterbox: 7/7 cümle');
   is_(0.5, 'karakter-tasarimci', 'çalıştırıyor: karakter_onizle');
-  bit(1.5, 'ses', 'kayit.wav 24,3 sn (612 kredi)');
+  bit(1.5, 'ses', 'kayit.wav 24,3 sn (klon ses)');
   is_(2, 'karakter-tasarimci', 'okuyor: 04_karakterler.png');
   bit(3, 'karakter-tasarimci', 'nine, dede, kedi Pamuk');
   gorev(1, 'hizalayici', 'Sesi hizala');
@@ -500,7 +499,7 @@ function islem(slug, tip, g) {
   const d = path.join(HIK, slug);
   const panelP = path.join(d, 'panel.json');
   const py = (ajan, baslik, ...arg) => isEkle({tur: 'komut', slug, ajan, baslik, komut: ['python', ...arg]});
-  const cl = (baslik, istem, sonra) => isEkle({tur: 'claude', slug, baslik, istem, sonra});
+  const cl = (baslik, istem) => isEkle({tur: 'claude', slug, baslik, istem});
   switch (tip) {
     case 'senaryo':
       return cl('Senaryo yazılıyor', 'Yeni hikaye oluşturuldu. 00_konu.md dosyasını oku ve senarist ajanını çalıştır. Senaryo bitince dur.');
@@ -649,7 +648,7 @@ const sunucu = http.createServer(async (req, res) => {
       if (!metin) return json(res, 400, {hata: 'problem metni boş'});
       const slug = g.slug && fs.existsSync(path.join(HIK, g.slug)) ? g.slug : null;
       const is = isEkle({
-        tur: 'claude', slug, taze: true, ders: true, baslik: 'Ders analizi',
+        tur: 'claude', slug, taze: true, baslik: 'Ders analizi',
         istem:
           `Kullanıcı ekipte gördüğü problemleri yazdı. ders-analisti ajanını Task ile çağır ve şu metni olduğu gibi ver; ` +
           `problemleri ayrıştırıp ilgili ajanların ders defterlerine yazsın. ${slug ? `Bağlam hikayesi: ${slug} (gerekirse hikayeler/${slug}/ dosyalarına bakabilir). ` : 'Belirli bir hikaye bağlamı yok; hikaye alanına "genel" yazılsın. '}` +

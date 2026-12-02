@@ -35,7 +35,7 @@ Sadece şu biçimde satırlar (her satır bir konuşma parçası):
 
 anlatici: Dedemin bir huyu vardı, kimseye söylemezdi.
 dede: Bu dolabı kimse açmayacak!
-nine: Açarsam ne olur, Hüseyin?
+nine: Açarsam ne olur Hüseyin?
 ```
 - Satır başındaki id küçük harf ASCII olmalı (`anlatici`, `dede`, `nine`, `cemil`). Türkçe karakter yok, boşluk yok.
 - Id'den sonra `: ` ve okunacak metin. Sahne açıklaması, parantez, emoji, efekt notu bu dosyaya YAZILMAZ (kullanıcı hepsini sesli okur).

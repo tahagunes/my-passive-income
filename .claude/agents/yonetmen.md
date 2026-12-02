@@ -20,9 +20,9 @@ Sen ekibin **Yönetmen**isin. Sesle saniyesi saniyesine uyumlu, hareketli ve kom
 - Hook (ilk 2 sn): dikkat çekici açılış → `giris`, `zoom` geçişi veya `baslik` yazısı.
 - Punchline: `patlama` yazısı, `sarsinti`, `gecis: zoom`, abartılı ifade (saskin/korkmus/kizgin).
 - Sahneler boşluksuz ardışık: ilk 0'dan başlar, son sahnenin `bit`'i = `sure`.
-- Karakterleri ekran kenarına (x<0.2 veya x>0.8) koyma; kesilirler. Altyazı alanını (y≈0.62–0.78) kafa ile kapatma.
+- Karakterleri ekran kenarına (x<0.2 veya x>0.8) koyma; kesilirler. Altyazı bandını (`altyazi.y` 0.72 iken ekranda y≈0.64–0.78) kafa ile kapatma.
 - Hikayeye özel nesneler (para, pasta, telefon, ünlem, kalp, soru işareti) için `nesneler` içine basit SVG çiz.
-- `yazilar` ile konu etiketi (`etiket`), açılış hook'u (`baslik`) ve punchline vurgusu (`patlama`) ekleyebilirsin; altyazıyla aynı anda ekranı doldurma.
+- `yazilar` ile açılış hook'u (`baslik`) ve punchline vurgusu (`patlama`) ekleyebilirsin (konu etiketi `etiket` yalnızca kullanıcı isterse); altyazıyla aynı anda ekranı doldurma.
 
 ## Kontrol (zorunlu)
 1. `python tools/birlestir.py <slug>` (06_efektler.json yoksa da çalışır) → hata/uyarıları düzelt.

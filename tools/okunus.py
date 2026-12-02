@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from ortak import KOK, hikaye_dir, normallestir, oku_json, tr_kucuk  # noqa: E402
+from ortak import KOK, hikaye_dir, normallestir, oku_json  # noqa: E402
 
 BIRLER = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
 ONLAR = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
