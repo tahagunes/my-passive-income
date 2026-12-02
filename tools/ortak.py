@@ -107,8 +107,10 @@ def normallestir(kelime: str) -> str:
 def calistir(komut: list, **kw) -> subprocess.CompletedProcess:
     r = subprocess.run([str(c) for c in komut], capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
     if r.returncode != 0:
-        print(r.stdout[-3000:])
-        print(r.stderr[-3000:])
+        # ilerleme satırları ("Rendered 70/1223 ...") asıl hatayı gömmesin
+        ilerleme = re.compile(r"^(Rendered|Encoded|Stitched|Bundled)\b|time remaining")
+        for akis in (r.stdout, r.stderr):
+            print(chr(10).join(s for s in akis.splitlines() if not ilerleme.search(s))[-3000:])
         sys.exit(f"HATA: komut başarısız: {' '.join(map(str, komut[:3]))} ...")
     return r
 

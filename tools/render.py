@@ -8,6 +8,7 @@ Kullanım:
 """
 import argparse
 import shutil
+import sys
 
 from ortak import ANIMATOR, FPS, calistir, durum, hikaye_dir, oku_json
 
@@ -33,9 +34,24 @@ else:
     durum(a.slug, "montajci", "calisiyor", "render ediliyor" + (" (taslak)" if a.taslak else ""))
     ad = f"{a.slug}_taslak.mp4" if a.taslak else f"{a.slug}.mp4"
     cikti = d / "cikti" / ad
-    komut = [npx, "remotion", "render", "src/index.ts", "Hikaye", cikti, f"--props={props}", "--codec=h264", "--crf=20", "--audio-bitrate=192k"]
+    # Önce geçici dosyaya render: eski video panelde oynarken (Windows dosyayı kilitler) render bozulmasın.
+    gecici = cikti.with_name("." + ad.replace(".mp4", ".yeni.mp4"))
+    komut = [npx, "remotion", "render", "src/index.ts", "Hikaye", gecici, f"--props={props}", "--codec=h264", "--crf=20", "--audio-bitrate=192k"]
     if a.taslak:
         komut.append("--scale=0.5")
     calistir(komut, cwd=ANIMATOR)
+    import os
+    import time
+
+    for deneme in range(20):
+        try:
+            os.replace(gecici, cikti)
+            break
+        except PermissionError:
+            time.sleep(1)  # eski dosya panelde açık; akış bitince kilit kalkar
+    else:
+        durum(a.slug, "montajci", "hata", "eski video dosyası kilitli")
+        sys.exit(f"HATA: {cikti.name} başka bir program tarafından açık (panelde video oynuyor olabilir). "
+                 f"Yeni video hazır: {gecici}. Oynatmayı kapatıp render'ı tekrar çalıştır.")
     durum(a.slug, "montajci", "bitti", f"render: {ad}")
     print("OK:", cikti)

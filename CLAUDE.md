@@ -66,7 +66,7 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 | `render.py <slug> [--taslak] [--kareler 1,5.5]` | video veya kontrol kareleri |
 | `sfx_uret.py` / `kutuphane_tara.py` | efekt kütüphanesi |
 | `durum.py` | dashboard durum kaydı |
-| `chatterbox_ses.py <slug>` / `<slug> --tahmin` / `<slug> --yenile "<ifade>"` / `--referans <dosya> --bas S --bit S` | Chatterbox ile klon sesle seslendirme, cümle cümle (önbellekli; `--yenile` o ifadenin geçtiği cümleyi yeni tohumla tekrar üretir, CPU'da ~13x gerçek zaman: 30 sn ses ≈ 6-8 dk; uzun sürer, arka planda çalıştır) |
+| `chatterbox_ses.py <slug>` / `<slug> --tahmin` / `<slug> --yenile "<ifade>"` / `--referans <dosya> --bas S --bit S` | Chatterbox ile klon sesle seslendirme, cümle cümle (önbellekli; `--yenile` o ifadenin geçtiği cümleyi yeni tohumla tekrar üretir, CPU'da ~13x gerçek zaman: 30 sn ses ≈ 6-8 dk; uzun sürer: Bash çağrısında `timeout: 600000` ile ön planda çalıştır, arka plan ve sleep panelde reddedilir) |
 | `okunus.py <slug>` / `--metin "..."` | TTS'e gidecek okunuş (rakam→yazı, marka→`kutuphane/okunus.json` + `01_okunus.json`) |
 | `elevenlabs_ses.py <slug>` / `--sesler` / `--kredi` / `<slug> --tahmin` | ElevenLabs seslendirme (önbellekli, ücretli yedek) |
 | `seo_oneri.py "<ifade>" [--kaynak yt\|google] [--genislet]` | ücretsiz anahtar kelime önerileri |

@@ -162,6 +162,9 @@ def main():
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
         model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        # Referans kaydı bir kez analiz edilir (kütüphane her cümlede baştan yapıyordu);
+        # exaggeration farkını generate() kendisi uygular, çıktı aynıdır.
+        model.prepare_conditionals(str(ref), exaggeration=VARSAYILAN["exaggeration"])
         print(f"model hazır ({time.time() - t0:.0f} sn)", flush=True)
 
     def sesi_oku(p: Path) -> "np.ndarray":
@@ -214,7 +217,7 @@ def main():
                 durum(a.slug, "ses", "calisiyor", f"Chatterbox {sayac}/{toplam}: {s['konusan']}")
                 torch.manual_seed(int(anahtar[:8], 16))
                 t0 = time.time()
-                wav = model.generate(c, language_id="tr", audio_prompt_path=str(ref),
+                wav = model.generate(c, language_id="tr",
                                      exaggeration=v["exaggeration"], cfg_weight=v["cfg_weight"], temperature=v["temperature"])
                 ham = wp.with_suffix(".ham.wav")
                 ta.save(str(ham), wav, model.sr)

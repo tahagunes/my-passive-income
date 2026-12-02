@@ -1,7 +1,7 @@
 ---
 name: ig-aciklama
 description: Instagram Reels için başlık, açıklama metni, hashtag ve kapak yazısını hazırlar (ig-seo çıktısını kullanır). SEO bittikten sonra kullan.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 

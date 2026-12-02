@@ -37,6 +37,7 @@ Biçim:
 - **Kural 1:** Her sahnede eleman yerleşimini yatay aralıklarla planla: her karakterin ve büyük nesnenin (yatak, dolap, masa) kapladığı x aralığını hesapla ve çakıştırma. Ayaktaki karakterin yarı genişliği ≈ 0.11 (normal) / 0.15 (sisman) × olcek. Yatak ve yatan karakter `olcek` 0.55 iken ekranın ~%55'ini kaplar; yanında ayakta biri olacaksa yatağı bir kenara (x ≤ 0.35) al.
 - **Kural 2:** Belirli bir karakteri örten ön nesneye (yorgan, masa önü, çalı) mutlaka `derinlik` ver: örttüğü karakterin `y` değerinden biraz büyük (ör. dede y 0.62 → yorgan derinlik 0.621). Böylece sadece o karakterin önüne çizilir, daha öndeki karakterleri (y 0.9) kapatmaz. `derinlik` verilmeyen ön nesne her şeyin önüne çizilir; bunu sadece efekt/simgeler için kullan.
 
-## D6 — Anlamsız ekran yazısı koyma (2026-12-02, hikaye: test-dolap)
-- **Sorun:** Videonun sonunda üstte "dedemin sırrı" etiketi çıktı; hiçbir bilgi katmadı, kötü göründü.
+## D6 — Anlamsız ekran yazısı koyma (2026-12-02, hikaye: test-dolap) (güncellendi: 2026-12-02)
+- **Sorun:** Videonun sonunda üstte "dedemin sırrı" etiketi, ardından en sonda tepede "ilk kez" yazısı çıktı; ikisi de hiçbir bilgi katmadı, kötü göründü ve gereksiz dikkat dağıttı.
+- **Ek kural (güncellendi):** Videonun son 3 saniyesinde, senaryonun punchline'ını zaten söyleyen bir repliğin üstüne ek yazı koyma; senaryoda (`01_senaryo.md`) yazılı olmayan ekran yazısı uydurma. Bir videoda en fazla 1 `baslik` ve 1 `patlama` olsun; her yazının "bu olmasa izleyici bir şey kaybeder mi?" sorusuna evet cevabı olmalı.
 - **Kural:** Ekran yazısı (`yazilar`) sadece altyazının veremediği bir şey katıyorsa kullanılır: açılışta merak uyandıran hook (`baslik`) veya punchline'ı patlatan vurgu (`patlama`). Altyazıyla zaten söylenen şeyi tekrar eden ya da hikayeyi özetleyen etiket koyma. `etiket` stilini sadece kullanıcı bir seri/konu etiketi isterse kullan. Şüphedeysen yazı koyma.

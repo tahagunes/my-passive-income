@@ -1,7 +1,7 @@
 ---
 name: efektci
 description: Storyboard'a göre ses efektlerini (SFX) ve isteğe bağlı fon müziğini kelime zamanlarına oturtur (06_efektler.json). Yönetmen bittikten sonra kullan.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 

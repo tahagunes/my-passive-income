@@ -1,7 +1,7 @@
 ---
 name: tt-aciklama
 description: TikTok için başlık, açıklama metni, hashtag ve kapak yazısını hazırlar (tt-seo çıktısını kullanır). SEO bittikten sonra kullan.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 

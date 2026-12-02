@@ -1,7 +1,7 @@
 ---
 name: ig-seo
 description: Instagram Reels için videonun SEO çalışmasını yapar (anahtar kelimeler, arama ifadeleri, hashtag havuzu, başlık adayları, yayın saati önerisi). Video render edildikten sonra kullan.
-tools: Read, Write, Edit, Glob, Bash, WebFetch
+tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch
 model: sonnet
 ---
 

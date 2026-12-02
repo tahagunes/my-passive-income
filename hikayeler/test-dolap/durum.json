@@ -12,33 +12,33 @@
     },
     "ses": {
       "durum": "bitti",
-      "not": "Chatterbox sesi 41.0 sn (19 yeni cümle)",
-      "zaman": "2026-12-02T21:52:13"
+      "not": "Chatterbox sesi 40.8 sn (0 yeni cümle)",
+      "zaman": "2026-12-02T22:28:12"
     },
     "hizalayici": {
       "durum": "bitti",
-      "not": "92 kelime, eslesme %96, 41.0 sn",
-      "zaman": "2026-12-02T21:57:31"
+      "not": "Yeni kayitla hizalandi: 93 kelime, eslesme %97, sure 40.8 sn",
+      "zaman": "2026-12-02T22:15:35"
     },
     "yonetmen": {
       "durum": "bitti",
       "not": "15 sahne",
-      "zaman": "2026-12-02T22:02:17"
+      "zaman": "2026-12-02T22:17:34"
     },
     "montajci": {
       "durum": "bitti",
-      "not": "render tamam: 41.09 sn, 1080x1920, kalite kontrol yapildi",
-      "zaman": "2026-12-02T22:06:31"
+      "not": "final render tamam, 40.77 sn, kareler kontrol edildi",
+      "zaman": "2026-12-02T22:27:45"
     },
     "efektci": {
       "durum": "bitti",
-      "not": "15 efekt",
-      "zaman": "2026-12-02T22:03:06"
+      "not": "4 efekt",
+      "zaman": "2026-12-02T22:18:06"
     }
   },
   "son": {
-    "ajan": "montajci",
+    "ajan": "ses",
     "durum": "bitti",
-    "zaman": "2026-12-02T22:06:31"
+    "zaman": "2026-12-02T22:28:12"
   }
 }

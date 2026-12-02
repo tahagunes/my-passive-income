@@ -1,7 +1,7 @@
 ---
 name: hizalayici
 description: Kullanıcının ses kaydını (veya Piper ile üretilen test sesini) senaryoyla kelime kelime saniye düzeyinde hizalar ve ağız açma/kapama verisini çıkarır. Ses kaydı hazır olduğunda kullan.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 

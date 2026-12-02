@@ -259,7 +259,7 @@ async function ajanAc(id, oda) {
   ic.innerHTML = '';
   ic.append(el('h2', {}, oda.baslik));
   for (const a of ajanlar) {
-    const satirlar = D.kayit.filter((k) => k.ajan === a.id).slice(-12);
+    const satirlar = D.kayit.filter((k) => k.ajan === a.id).slice(-12).reverse(); // en yeni en üstte
     ic.append(
       el('div', {class: 'kart'},
         el('h3', {}, `${a.ad} `, el('small', {}, `(${a.id})`)),
@@ -301,13 +301,39 @@ async function hikayeSec(slug) {
   D.detay = await api('/api/hikaye/' + slug);
   detayCiz();
 }
-const islem = async (tip, ek = {}) => {
+// alan: iş kuyruğa alınınca temizlenecek metin kutusu
+const islem = async (tip, ek = {}, alan = null) => {
   try {
     await api(`/api/hikaye/${D.secili}/islem`, {tip, ...ek});
+    if (alan) alan.value = '';
   } catch (e) {
     alert(e.message);
   }
 };
+// Aşama bölümü: başlık satırında numara, ad ve durum; içinde o aşamanın içeriği ve düzeltme alanı.
+// Açık/kapalı durumu yeniden çizimde korunur (D.acikBolum).
+function bolum(no, id, baslik, durum, acik, ...icerik) {
+  D.acikBolum ||= {};
+  const anahtar = `${D.secili}:${id}`;
+  const d = el('details', {class: 'kart bolum bolum-' + durum.tur},
+    el('summary', {},
+      el('span', {class: 'bolum-no'}, String(no)),
+      el('span', {class: 'bolum-ad'}, baslik),
+      el('span', {class: 'bolum-durum'}, durum.metin)
+    ),
+    el('div', {class: 'bolum-ic'}, ...icerik)
+  );
+  d.open = anahtar in D.acikBolum ? D.acikBolum[anahtar] : acik;
+  d.addEventListener('toggle', () => (D.acikBolum[anahtar] = d.open));
+  return d;
+}
+// Düzeltme alanı: metin kutusu + düğme; iş kuyruğa alınınca kutu temizlenir.
+function duzeltAlani(yerTutucu, dugme, tip, ek = {}) {
+  const fb = el('textarea', {rows: 2, placeholder: yerTutucu});
+  return el('div', {class: 'duzelt'}, fb,
+    el('div', {class: 'satir'}, el('button', {on: {click: () => fb.value.trim() && islem(tip, {metin: fb.value.trim(), ...ek}, fb)}}, dugme)));
+}
+
 function detayCiz() {
   const h = D.detay;
   const k = $('#hikayeDetay');
@@ -316,82 +342,103 @@ function detayCiz() {
   const ad = h.adimlar;
   const tamam = {senaryo: ad.senaryo, onay: ad.onay, karakter: ad.karakter, ses: ad.ses, video: ad.video, sosyal: ad.sosyal, yayin: ad.yayin};
   const isVar = D.durum?.is?.slug === h.slug || (D.durum?.kuyruk || []).some((i) => i.slug === h.slug);
+  const B = (bitti, simdi, bekliyorMetin = 'bekliyor') =>
+    bitti ? {tur: 'tamam', metin: '✓ hazır'} : simdi ? {tur: 'simdi', metin: isVar ? '⏳ çalışıyor' : '● sırada sen varsın'} : {tur: 'bekliyor', metin: bekliyorMetin};
+  const simdi = h.asama;
+
+  // Üst özet
   k.append(
     el('div', {class: 'kart'},
       el('h3', {}, h.baslik),
-      el('div', {class: 'ipucu'}, h.konu),
-      el('div', {class: 'adimlar'}, ADIMLAR.map(([id, ad_]) => el('span', {class: 'adim' + (tamam[id] ? ' tamam' : '') + (h.asama === id ? ' simdi' : '')}, ad_))),
+      el('div', {class: 'adimlar'}, ADIMLAR.map(([id, ad_]) => el('span', {class: 'adim' + (tamam[id] ? ' tamam' : '') + (simdi === id ? ' simdi' : '')}, ad_))),
       isVar ? el('div', {class: 'ipucu'}, '⏳ Bu hikaye için çalışan/bekleyen iş var — ofisten izleyebilirsin.') : null
     )
   );
-  // Senaryo
-  if (h.senaryo) {
-    const fb = el('textarea', {rows: 2, placeholder: 'Senaryoda neyi değiştirelim?'});
-    k.append(
-      el('div', {class: 'kart'},
-        el('h3', {}, 'Senaryo', h.zamanlama ? el('small', {}, ` · ${h.zamanlama.toFixed(1)} sn`) : ''),
-        el('pre', {class: 'metin'}, h.senaryo.replace(/^#.*\n+/, '')),
-        el('details', {}, el('summary', {}, 'Yönetmen notları'), el('pre', {class: 'metin'}, h.notlar || '—')),
-        fb,
-        el('div', {class: 'satir'},
-          el('button', {on: {click: () => fb.value.trim() && islem('senaryo_revize', {metin: fb.value.trim()})}}, 'Düzelt'),
-          !ad.onay ? el('button', {class: 'birincil', on: {click: () => islem('senaryo_onay')}}, 'Onayla → karakterler') : el('span', {class: 'ipucu'}, '✓ onaylandı')
-        )
-      )
-    );
-  }
-  // Karakterler
-  if (ad.karakter) k.append(el('div', {class: 'kart'}, el('h3', {}, 'Karakterler'), el('img', {src: `/dosya/${h.slug}/04_karakterler.png?${Date.now()}`, style: 'width:100%;border-radius:8px', alt: 'Karakterler'})));
-  // Ses
+
+  // 1. Hikaye (konu)
+  k.append(bolum(1, 'hikaye', 'Hikaye', {tur: 'tamam', metin: '✓'}, false,
+    el('pre', {class: 'metin'}, h.konu),
+    duzeltAlani('Konuyu değiştir: yeni konuyu yaz (senaryo baştan yazılır, yeniden onay ister)', 'Konuyu değiştir', 'konu_revize')
+  ));
+
+  // 2. Senaryo
+  k.append(bolum(2, 'senaryo', 'Senaryo', ad.onay ? {tur: 'tamam', metin: '✓ onaylandı'} : ad.senaryo ? {tur: 'simdi', metin: '● onay bekliyor'} : B(false, simdi === 'senaryo'), !ad.onay,
+    h.senaryo
+      ? [
+          h.zamanlama ? el('div', {class: 'ipucu'}, `Seslendirme süresi: ${h.zamanlama.toFixed(1)} sn`) : null,
+          el('pre', {class: 'metin'}, h.senaryo.replace(/^#.*\n+/, '')),
+          el('details', {}, el('summary', {}, 'Yönetmen notları'), el('pre', {class: 'metin'}, h.notlar || '—')),
+          duzeltAlani('Senaryoda neyi değiştirelim?', 'Senaryoyu düzelt', 'senaryo_revize'),
+          !ad.onay ? el('div', {class: 'satir'}, el('button', {class: 'birincil', on: {click: () => islem('senaryo_onay')}}, 'Onayla → karakterler')) : null,
+        ]
+      : el('div', {class: 'ipucu'}, 'Senaryo yazılıyor…')
+  ));
+
+  // 3. Karakterler
+  k.append(bolum(3, 'karakter', 'Karakterler', B(ad.karakter, simdi === 'karakter' || (ad.onay && !ad.karakter), 'senaryo onayı bekliyor'), ad.onay && !ad.ses,
+    ad.karakter
+      ? [
+          el('img', {src: `/dosya/${h.slug}/04_karakterler.png?${Date.now()}`, style: 'width:100%;height:280px;object-fit:cover;object-position:top;border-radius:8px', alt: 'Karakterler'}),
+          duzeltAlani('Karakterlerde neyi değiştirelim? (görünüş, kıyafet, renk, ses ayarı…)', 'Karakterleri düzelt', 'karakter_revize'),
+        ]
+      : el('div', {class: 'ipucu'}, ad.onay ? 'Karakterler tasarlanıyor…' : 'Senaryo onaylanınca karakterler tasarlanır.')
+  ));
+
+  // 4. Ses
+  const sesIc = [];
   if (ad.onay) {
     const dosya = el('input', {type: 'file', accept: 'audio/*'});
-    const ses = el('div', {class: 'kart'},
-      el('h3', {}, 'Ses', h.sesKaynak ? el('small', {}, ` · mevcut: ${{chatterbox: 'Chatterbox (sesin)', elevenlabs: 'ElevenLabs', piper: 'Piper test', kayit: 'kendi kaydın'}[h.sesKaynak]}`) : ''),
-      ad.ses ? el('audio', {controls: true, src: `/dosya/${h.slug}/02_ses/${h.sesKaynak === 'kayit' ? '' : ''}kayit.wav?${Date.now()}`, style: 'width:100%'}) : null,
+    sesIc.push(
+      h.sesKaynak ? el('div', {class: 'ipucu'}, `Mevcut ses: ${{chatterbox: 'Chatterbox (sesin)', elevenlabs: 'ElevenLabs', piper: 'Piper test', kayit: 'kendi kaydın'}[h.sesKaynak]}`) : null,
+      ad.ses ? el('audio', {controls: true, src: `/dosya/${h.slug}/02_ses/kayit.wav?${Date.now()}`, style: 'width:100%'}) : null,
       el('div', {class: 'satir'},
-        el('button', {class: 'birincil', disabled: !D.ayarlar.chatterbox, title: D.ayarlar.chatterbox ? 'Ücretsiz, bilgisayarında çalışır; 30 sn ses ≈ 6-8 dk' : 'Chatterbox ortamı ya da gizli/chatterbox_ref.wav yok', on: {click: () => islem('ses', {kaynak: 'chatterbox'})}}, 'Chatterbox (sesim)'),
+        el('button', {class: ad.ses ? '' : 'birincil', disabled: !D.ayarlar.chatterbox, title: D.ayarlar.chatterbox ? 'Ücretsiz, bilgisayarında çalışır; 30 sn ses ≈ 6-8 dk' : 'Chatterbox ortamı ya da gizli/chatterbox_ref.wav yok', on: {click: () => islem('ses', {kaynak: 'chatterbox'})}}, 'Chatterbox (sesim)'),
         el('button', {on: {click: () => islem('ses', {kaynak: 'piper'})}}, 'Piper test sesi'),
         el('button', {disabled: !D.ayarlar.elevenlabs, title: D.ayarlar.elevenlabs ? '' : '.env içinde ElevenLabs ayarları yok', on: {click: () => confirm('ElevenLabs kredisi harcanacak (önbellekte olan satırlar hariç). Devam?') && islem('ses', {kaynak: 'elevenlabs'})}}, 'ElevenLabs')
       ),
-      el('p', {class: 'ipucu'}, 'Chatterbox ücretsizdir ve bilgisayarında çalışır; yavaştır (30 sn ses ≈ 6-8 dk). Her cümle ayrı üretilir ve saklanır; rakamlar yazıyla, markalar okunuş sözlüğüyle okunur (altyazıda yazıldığı gibi kalır).'),
-      h.sesKaynak === 'chatterbox' ? (() => {
-        const yen = el('input', {type: 'text', placeholder: 'Kötü okunan kelime/ifade (ör. ninem)'});
-        return el('div', {class: 'satir'}, yen, el('button', {on: {click: () => yen.value.trim() && islem('ses', {kaynak: 'chatterbox', yenile: yen.value.trim()})}}, 'O cümleyi tekrar üret'));
-      })() : null,
-      el('label', {}, 'veya kendi kaydını yükle'),
-      dosya,
-      el('button', {on: {click: async () => {
-        const f = dosya.files[0];
-        if (!f) return;
-        const r = await fetch(`/api/hikaye/${h.slug}/ses-yukle?ad=${encodeURIComponent(f.name)}`, {method: 'POST', body: f});
-        if (!r.ok) alert('yükleme hatası');
-        hikayeSec(h.slug);
-      }}}, 'Yükle'),
+      el('p', {class: 'ipucu'}, 'Her cümle ayrı üretilir ve saklanır; rakamlar yazıyla, markalar okunuş sözlüğüyle okunur (altyazıda yazıldığı gibi kalır). Chatterbox yavaştır: 30 sn ses ≈ 6-8 dk.'),
+      h.sesKaynak === 'chatterbox'
+        ? (() => {
+            const yen = el('input', {type: 'text', placeholder: 'Kötü okunan kelime/ifade (ör. ninem)'});
+            return el('div', {class: 'duzelt'}, el('label', {}, 'Bir cümle kötü mü okundu?'), el('div', {class: 'satir'}, yen, el('button', {on: {click: () => yen.value.trim() && islem('ses', {kaynak: 'chatterbox', yenile: yen.value.trim()}, yen)}}, 'O cümleyi tekrar üret')));
+          })()
+        : null,
+      el('details', {}, el('summary', {}, 'Kendi kaydını yükle'),
+        dosya,
+        el('button', {on: {click: async () => {
+          const f = dosya.files[0];
+          if (!f) return;
+          const r = await fetch(`/api/hikaye/${h.slug}/ses-yukle?ad=${encodeURIComponent(f.name)}`, {method: 'POST', body: f});
+          if (!r.ok) alert('yükleme hatası');
+          hikayeSec(h.slug);
+        }}}, 'Yükle')),
       D.kredi?.bagli ? el('div', {class: 'ipucu'}, `ElevenLabs kalan kredi: ${D.kredi.kalan?.toLocaleString('tr-TR')} / ${D.kredi.limit?.toLocaleString('tr-TR')}`) : null
     );
-    k.append(ses);
-  }
-  // Video
-  if (ad.ses) {
-    const fb = el('textarea', {rows: 2, placeholder: 'Videoda gördüğün sorunlar (ders defterine işlenir ve düzeltilir)'});
-    k.append(
-      el('div', {class: 'kart'},
-        el('h3', {}, 'Video'),
-        ad.video ? el('video', {controls: true, src: `/dosya/${h.slug}/cikti/${h.slug}.mp4?${Date.now()}`}) : null,
-        el('div', {class: 'satir'}, el('button', {class: ad.video ? '' : 'birincil', on: {click: () => islem('video')}}, ad.video ? 'Baştan üret' : 'Videoyu üret')),
-        ad.video ? fb : null,
-        ad.video ? el('div', {class: 'satir'}, el('button', {on: {click: () => fb.value.trim() && islem('geri_bildirim', {metin: fb.value.trim()})}}, 'Düzelt + ders kaydet'), el('button', {class: 'birincil', on: {click: () => islem('sosyal')}}, ad.sosyal ? 'Paketleri yenile' : 'Sosyal medya paketlerini hazırla')) : null
-      )
-    );
-  }
-  // Yayın paketleri
+  } else sesIc.push(el('div', {class: 'ipucu'}, 'Senaryo onaylanınca ses üretilebilir.'));
+  k.append(bolum(4, 'ses', 'Ses', B(ad.ses, simdi === 'ses', 'senaryo onayı bekliyor'), simdi === 'ses', ...sesIc));
+
+  // 5. Video
+  k.append(bolum(5, 'video', 'Video', B(ad.video, simdi === 'video', 'ses bekliyor'), simdi === 'video' || simdi === 'sosyal',
+    ad.ses
+      ? [
+          ad.video ? el('video', {controls: true, src: `/dosya/${h.slug}/cikti/${h.slug}.mp4?${Date.now()}`}) : null,
+          el('div', {class: 'satir'}, el('button', {class: ad.video ? '' : 'birincil', on: {click: () => islem('video')}}, ad.video ? 'Baştan üret' : 'Videoyu üret')),
+          ad.video ? duzeltAlani('Videoda gördüğün sorunlar (ders defterine işlenir ve düzeltilir)', 'Düzelt + ders kaydet', 'geri_bildirim') : null,
+        ]
+      : el('div', {class: 'ipucu'}, 'Ses hazır olunca video üretilebilir.')
+  ));
+
+  // 6. Yayın (sosyal paketler)
+  const yayinIc = [];
+  if (ad.video) yayinIc.push(el('div', {class: 'satir'}, el('button', {class: ad.sosyal ? '' : 'birincil', on: {click: () => islem('sosyal')}}, ad.sosyal ? 'Paketleri yenile' : 'Sosyal medya paketlerini hazırla')));
+  else yayinIc.push(el('div', {class: 'ipucu'}, 'Video hazır olunca paketler hazırlanır.'));
   if (ad.sosyal) {
     const P = {youtube: ['YouTube', '#e63946'], instagram: ['Instagram', '#c13584'], tiktok: ['TikTok', '#2b2d42']};
     for (const [p, [ad_, renk]] of Object.entries(P)) {
       const pk = h.paketler[p];
       if (!pk) continue;
       const bagli = D.ayarlar[p];
-      k.append(
+      yayinIc.push(
         el('div', {class: 'kart platform', style: `--p:${renk}`},
           el('h3', {}, ad_, pk.yayin ? el('small', {}, ' · ✓ yayınlandı') : ''),
           el('img', {src: `/dosya/${h.slug}/yayin/${p}/kapak.png?${Date.now()}`, alt: 'kapak'}),
@@ -408,9 +455,11 @@ function detayCiz() {
       );
     }
   }
+  k.append(bolum(6, 'yayin', 'Yayın', ad.yayin ? {tur: 'tamam', metin: '✓ yayınlandı'} : ad.sosyal ? {tur: 'simdi', metin: '● paketler hazır'} : B(false, simdi === 'sosyal', 'video bekliyor'), simdi === 'sosyal' || simdi === 'yayin', ...yayinIc));
+
   // Son kayıtlar
-  const son = (h.log || []).slice(-25);
-  if (son.length) k.append(el('details', {class: 'kart'}, el('summary', {}, 'Bu hikayenin iş kaydı'), el('div', {class: 'kayit'}, son.map(kayitSatiri))));
+  const son = (h.log || []).slice(-25).reverse();
+  if (son.length) k.append(el('details', {class: 'kart'}, el('summary', {}, 'Bu hikayenin iş kaydı (en yeni üstte)'), el('div', {class: 'kayit'}, son.map(kayitSatiri))));
 }
 
 // ---------------- Kayıt ----------------

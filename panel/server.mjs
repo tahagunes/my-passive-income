@@ -306,8 +306,9 @@ function claudeCalistir(is) {
       } else if (o.type === 'user') {
         for (const c of o.message?.content || []) {
           if (c.type === 'tool_result' && c.is_error) {
-            const m = (Array.isArray(c.content) ? c.content.map((x) => x.text || '').join(' ') : String(c.content || '')).slice(0, 300);
-            logla(is, 'hata', 'araç hatası: ' + m, gorevAjan[o.parent_tool_use_id] || 'sef');
+            const m = (Array.isArray(c.content) ? c.content.map((x) => x.text || '').join(' ') : String(c.content || ''));
+            const mk = m.length > 700 ? m.slice(0, 200) + ' … ' + m.slice(-500) : m; // asıl hata çoğu zaman sondadır
+            logla(is, 'hata', 'araç hatası: ' + mk, gorevAjan[o.parent_tool_use_id] || 'sef');
           }
           if (c.type === 'tool_result' && gorevAjan[c.tool_use_id]) {
             const a = gorevAjan[c.tool_use_id];
@@ -499,6 +500,21 @@ function islem(slug, tip, g) {
       yazJson(panelP, p);
       return cl('Karakterler tasarlanıyor', 'Kullanıcı senaryoyu onayladı. karakter-tasarimci ajanını çalıştır (seslendirme Chatterbox ile kullanıcının klon sesiyle yapılacak; her karaktere `chatterbox` ses ayarı ver). Bitince dur.');
     }
+    case 'konu_revize': {
+      const metin = String(g.metin || '').trim();
+      if (!metin) throw new Error('konu boş');
+      fs.writeFileSync(path.join(d, '00_konu.md'), `# Konu
+
+${metin}
+`, 'utf8');
+      const p = okuJson(panelP, {});
+      delete p.senaryoOnay; // yeni senaryo yeniden onay ister
+      yazJson(panelP, p);
+      return cl('Konu değişti, senaryo yeniden yazılıyor', 'Kullanıcı hikayenin konusunu değiştirdi (00_konu.md güncel). senarist ajanıyla senaryoyu yeni konuya göre baştan yaz. Bitince dur.');
+    }
+    case 'karakter_revize':
+      return cl('Karakterler düzeltiliyor', `Kullanıcının karakter geri bildirimi: "${g.metin}". Bu geri bildirim genellenebilir bir kural içeriyorsa önce dersler/karakter-tasarimci.md'ye ders olarak yaz. Sonra karakter-tasarimci ile 04_karakterler.json ve 04_karakterler.png önizlemesini düzelt. ` +
+        `Video zaten varsa (cikti/${slug}.mp4) yalnızca görünüş değiştiyse montajci ile birlestir.py ve render'ı tekrarla; ses ayarı (chatterbox) değiştiyse videoya dokunma, kullanıcıya panelden sesi yeniden üretmesini söyle. Bitince dur.`);
     case 'ses':
       if (g.kaynak === 'chatterbox' && g.yenile) return py('ses', `Chatterbox: "${String(g.yenile).slice(0, 40)}" geçen cümle tekrar üretiliyor`, 'tools/chatterbox_ses.py', slug, '--yenile', String(g.yenile));
       if (g.kaynak === 'chatterbox') return py('ses', 'Chatterbox ile seslendiriliyor (senin sesin)', 'tools/chatterbox_ses.py', slug);
@@ -546,7 +562,8 @@ function dosyaGonder(req, res, p) {
   const r = req.headers.range?.match(/bytes=(\d*)-(\d*)/);
   if (r) {
     const bas = Number(r[1] || 0);
-    const bit = r[2] ? Number(r[2]) : st.size - 1;
+    // parça en çok 2 MB: uzun açık akış dosyayı kilitleyip yeni render'ın üzerine yazmasını engellemesin
+    const bit = Math.min(r[2] ? Number(r[2]) : st.size - 1, bas + 2 * 1024 * 1024 - 1, st.size - 1);
     res.writeHead(206, {'Content-Type': tur, 'Content-Range': `bytes ${bas}-${bit}/${st.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': bit - bas + 1});
     return fs.createReadStream(p, {start: bas, end: bit}).pipe(res);
   }

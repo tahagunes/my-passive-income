@@ -1,7 +1,7 @@
 ---
 name: yt-yayinci
 description: YouTube Shorts yayın paketini hazırlar ve doğrular (video, kapak, metinler, gizlilik, zaman) - kullanıcı panelden tek tuşla yayınlar. Açıklama hazır olduktan sonra kullan.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 

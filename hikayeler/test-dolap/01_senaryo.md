@@ -1,8 +1,8 @@
 # Dedenin Dolabı
 
-anlatici: Dedemin dolabını kimse açamazdı, tam 40 yıl boyunca.
+anlatici: Dedemin dolabını tam 40 yıl boyunca kimse açamadı.
 dede: O dolaba kimse dokunmayacak!
-nine: İçinde ne var, Hüseyin?
+nine: Dolabın içinde ne var Hüseyin?
 dede: Hiçbir şey yok. Sen karışma.
 anlatici: Bir gün dede çarşıya çıktı. Nine de o anı bekliyordu.
 nine: 50 yıllık evliyiz, bir dolap mı beni durduracak?

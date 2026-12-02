@@ -107,3 +107,19 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
   .duzen { grid-template-columns: 1fr; height: auto; }
   .yan { border-left: 0; border-top: 1px solid var(--cizgi); }
 }
+
+/* Hikaye aşama bölümleri */
+.bolum { padding: 0; }
+.bolum > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-weight: 700; }
+.bolum > summary::-webkit-details-marker { display: none; }
+.bolum > summary::after { content: '▸'; margin-left: 4px; opacity: .6; transition: transform .15s; }
+.bolum[open] > summary::after { transform: rotate(90deg); }
+.bolum-no { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: #3a3f4b; color: #fff; flex: none; }
+.bolum-ad { flex: 1; }
+.bolum-durum { font-size: 12px; font-weight: 600; opacity: .85; }
+.bolum-tamam .bolum-no { background: #2a9d8f; }
+.bolum-simdi .bolum-no { background: #e9a23b; }
+.bolum-simdi { outline: 2px solid #e9a23b55; }
+.bolum-bekliyor { opacity: .7; }
+.bolum-ic { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.duzelt { display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed #8884; padding-top: 8px; }
