@@ -1,0 +1,7 @@
+{
+  "saniye": 8.5,
+  "yazi": {"satirlar": ["40 YIL", "İÇİNDE NE VAR?"], "vurgu": [0], "konum": 0.22, "boyut": 1.0, "renk": "#FFFFFF", "vurguRenk": "#FFD60A", "serit": true},
+  "yakinlastir": {"olcek": 1.15, "odak": [0.4, 0.5]},
+  "isaretler": [{"tip": "daire", "x": 0.085, "y": 0.46, "r": 0.06}],
+  "karartma": 0.15
+}

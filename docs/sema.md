@@ -160,5 +160,15 @@ Rakamlar (`147`, `1.500`, `3,5`, `%50`, `14:30`) sözlüğe gerek olmadan yazıy
 
 ---
 
+## yayin/<platform>/kapak.json  (kapak-tasarimci yazar)
+Kapak (küçük resim) tasarımı; `python tools/kapak.py <slug> <platform>` çizer → `kapak.png` (1080x1920) + `kapak_kontrol.png` (platform arayüzünün kapattığı alanlar kırmızı, Instagram 3:4 ızgara kesimi yeşil).
+| Alan | Açıklama |
+|---|---|
+| `saniye` | Kapak karesi (videodaki saniye). Sonu/punchline'ı gösteren kare seçilmez. |
+| `yakinlastir` | (ops.) `{"olcek": 1.0-1.4, "odak": [x, y]}` odak noktasına yakınlaşma |
+| `yazi` | `{"satirlar": ["40 YIL", "KİMSE AÇAMADI"], "vurgu": [0], "konum": "ust"\|"orta"\|"alt"\|0-1 oran, "boyut": 1.0, "renk": "#FFFFFF", "vurguRenk": "#FFD60A", "serit": true}`; `vurgu` sarı yazılacak satır indeksleri, `serit` yazının arkasına yarı saydam koyu şerit |
+| `isaretler` | (ops.) `daire {x,y,r}`, `ok {x1,y1,x2,y2}`, `soru {x,y,boyut}`, `unlem {x,y,boyut}`. Koordinatlar ORİJİNAL karenin oranıdır (0-1); yakınlaştırmaya araç kendisi çevirir |
+| `karartma` | (ops.) 0-0.6 kenar karartma |
+
 ## 03_zamanlama.json  (hizalayici üretir — elle düzenlenmez)
 `{"sure", "kaynak": "test-tts|kayit", "eslesmeOrani", "satirlar": [{"konusan","metin","bas","bit","kelimeler":[{"k","bas","bit"}]}]}`

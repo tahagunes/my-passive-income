@@ -34,11 +34,61 @@
       "durum": "bitti",
       "not": "4 efekt",
       "zaman": "2026-12-02T22:18:06"
+    },
+    "yt-seo": {
+      "durum": "bitti",
+      "not": "seo.json hazır: 5 başlık adayı, 10 arama ifadesi, 14 etiket",
+      "zaman": "2026-12-02T23:05:29"
+    },
+    "ig-seo": {
+      "durum": "bitti",
+      "not": "SEO hazır: 5 ana kelime, 5 arama ifadesi, 8 hashtag, 5 başlık adayı",
+      "zaman": "2026-12-02T23:05:33"
+    },
+    "tt-seo": {
+      "durum": "bitti",
+      "not": "5 ana kelime, 5 başlık adayı, 5 hashtag; seo.json yazıldı",
+      "zaman": "2026-12-02T23:05:29"
+    },
+    "yt-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T23:05:52"
+    },
+    "ig-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T23:05:55"
+    },
+    "tt-aciklama": {
+      "durum": "bitti",
+      "not": "metinler hazır",
+      "zaman": "2026-12-02T23:05:56"
+    },
+    "yt-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T23:06:57"
+    },
+    "ig-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T23:06:54"
+    },
+    "tt-yayinci": {
+      "durum": "bitti",
+      "not": "paket hazır, kullanıcı onayı bekliyor",
+      "zaman": "2026-12-02T23:06:41"
+    },
+    "kapak-tasarimci": {
+      "durum": "bitti",
+      "not": "kapaklar hazır",
+      "zaman": "2026-12-02T23:20:25"
     }
   },
   "son": {
-    "ajan": "ses",
+    "ajan": "kapak-tasarimci",
     "durum": "bitti",
-    "zaman": "2026-12-02T22:28:12"
+    "zaman": "2026-12-02T23:20:25"
   }
 }

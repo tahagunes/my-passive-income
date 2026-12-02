@@ -1,0 +1,14 @@
+{
+  "anaKelimeler": ["kayıp kumanda", "tv kumandası kayıp", "komik animasyon", "dede ve nine", "komik kısa video"],
+  "aramaIfadeleri": ["kayıp kumanda nasıl bulunur", "tv kumandası kayıp", "komik animasyon", "komik animasyonlar", "komik animasyon izle"],
+  "hashtagHavuzu": ["#komedi", "#animasyon", "#kayıpkumanda", "#dedeveninne", "#sonunuizle"],
+  "baslikAdaylari": [
+    "Dedenin 40 yıldır açtırmadığı dolabın içinde ne var? (kayıp kumanda)",
+    "Dede dolabı 40 yıl kilitledi, nine açınca olanlar...",
+    "Sizin evde de kayıp kumanda hep ortada yok mu? Bizim dede sebebini biliyormuş",
+    "Kayıp kumanda nasıl bulunur? Önce dedeye sor",
+    "40 yıl yasak dolap: komik animasyon"
+  ],
+  "yayinSaatiOnerisi": "Akşam 19:00-21:00 arası veya hafta sonu öğleden sonra; kendi hesabın analitiğiyle doğrulanmalı (hesap yeni, veri yok).",
+  "notlar": "Arama önerileri Google otomatik tamamlamadan alındı; 'dede dolap kumanda' için öneri çıkmadı, hacim bilgisi yok. İlk kelimelerde arama ifadesi geçsin. Kanal hashtag'i (#sonunuizle) bir kez kullanılacak. Sonu (dedenin kumandaları saklama sebebi) başlıkta, açıklamada ve kapakta verilmemeli; 3. aday sadece 'sebebini biliyormuş' diyerek merak bırakıyor, istenirse daha da yumuşatılabilir. Yorum sorusu önerisi: 'Sizin evde kumandayı hep kim kaybediyor?' Kapak: dedenin şaşkın yüzü + dolap, yazı: '40 YIL YASAK DOLAP'."
+}

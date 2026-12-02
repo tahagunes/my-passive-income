@@ -40,6 +40,7 @@ const KADRO = [
     {id: `${p}-aciklama`, ad: 'Açıklama', ofis: p},
     {id: `${p}-yayinci`, ad: 'Yayıncı', ofis: p},
   ]),
+  {id: 'kapak-tasarimci', ad: 'Kapak Tasarımcı', ofis: 'kapak'},
 ];
 const BUGUN = () => new Date().toISOString().slice(0, 10);
 const tokenDosya = path.join(DURUM, 'token.json');
@@ -420,6 +421,17 @@ function demoAkisi() {
     is_(1, `${p}-aciklama`, 'okuyor: seo.json');
     is_(3, `${p}-aciklama`, 'yazıyor: metin.json');
     bit(2 + i, `${p}-aciklama`, 'başlık + açıklama + hashtag');
+  });
+  t = Math.max(...A.map((x) => x[0]));
+  gorev(1, 'kapak-tasarimci', 'Üç platformun kapağını tasarla');
+  is_(1, 'kapak-tasarimci', 'okuyor: 05_storyboard.json');
+  is_(2, 'kapak-tasarimci', 'çalıştırıyor: kapak (aday kareler)');
+  is_(3, 'kapak-tasarimci', 'okuyor: kapak_adaylar.png');
+  for (const p of ['youtube', 'instagram', 'tiktok']) is_(1.5, 'kapak-tasarimci', `çalıştırıyor: kapak ${p}`);
+  bit(2, 'kapak-tasarimci', 'kapaklar hazır: "KUMANDA NEREDE?"');
+  const kt = t;
+  ['yt', 'ig', 'tt'].forEach((p, i) => {
+    t = kt + i * 0.6;
     gorev(1, `${p}-yayinci`, `${ad[p]} yayın paketi`);
     is_(1, `${p}-yayinci`, 'çalıştırıyor: yayin_paketi');
     is_(3, `${p}-yayinci`, 'okuyor: kapak.png');
@@ -526,7 +538,10 @@ ${metin}
     case 'geri_bildirim':
       return cl('Geri bildirim işleniyor', `Kullanıcı videoda şunları gördü: "${g.metin}". CLAUDE.md'deki "Ders kaydı" kuralını uygula (ilgili ajanların ders defterlerine yaz), sorunları ilgili ajanlarla düzelt, birlestir.py ve render ile videoyu yeniden üret, düzelttiğin anların karelerini kontrol et.`);
     case 'sosyal':
-      return cl('Sosyal medya paketleri hazırlanıyor', 'Video hazır. Sosyal Medya Ofisi\'ni çalıştır: her platform (yt, ig, tt) için sırasıyla <p>-seo, <p>-aciklama, <p>-yayinci ajanları. Platformlar birbirinden bağımsızdır. Hiçbir şeyi yayınlama; paketler hazır olunca dur.');
+      return cl('Sosyal medya paketleri hazırlanıyor', 'Video hazır. Sosyal Medya Ofisi\'ni çalıştır: önce her platform (yt, ig, tt) için sırasıyla <p>-seo ve <p>-aciklama (platformlar birbirinden bağımsız, paralel olabilir); üç açıklama bitince kapak-tasarimci (üç platformun kapak.json tasarımını yapar ve kapakları çizer); en son her platform için <p>-yayinci (paralel olabilir). Hiçbir şeyi yayınlama; paketler hazır olunca dur.');
+    case 'kapak':
+      return cl('Kapaklar tasarlanıyor', (g.metin ? `Kullanıcının kapak geri bildirimi: "${g.metin}". Bu geri bildirim genellenebilir bir kural içeriyorsa önce dersler/kapak-tasarimci.md'ye ders olarak yaz. ` : '') +
+        `kapak-tasarimci ajanını çalıştır (üç platformun kapak.json tasarımı ve kapakları). Sonra her platform için 'python tools/yayin_paketi.py ${slug} <youtube|instagram|tiktok>' çalıştır ki paketler yeni kapakla güncellensin (metin.json yoksa o platformu atla). Hiçbir şeyi yayınlama. Bitince dur.`);
     case 'yayinla':
       if (!PLATFORMLAR.includes(g.platform)) throw new Error('platform?');
       return py({youtube: 'yt', instagram: 'ig', tiktok: 'tt'}[g.platform] + '-yayinci', `${g.platform} yayınlanıyor`, 'tools/yayinla.py', slug, g.platform);

@@ -50,7 +50,8 @@ ODALAR.push(
     {id: 'yt', baslik: 'YOUTUBE', renk: '#e63946', ajanlar: ['yt-seo', 'yt-aciklama', 'yt-yayinci']},
     {id: 'ig', baslik: 'INSTAGRAM', renk: '#c13584', ajanlar: ['ig-seo', 'ig-aciklama', 'ig-yayinci']},
     {id: 'tt', baslik: 'TIKTOK', renk: '#2b2d42', ajanlar: ['tt-seo', 'tt-aciklama', 'tt-yayinci']},
-  ].map((o, i) => ({...o, sosyal: true, x: 0.15 + i * 7.4, y: BINA.koridor[1], w: 7.2, d: 5.4}))
+    {id: 'kapak', baslik: 'KAPAK TASARIM', renk: '#f4a300', ajanlar: ['kapak-tasarimci']},
+  ].map((o, i) => ({...o, sosyal: true, x: 0.15 + i * (PW + 0.2), y: BINA.koridor[1], w: PW, d: 5.4}))
 );
 const AVATAR = {
   sef: {sac: '#3b2a20', sapka: 'tac', giysi: '#264653'},
@@ -62,6 +63,7 @@ const AVATAR = {
   yonetmen: {sac: '#3b2a20', sapka: 'kep', giysi: '#577590'},
   efektci: {sac: '#c06030', sapka: 'kulaklik', giysi: '#b5838d'},
   montajci: {sac: '#2b2b2b', sapka: 'gozluk', giysi: '#6d597a'},
+  'kapak-tasarimci': {sac: '#c06030', sapka: 'bere', giysi: '#f4a300'},
 };
 const avatarAyar = (id) => AVATAR[id] || {sac: ['#3b2a20', '#2b2b2b', '#8d5524'][id.length % 3], sapka: id.endsWith('seo') ? 'gozluk' : id.endsWith('yayinci') ? 'kulaklik' : 'yok', giysi: ODALAR.find((o) => o.ajanlar.includes(id))?.renk || '#888'};
 
@@ -185,7 +187,7 @@ function ofisCiz() {
     o.ajanlar.forEach((id, i) => {
       const a = ajanlar[id] || {id, ad: id, durum: 'uyuyor'};
       const mx = n === 1 ? x + w / 2 - 1.1 : x + 0.5 + i * ((w - 1) / n) + 0.15;
-      const mw = n === 1 ? 2.2 : 1.7;
+      const mw = n === 1 ? 2.2 : Math.min(1.7, (w - 1) / n - 0.1);
       const my = y + 1.9;
       const ag = el('svg:g', {class: a.durum});
       const av = iso(mx + mw / 2, my - 0.55, 0.55);
@@ -328,10 +330,11 @@ function bolum(no, id, baslik, durum, acik, ...icerik) {
   return d;
 }
 // Düzeltme alanı: metin kutusu + düğme; iş kuyruğa alınınca kutu temizlenir.
-function duzeltAlani(yerTutucu, dugme, tip, ek = {}) {
+// bosOlur: kutu boşken de düğme çalışır (ör. kapakları baştan tasarla)
+function duzeltAlani(yerTutucu, dugme, tip, ek = {}, bosOlur = false) {
   const fb = el('textarea', {rows: 2, placeholder: yerTutucu});
   return el('div', {class: 'duzelt'}, fb,
-    el('div', {class: 'satir'}, el('button', {on: {click: () => fb.value.trim() && islem(tip, {metin: fb.value.trim(), ...ek}, fb)}}, dugme)));
+    el('div', {class: 'satir'}, el('button', {on: {click: () => (fb.value.trim() || bosOlur) && islem(tip, {metin: fb.value.trim(), ...ek}, fb)}}, dugme)));
 }
 
 function detayCiz() {
@@ -431,6 +434,7 @@ function detayCiz() {
   // 6. Yayın (sosyal paketler)
   const yayinIc = [];
   if (ad.video) yayinIc.push(el('div', {class: 'satir'}, el('button', {class: ad.sosyal ? '' : 'birincil', on: {click: () => islem('sosyal')}}, ad.sosyal ? 'Paketleri yenile' : 'Sosyal medya paketlerini hazırla')));
+  if (ad.sosyal) yayinIc.push(duzeltAlani('Kapakta neyi değiştirelim? (boş bırakıp düğmeye basarsan kapaklar baştan tasarlanır)', 'Kapakları yeniden tasarla', 'kapak', {}, true));
   else yayinIc.push(el('div', {class: 'ipucu'}, 'Video hazır olunca paketler hazırlanır.'));
   if (ad.sosyal) {
     const P = {youtube: ['YouTube', '#e63946'], instagram: ['Instagram', '#c13584'], tiktok: ['TikTok', '#2b2d42']};
@@ -446,7 +450,7 @@ function detayCiz() {
           el('pre', {class: 'metin'}, pk.aciklama),
           pk.yayin?.url ? el('a', {href: pk.yayin.url, target: '_blank'}, pk.yayin.url) : null,
           el('div', {class: 'satir'},
-            el('button', {class: 'birincil', disabled: !bagli || Boolean(pk.yayin), title: bagli ? '' : `${ad_} bağlantısı .env içinde kurulmamış`, on: {click: () => confirm(`${ad_}'a yayınlansın mı?\n\n${pk.baslik || pk.aciklama.slice(0, 80)}`) && islem('yayinla', {platform: p})}}, 'Yayınla'),
+            el('button', {class: 'birincil', disabled: !bagli || Boolean(pk.yayin), title: bagli ? '' : `${ad_} bağlantısı .env içinde kurulmamış`, on: {click: () => confirm(`${ad_}'a yayınlansın mı?\n\n${pk.baslik || pk.aciklama.slice(0, 80)}` + (p === 'instagram' ? '\n\nDİKKAT: Instagram\'da gizli paylaşım yoktur; Reels herkese açık yayınlanır (deneme Reels\'i ayarı açıksa yalnızca takip etmeyenlere gösterilir).' : '')) && islem('yayinla', {platform: p})}}, 'Yayınla'),
             el('button', {on: {click: () => navigator.clipboard.writeText((pk.baslik ? pk.baslik + '\n\n' : '') + pk.aciklama)}}, 'Metni kopyala'),
             el('a', {href: `/dosya/${h.slug}/cikti/${h.slug}.mp4`, download: `${h.slug}.mp4`}, el('button', {}, 'Videoyu indir'))
           ),

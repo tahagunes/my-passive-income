@@ -16,13 +16,13 @@ Kullanıcıyla Türkçe konuş.
 | 4 | `yonetmen` | zamanlama + karakterler + notlar | 05_storyboard.json |
 | 5 | `efektci` | storyboard + kütüphane | 06_efektler.json |
 | 6 | `montajci` | hepsi | 07_bolum.json, cikti/<slug>.mp4 |
-| 7 | **Sosyal Medya Ofisi** — her platform için `<p>-seo` → `<p>-aciklama` → `<p>-yayinci` (`p` = yt, ig, tt; platformlar birbirinden bağımsız) | video + senaryo | yayin/<platform>/paket.json + kapak |
+| 7 | **Sosyal Medya Ofisi** — her platform için `<p>-seo` → `<p>-aciklama` (`p` = yt, ig, tt; platformlar bağımsız) → üçü bitince `kapak-tasarimci` (üç platformun kapağı) → her platform için `<p>-yayinci` | video + senaryo | yayin/<platform>/kapak.json, kapak.png, paket.json |
 | — | **Kullanıcı tek tuşla yayınlar** (`python tools/yayinla.py <slug> <platform>`). Ajanlar ASLA yayınlamaz. | | paket.json → `yayin` |
 
 Adım 2 senaryo onayından hemen sonra, kullanıcı kayıt yaparken çalışabilir.
 
 ## Kanal
-Videolar **Sonunu İzle** (`@sonunuizle`) kanalında YouTube, Instagram ve TikTok'ta yayınlanır. Kanal kimliği (ad, kullanıcı adları, ton, kanal hashtag'i) `kutuphane/kanal.json` içindedir; sosyal medya ajanları onu okur. Sabit bir konu yok: her video kısa bir olay anlatır ve ters köşe bir sonla biter.
+Videolar **Sonunu İzle** (YouTube `@sonunuizle`, Instagram/TikTok `@sonunuizletr`) kanalında YouTube, Instagram ve TikTok'ta yayınlanır. Kanal kimliği (ad, kullanıcı adları, ton, kanal hashtag'i) `kutuphane/kanal.json` içindedir; sosyal medya ajanları onu okur. Sabit bir konu yok: her video kısa bir olay anlatır ve ters köşe bir sonla biter.
 
 ## Komutlar (kullanıcının söyleyebileceği şeyler)
 - **"yeni hikaye: <konu>"** → kısa ASCII slug seç (ör. `dedenin-dolabi`), `python tools/yeni_hikaye.py <slug> "<konu>"`, sonra `senarist`i çağır. Senaryoyu kullanıcıya göster, onay iste.
@@ -73,12 +73,13 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 | `okunus.py <slug>` / `--metin "..."` | TTS'e gidecek okunuş (rakam→yazı, marka→`kutuphane/okunus.json` + `01_okunus.json`) |
 | `elevenlabs_ses.py <slug>` / `--sesler` / `--kredi` / `<slug> --tahmin` | ElevenLabs seslendirme (önbellekli, ücretli yedek) |
 | `seo_oneri.py "<ifade>" [--kaynak yt\|google] [--genislet]` | ücretsiz anahtar kelime önerileri |
-| `yayin_paketi.py <slug> <platform> --kapak-saniye S` | paket.json + kapak doğrula/üret |
-| `yayinla.py <slug> <platform>` / `--baglan youtube` | yalnızca kullanıcı onayıyla yayın |
+| `kapak.py <slug> --adaylar 2.1,4.8,...` / `kapak.py <slug> <platform>` | kapak aday sayfası / `kapak.json` tasarımını çizer (+ güvenli alan kontrol görseli) |
+| `yayin_paketi.py <slug> <platform> [--kapak-saniye S]` | paket.json + kapak doğrula/üret (`kapak.json` varsa onu kullanır; önceki yayın kaydını korur) |
+| `yayinla.py <slug> <platform>` / `--baglan youtube` / `<slug> instagram --kuru` | yalnızca kullanıcı onayıyla yayın. YouTube gizli yükler. Instagram'da gizli yok: Reels herkese açık (kapak.png videonun ilk karesine eklenir); `--kuru` yükler ama yayınlamaz |
 
 ## Yol haritası
 - [x] Faz 1: Altyapı, motor, ajanlar, ders defterleri
 - [ ] Faz 2: Gerçek hikayelerle test, motoru derslere göre geliştirme (yeni poz/arka plan/geçiş)
 - [x] Faz 3: Dashboard (`panel/`, izometrik ofisler, tam yönetim)
 - [x] Faz 4: Klon ses: Chatterbox (yerel, ücretsiz, varsayılan; ayrı sanal ortam `models/chatterbox-venv`, referans `gizli/chatterbox_ref.wav`). ElevenLabs yedek olarak duruyor.
-- [x] Faz 5: Sosyal Medya Ofisi + tek tuş yayın (YouTube hazır; Instagram/TikTok geliştirici uygulaması bekleniyor)
+- [x] Faz 5: Sosyal Medya Ofisi + tek tuş yayın (YouTube ve Instagram hazır; TikTok geliştirici uygulaması bekleniyor)

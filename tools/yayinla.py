@@ -2,7 +2,13 @@
 
 Kullanım:
   python tools/yayinla.py <slug> youtube      # paketi YouTube'a yükler
+  python tools/yayinla.py <slug> instagram    # Reels (varsayılan: deneme Reels'i, takipçilere gösterilmez)
+  python tools/yayinla.py <slug> instagram --kuru   # yükler + işletir, YAYINLAMAZ (bağlantı testi)
   python tools/yayinla.py --baglan youtube    # yalnızca hesap bağlantısı (OAuth) yapar
+
+Instagram: .env → INSTAGRAM_ACCESS_TOKEN (Meta Unified login sistem kullanıcısı token'ı, süresiz),
+INSTAGRAM_USER_ID. INSTAGRAM_DENEME_REELS=0 → normal Reels; INSTAGRAM_KAPAK_KARESI=0 → kapak.png
+videonun başına eklenmez (o zaman kapak olarak kapakSaniye karesi seçilir).
 
 Bu araç ajanlar tarafından ÇAĞRILMAZ; yalnızca kullanıcının paneldeki
 "Yayınla" onayıyla (ya da kendi komutuyla) çalışır.
@@ -204,14 +210,145 @@ def youtube_yukle(slug: str, paket: dict) -> dict:
     return {"id": vid, "url": f"https://youtube.com/shorts/{vid}", "gizlilik": meta["status"]["privacyStatus"]}
 
 
+# ---------------------------------------------------------------- Instagram
+IG_API = "https://graph.facebook.com/v23.0"
+
+
+def ig_istek(yol: str, yontem: str = "GET", **p) -> dict:
+    p["access_token"] = ayar("INSTAGRAM_ACCESS_TOKEN")
+    for k, v in list(p.items()):
+        if isinstance(v, (dict, list)):
+            p[k] = json.dumps(v)
+    q = urllib.parse.urlencode(p)
+    if yontem == "GET":
+        kod, _, govde = istek(f"{IG_API}/{yol}?{q}")
+    else:
+        kod, _, govde = istek(f"{IG_API}/{yol}", q.encode(), {"Content-Type": "application/x-www-form-urlencoded"}, "POST")
+    try:
+        d = json.loads(govde)
+    except ValueError:
+        d = {"error": {"message": govde[:300].decode(errors="replace")}}
+    if kod != 200 and "error" not in d:
+        d["error"] = {"message": f"HTTP {kod}"}
+    return d
+
+
+def ig_hata_metni(d: dict) -> str:
+    e = d.get("error") or {}
+    return f"{e.get('message', '?')} (kod {e.get('code', '?')}/{e.get('error_subcode', '-')})"
+
+
+def ig_kapakli_video(video: Path, kapak: Path) -> Path:
+    """Tasarlanan kapağı videonun EN BAŞINA tek kare olarak ekler (Reels kapağı = 0. ms).
+    Ses aynı süre kaydırılır; izleyici fark etmez (1/30 sn). Çıktı hikayenin _gecici klasörüne."""
+    from ortak import FFMPEG
+    import subprocess
+
+    cikti = video.parent.parent / "_gecici" / f"{video.stem}_ig_kapakli.mp4"
+    if cikti.exists() and cikti.stat().st_mtime > max(video.stat().st_mtime, kapak.stat().st_mtime):
+        return cikti
+    cikti.parent.mkdir(parents=True, exist_ok=True)
+    kare = 1 / 30
+    r = subprocess.run([
+        str(FFMPEG), "-y", "-v", "error",
+        "-loop", "1", "-framerate", "30", "-t", f"{kare:.5f}", "-i", str(kapak),
+        "-i", str(video),
+        "-filter_complex",
+        "[0:v]scale=1080:1920,format=yuv420p[k];"
+        "[1:v]scale=1080:1920,format=yuv420p[v];"
+        "[k][v]concat=n=2:v=1:a=0[ov];"
+        f"[1:a]adelay=delays={round(kare * 1000)}:all=1[oa]",
+        "-map", "[ov]", "-map", "[oa]",
+        "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+        str(cikti),
+    ], capture_output=True, text=True)
+    if r.returncode != 0 or not cikti.exists():
+        hata(f"Kapaklı video üretilemedi: {r.stderr[-800:]}")
+    return cikti
+
+
+def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
+    """Reels yükler. Varsayılan 'deneme Reels'i' (takipçilere gösterilmez; uygulamadan
+    sonra herkese paylaşılabilir). kuru=True: yükler, işlenmesini bekler, YAYINLAMAZ."""
+    uid = ayar("INSTAGRAM_USER_ID")
+    if not (ayar("INSTAGRAM_ACCESS_TOKEN") and uid):
+        hata(KURULUM["instagram"], 2)
+    video = hikaye_dir(slug) / paket["video"]
+    if not video.exists():
+        hata(f"Video yok: {video}")
+    kapak = hikaye_dir(slug) / paket["kapak"] if paket.get("kapak") else None
+    kapak_karesi = ayar("INSTAGRAM_KAPAK_KARESI", "1") != "0" and kapak is not None and kapak.exists()
+    if kapak_karesi:
+        print("Kapak videonun ilk karesine ekleniyor...", flush=True)
+        video = ig_kapakli_video(video, kapak)
+    deneme = paket.get("igDeneme", ayar("INSTAGRAM_DENEME_REELS", "1") != "0")
+
+    alanlar = {
+        "media_type": "REELS", "upload_type": "resumable",
+        "caption": paket.get("aciklama", "")[:2200], "share_to_feed": "true",
+    }
+    if kapak_karesi:
+        alanlar["thumb_offset"] = "0"
+    elif paket.get("kapakSaniye") is not None:
+        alanlar["thumb_offset"] = str(int(float(paket["kapakSaniye"]) * 1000))
+    if deneme:
+        alanlar["trial_params"] = {"graduation_strategy": "MANUAL"}
+    d = ig_istek(f"{uid}/media", "POST", **alanlar)
+    if "error" in d and deneme:
+        print(f"Deneme Reels'i kabul edilmedi: {ig_hata_metni(d)}", file=sys.stderr)
+        hata("Deneme (takipçilere gösterilmeyen) Reels bu hesapta açık değil. Normal Reels olarak paylaşmak için "
+             ".env'e INSTAGRAM_DENEME_REELS=0 yaz ve tekrar dene.", 3)
+    if "error" in d:
+        hata(f"Instagram kapsayıcı oluşturulamadı: {ig_hata_metni(d)}")
+    kap_id, yukleme = d["id"], d.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{d['id']}"
+
+    boyut = video.stat().st_size
+    print(f"Yükleniyor: {video.name} ({boyut / 1e6:.1f} MB)", flush=True)
+    veri = video.read_bytes()
+    for deneme_no in range(3):  # rupload ara sıra geçici "ProcessingFailedError" verir
+        kod, _, govde = istek(yukleme, veri, {
+            "Authorization": f"OAuth {ayar('INSTAGRAM_ACCESS_TOKEN')}", "offset": "0", "file_size": str(boyut),
+        }, "POST", 900)
+        if kod == 200:
+            break
+        print(f"Yükleme denemesi {deneme_no + 1} başarısız ({kod}), tekrar deneniyor...", file=sys.stderr, flush=True)
+        time.sleep(5 * (deneme_no + 1))
+    if kod != 200:
+        hata(f"Instagram video yüklemesi başarısız ({kod}): {govde[:400].decode(errors='replace')}")
+
+    print("Instagram videoyu işliyor...", flush=True)
+    for _ in range(60):
+        s = ig_istek(kap_id, fields="status_code,status")
+        if s.get("status_code") == "FINISHED":
+            break
+        if s.get("status_code") in ("ERROR", "EXPIRED") or "error" in s:
+            hata(f"Instagram videoyu işleyemedi: {s.get('status') or ig_hata_metni(s)}")
+        time.sleep(5)
+    else:
+        hata("Instagram işleme 5 dakikada bitmedi; kapsayıcı 24 saat geçerli, sonra tekrar dene.")
+    if kuru:
+        print(f"KURU DENEME: video yüklendi ve işlendi (kapsayıcı {kap_id}), YAYINLANMADI.")
+        return {}
+
+    d = ig_istek(f"{uid}/media_publish", "POST", creation_id=kap_id)
+    if "error" in d:
+        hata(f"Instagram yayınlamadı: {ig_hata_metni(d)}")
+    mid = d["id"]
+    bilgi = ig_istek(mid, fields="permalink")
+    url = bilgi.get("permalink", f"https://www.instagram.com/{ayar('INSTAGRAM_KULLANICI', 'sonunuizletr')}/")
+    print(f"Yayınlandı: {url}" + (" (deneme Reels'i: takipçilere gösterilmez)" if deneme else ""))
+    if paket.get("ilkYorum"):
+        y = ig_istek(f"{mid}/comments", "POST", message=paket["ilkYorum"])
+        print("İlk yorum eklendi." if "id" in y else f"İlk yorum eklenemedi: {ig_hata_metni(y)}")
+    return {"id": mid, "url": url, "gizlilik": "deneme" if deneme else "public"}
+
+
 # ---------------------------------------------------------------- Diğer platformlar
 KURULUM = {
     "instagram": (
-        "Instagram otomatik yayın henüz bağlı değil. Gerekenler:\n"
-        "  - Profesyonel (İşletme/İçerik Üreticisi) Instagram hesabı + bağlı Facebook Sayfası\n"
-        "  - developers.facebook.com'da uygulama, 'instagram_content_publish' izni\n"
-        "  - .env: INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID ve videonun herkese açık URL'si için HERKESE_ACIK_DEPO_URL\n"
-        "Şimdilik: panelden açıklamayı kopyala, videoyu indir, Instagram'a elle yükle."
+        "Instagram bağlı değil. .env içine INSTAGRAM_ACCESS_TOKEN (Meta uygulaması → Instagram API →\n"
+        "  Unified login → Generate token) ve INSTAGRAM_USER_ID yaz."
     ),
     "tiktok": (
         "TikTok otomatik yayın henüz bağlı değil. Gerekenler:\n"
@@ -226,6 +363,8 @@ def main():
     for akis in (sys.stdout, sys.stderr):
         akis.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
+    kuru = "--kuru" in args
+    args = [a for a in args if a != "--kuru"]
     if len(args) == 2 and args[0] == "--baglan":
         if args[1] != "youtube":
             hata(KURULUM.get(args[1], f"Bilinmeyen platform: {args[1]}"), 2)
@@ -242,9 +381,16 @@ def main():
     paket = oku_json(paket_yolu)
     if paket.get("yayin"):
         hata(f"Bu paket zaten yayınlandı: {paket['yayin'].get('url')}")
-    if platform != "youtube":
+    if platform == "instagram":
+        sonuc = instagram_yukle(slug, paket, kuru)
+        if kuru:
+            return
+    elif platform == "youtube":
+        if kuru:
+            hata("--kuru yalnızca instagram için.")
+        sonuc = youtube_yukle(slug, paket)
+    else:
         hata(KURULUM[platform], 2)
-    sonuc = youtube_yukle(slug, paket)
     paket["yayin"] = {**sonuc, "zaman": datetime.now().isoformat(timespec="seconds")}
     paket["durum"] = "yayinlandi"
     yaz_json(paket_yolu, paket)

@@ -1,12 +1,15 @@
 """Platform yayın paketini hazırlar ve doğrular.
 
-Kullanım: python tools/yayin_paketi.py <slug> <youtube|instagram|tiktok> --kapak-saniye 12.4
+Kullanım: python tools/yayin_paketi.py <slug> <youtube|instagram|tiktok> [--kapak-saniye 12.4]
+Kapak: yayin/<platform>/kapak.json varsa (kapak-tasarimci) tasarım tools/kapak.py ile çizilir;
+yoksa --kapak-saniye karesine metin.json'daki kapakYazisi basılır (eski basit yöntem).
 Girdi:  yayin/<platform>/metin.json, cikti/<slug>.mp4
 Çıktı:  yayin/<platform>/kapak.png, yayin/<platform>/paket.json
 """
 import argparse
 import shutil
 import sys
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,7 +24,7 @@ SINIR = {
 ap = argparse.ArgumentParser()
 ap.add_argument("slug")
 ap.add_argument("platform", choices=list(SINIR))
-ap.add_argument("--kapak-saniye", type=float, required=True)
+ap.add_argument("--kapak-saniye", type=float)
 a = ap.parse_args()
 d = hikaye_dir(a.slug)
 yd = d / "yayin" / a.platform
@@ -56,29 +59,36 @@ if hatalar:
     durum(a.slug, {"youtube": "yt", "instagram": "ig", "tiktok": "tt"}[a.platform] + "-yayinci", "hata", hatalar[0])
     sys.exit(1)
 
-# kapak karesi (tam çözünürlük) + kapak yazısı
-# kapakta altyazı olmasın (yazı Pillow ile ayrıca basılır)
-kp = oku_json(d / "07_props.json")
-kp["bolum"].setdefault("altyazi", {})["kapali"] = True
-props = yd / "kapak_props.json"
-yaz_json(props, kp)
+tasarim = oku_json(yd / "kapak.json", None)
+if tasarim:  # kapak-tasarimci'nin tasarımı
+    calistir([sys.executable, str(Path(__file__).parent / "kapak.py"), a.slug, a.platform])
+    a.kapak_saniye = float(tasarim["saniye"])
+elif a.kapak_saniye is None:
+    print("HATA: yayin/<platform>/kapak.json yok ve --kapak-saniye verilmedi")
+    sys.exit(1)
 kapak = yd / "kapak.png"
-npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-calistir([npx, "remotion", "still", "src/index.ts", "Hikaye", kapak, f"--props={props}", f"--frame={int(round(a.kapak_saniye * FPS))}"], cwd=ANIMATOR)
-yazi = (m.get("kapakYazisi") or "").strip().replace("i", "İ").replace("ı", "I").upper()
-if yazi:
-    im = Image.open(kapak).convert("RGB")
-    dr = ImageDraw.Draw(im)
-    try:
-        font = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 120)
-    except OSError:
-        font = ImageFont.load_default()
-    w = dr.textbbox((0, 0), yazi, font=font, stroke_width=14)[2]
-    if w > im.width - 80:
-        font = ImageFont.truetype(font.path, int(120 * (im.width - 80) / w)) if hasattr(font, "path") else font
+if not tasarim:
+    # eski basit yöntem: kare (tam çözünürlük) + kapak yazısı; kapakta altyazı olmasın
+    kp = oku_json(d / "07_props.json")
+    kp["bolum"].setdefault("altyazi", {})["kapali"] = True
+    props = yd / "kapak_props.json"
+    yaz_json(props, kp)
+    npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+    calistir([npx, "remotion", "still", "src/index.ts", "Hikaye", kapak, f"--props={props}", f"--frame={int(round(a.kapak_saniye * FPS))}"], cwd=ANIMATOR)
+    yazi = (m.get("kapakYazisi") or "").strip().replace("i", "İ").replace("ı", "I").upper()
+    if yazi:
+        im = Image.open(kapak).convert("RGB")
+        dr = ImageDraw.Draw(im)
+        try:
+            font = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 120)
+        except OSError:
+            font = ImageFont.load_default()
         w = dr.textbbox((0, 0), yazi, font=font, stroke_width=14)[2]
-    dr.text(((im.width - w) / 2, int(im.height * 0.14)), yazi, font=font, fill="#FFD60A", stroke_width=14, stroke_fill="#2a2320")
-    im.save(kapak)
+        if w > im.width - 80:
+            font = ImageFont.truetype(font.path, int(120 * (im.width - 80) / w)) if hasattr(font, "path") else font
+            w = dr.textbbox((0, 0), yazi, font=font, stroke_width=14)[2]
+        dr.text(((im.width - w) / 2, int(im.height * 0.14)), yazi, font=font, fill="#FFD60A", stroke_width=14, stroke_fill="#2a2320")
+        im.save(kapak)
 
 paket = {
     "platform": a.platform,
@@ -93,7 +103,8 @@ paket = {
     "ilkYorum": m.get("ilkYorum", ""),
     "gizlilik": ayar("YOUTUBE_GIZLILIK", "private") if a.platform == "youtube" else "public",
     "durum": "hazir",
-    "yayin": None,
+    # daha önce yayınlandıysa kaydı koru: paketi yenilemek aynı videoyu tekrar yayınlatmasın
+    "yayin": (oku_json(yd / "paket.json", {}) or {}).get("yayin"),
 }
 yaz_json(yd / "paket.json", paket)
 print(f"OK: {yd / 'paket.json'}")
