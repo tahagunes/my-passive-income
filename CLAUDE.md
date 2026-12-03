@@ -52,7 +52,7 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 - Animasyon motoru: `animator/` (Remotion 4.0.539, React). Veri sözleşmesi: `docs/sema.md`. Motor kodu değişirse şemayı da güncelle.
 - Önizleme (kullanıcı için, ajanlar çalıştırmaz): `cd animator && npx remotion studio` (tarayıcıda canlı önizleme; props olarak `hikayeler/<slug>/07_props.json` içeriği yapıştırılabilir).
 - Durum kaydı (dashboard için): her ajan `python tools/durum.py <slug> <ajan> <calisiyor|bitti|hata|bekliyor> "<not>"` çağırır → `durum/ekip.json`, `hikayeler/<slug>/durum.json`.
-- Efekt kütüphanesi: `kutuphane/sfx/`, `kutuphane/muzik/`, katalog `kutuphane/katalog.json`. Kullanıcı Pixabay vb. yerden indirdiği dosyaları bu klasörlere atar, `python tools/kutuphane_tara.py` kataloğa ekler.
+- Efekt kütüphanesi: `kutuphane/sfx/`, `kutuphane/muzik/` (ses dosyaları git'e gitmez, yerelde kalır; üretilenler `python tools/sfx_uret.py` ile yeniden çıkar), katalog `kutuphane/katalog.json` (git'te). Kullanıcı Pixabay vb. yerden indirdiği dosyaları bu klasörlere atar, `python tools/kutuphane_tara.py` kataloğa ekler.
 
 ## Panel ve gizli bilgiler
 - Panel: `node panel/server.mjs` → http://127.0.0.1:5050. Kullanıcının panelden verdiği işleri `claude -p` (headless, `PANEL_MODEL`, vars. sonnet) ile bu klasörde çalıştırır. İzinler: `acceptEdits` ve yalnızca dosya araçları, `Task`, `WebFetch`, `python tools/*`, `python hikayeler/*`, Remotion `ffprobe`. Oturum kimliği `hikayeler/<slug>/panel.json`'da tutulur.
