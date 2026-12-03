@@ -33,3 +33,7 @@ hikayeler/*/yayin/_aday/
 hikayeler/*/yayin/*/kapak_props.json
 hikayeler/*/yayin/*/kapak_kontrol.png
 hikayeler/*/yayin/*/kapak_ham.png
+
+# ses kütüphanesi yerelde kalır (katalog.json takip edilir; üretilenler: python tools/sfx_uret.py, diğerleri Pixabay'den indirilir)
+kutuphane/sfx/
+kutuphane/muzik/
