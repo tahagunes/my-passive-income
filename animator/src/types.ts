@@ -121,6 +121,7 @@ export interface Efekt {
   dosya: string; // public/ altına göre yol
   t: number;
   ses?: number;
+  bit?: number; // verilirse ses t..bit arası döngüyle çalar (ortam sesi: rüzgar, soba)
 }
 
 export interface Bolum {

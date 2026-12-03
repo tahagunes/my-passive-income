@@ -156,6 +156,7 @@ Rakamlar (`147`, `1.500`, `3,5`, `%50`, `14:30`) sözlüğe gerek olmadan yazıy
   ]
 }
 ```
+Ortam sesi (rüzgar, soba çıtırtısı) için `bit` verilir: ses `t`–`bit` arasında döngüyle çalar ve `bit`'te kesilir (ör. `{"dosya": "sfx/soba_citirti.wav", "t": 8.45, "bit": 33.1, "ses": 0.4}`). `bit` yoksa tek sefer çalar.
 `dosya` yolları `kutuphane/` klasörüne göredir; mevcut dosyalar `kutuphane/katalog.json`'da listelidir. `muzik` null olabilir.
 
 ---

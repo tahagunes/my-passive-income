@@ -321,7 +321,7 @@ def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
         hata(f"Instagram video yüklemesi başarısız ({kod}): {govde[:400].decode(errors='replace')}")
 
     print("Instagram videoyu işliyor...", flush=True)
-    for _ in range(60):
+    for _ in range(120):
         s = ig_istek(kap_id, fields="status_code,status")
         if s.get("status_code") == "FINISHED":
             break
@@ -329,7 +329,7 @@ def instagram_yukle(slug: str, paket: dict, kuru: bool = False) -> dict:
             hata(f"Instagram videoyu işleyemedi: {s.get('status') or ig_hata_metni(s)}")
         time.sleep(5)
     else:
-        hata("Instagram işleme 5 dakikada bitmedi; kapsayıcı 24 saat geçerli, sonra tekrar dene.")
+        hata("Instagram işleme 10 dakikada bitmedi; kapsayıcı 24 saat geçerli, sonra tekrar dene.")
     if kuru:
         print(f"KURU DENEME: video yüklendi ve işlendi (kapsayıcı {kap_id}), YAYINLANMADI.")
         return {}
@@ -476,9 +476,10 @@ def tiktok_yukle(slug: str, paket: dict) -> dict:
         print("Kapak videonun ilk karesine ekleniyor...", flush=True)
         video = kapakli_video(video, kapak)
     boyut = video.stat().st_size
-    if boyut > 64 * 1024 * 1024:
-        hata("Video 64 MB'tan büyük; parçalı yükleme henüz yok.")
-    kaynak = {"source": "FILE_UPLOAD", "video_size": boyut, "chunk_size": boyut, "total_chunk_count": 1}
+    # TikTok parça kuralı: parça 5-64 MB, adet = boyut // parça, kalan son parçaya eklenir (son parça ≤128 MB)
+    parca = boyut if boyut <= 64 * 1024 * 1024 else 32 * 1024 * 1024
+    adet = max(1, boyut // parca)
+    kaynak = {"source": "FILE_UPLOAD", "video_size": boyut, "chunk_size": parca, "total_chunk_count": adet}
     taslak = ayar("TIKTOK_MOD", "dogrudan") == "taslak"
 
     if taslak:
@@ -503,15 +504,20 @@ def tiktok_yukle(slug: str, paket: dict) -> dict:
         hata(f"TikTok yükleme başlatılamadı: {d['_hata']}{ek}")
     yayin_id, adres = d["data"]["publish_id"], d["data"]["upload_url"]
 
-    print(f"Yükleniyor: {video.name} ({boyut / 1e6:.1f} MB)", flush=True)
-    kod, _, g = istek(adres, video.read_bytes(), {
-        "Content-Type": "video/mp4", "Content-Length": str(boyut), "Content-Range": f"bytes 0-{boyut - 1}/{boyut}",
-    }, "PUT", 900)
-    if kod not in (200, 201):
-        hata(f"TikTok video yüklemesi başarısız ({kod}): {g[:300].decode(errors='replace')}")
+    print(f"Yükleniyor: {video.name} ({boyut / 1e6:.1f} MB, {adet} parça)", flush=True)
+    veri = video.read_bytes()
+    for i in range(adet):
+        bas = i * parca
+        bit = boyut - 1 if i == adet - 1 else bas + parca - 1
+        kod, _, g = istek(adres, veri[bas:bit + 1], {
+            "Content-Type": "video/mp4", "Content-Length": str(bit - bas + 1),
+            "Content-Range": f"bytes {bas}-{bit}/{boyut}",
+        }, "PUT", 900)
+        if kod not in (200, 201, 206):
+            hata(f"TikTok video yüklemesi başarısız (parça {i + 1}/{adet}, {kod}): {g[:300].decode(errors='replace')}")
 
     print("TikTok videoyu işliyor...", flush=True)
-    for _ in range(60):
+    for _ in range(120):
         s = tt_post("post/publish/status/fetch/", {"publish_id": yayin_id}, erisim)
         if s.get("_hata"):
             hata(f"TikTok durum alınamadı: {s['_hata']}")
@@ -522,7 +528,7 @@ def tiktok_yukle(slug: str, paket: dict) -> dict:
             hata(f"TikTok yayını başarısız: {s['data'].get('fail_reason')}")
         time.sleep(5)
     else:
-        hata(f"TikTok işleme 5 dakikada bitmedi (publish_id {yayin_id}); uygulamadan kontrol et.")
+        hata(f"TikTok işleme 10 dakikada bitmedi (publish_id {yayin_id}); uygulamadan kontrol et.")
     kullanici = ayar("TIKTOK_KULLANICI", "sonunuizletr")
     ids = s["data"].get("publicaly_available_post_id") or []
     url = f"https://www.tiktok.com/@{kullanici}/video/{ids[0]}" if ids else f"https://www.tiktok.com/@{kullanici}"

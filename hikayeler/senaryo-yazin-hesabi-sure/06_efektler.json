@@ -1,0 +1,95 @@
+{
+ "muzik": null,
+ "efektler": [
+  {
+   "dosya": "sfx/dusus.wav",
+   "t": 0.3,
+   "ses": 0.3
+  },
+  {
+   "dosya": "sfx/dusus.wav",
+   "t": 0.9,
+   "ses": 0.3
+  },
+  {
+   "dosya": "sfx/ruzgar.wav",
+   "t": 5.3,
+   "bit": 13.15,
+   "ses": 0.35
+  },
+  {
+   "dosya": "sfx/kapi_calma.wav",
+   "t": 7.1,
+   "ses": 0.7
+  },
+  {
+   "dosya": "sfx/soba_citirti.wav",
+   "t": 7.6,
+   "bit": 33.1,
+   "ses": 0.5
+  },
+  {
+   "dosya": "sfx/whoosh.wav",
+   "t": 8.45,
+   "ses": 0.4
+  },
+  {
+   "dosya": "sfx/kapi_kapanma.wav",
+   "t": 13.15,
+   "ses": 0.6
+  },
+  {
+   "dosya": "sfx/ruzgar.wav",
+   "t": 13.15,
+   "bit": 33.1,
+   "ses": 0.05
+  },
+  {
+   "dosya": "sfx/cay_dokme.wav",
+   "t": 28.7,
+   "ses": 0.4
+  },
+  {
+   "dosya": "sfx/sihir.wav",
+   "t": 33.1,
+   "ses": 0.35
+  },
+  {
+   "dosya": "sfx/pop.wav",
+   "t": 34.6,
+   "ses": 0.35
+  },
+  {
+   "dosya": "sfx/ruzgar.wav",
+   "t": 35.95,
+   "bit": 115.4,
+   "ses": 0.05
+  },
+  {
+   "dosya": "sfx/soba_citirti.wav",
+   "t": 35.95,
+   "bit": 115.4,
+   "ses": 0.5
+  },
+  {
+   "dosya": "sfx/ding.wav",
+   "t": 49.0,
+   "ses": 0.45
+  },
+  {
+   "dosya": "sfx/sihir.wav",
+   "t": 50.16,
+   "ses": 0.35
+  },
+  {
+   "dosya": "sfx/sasirma.wav",
+   "t": 66.06,
+   "ses": 0.5
+  },
+  {
+   "dosya": "sfx/tik.wav",
+   "t": 109.85,
+   "ses": 0.4
+  }
+ ]
+}

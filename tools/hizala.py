@@ -51,14 +51,62 @@ if el:
     durum(a.slug, "hizalayici", "calisiyor", "ElevenLabs zamanları kullanılıyor")
     wk = [k for s in el["satirlar"] for k in s["kelimeler"]]
 else:
-    durum(a.slug, "hizalayici", "calisiyor", f"whisper ({a.model}) çalışıyor")
-    from faster_whisper import WhisperModel  # noqa: E402
-
-    model = WhisperModel(a.model, device="cpu", compute_type="int8")
-    wk = []
     cb_p = d / "02_ses" / "chatterbox.json"
     cb = oku_json(cb_p) if cb_p.exists() and kayit.name == "kayit.wav" else None
-    if cb and [s["metin"] for s in cb["satirlar"]] == [s["metin"] for s in satirlar]:
+    cb_uyar = bool(cb) and [s["metin"] for s in cb["satirlar"]] == [s["metin"] for s in satirlar]
+    try:
+        from faster_whisper import WhisperModel  # noqa: E402
+    except ImportError as e:  # ör. Windows Akıllı Uygulama Denetimi ctranslate2 DLL'ini engelledi
+        if not cb_uyar:
+            durum(a.slug, "hizalayici", "hata", "whisper yüklenemedi")
+            sys.exit(f"HATA: faster_whisper yüklenemedi ({e}). Whisper'sız yol yalnızca güncel chatterbox.json ile çalışır.")
+        WhisperModel = None
+        print(f"UYARI: whisper yüklenemedi ({e}); Chatterbox satır zamanları + sessizliklerle hizalanıyor.")
+    wk = []
+    if WhisperModel is None:
+        # Satır sınırı Chatterbox'tan kesin; satır içinde cümleler sessizliklerden, kelimeler harf uzunluğundan.
+        durum(a.slug, "hizalayici", "calisiyor", "chatterbox zamanlarıyla hizalanıyor (whisper yok)")
+        sz0 = sozluk(a.slug)
+        pen = int(sr * 0.01)
+        en = np.array([np.sqrt(np.mean(x[i:i + pen] ** 2) + 1e-12) for i in range(0, len(x) - pen, pen)])
+        esik = max(0.01, np.percentile(en, 60) * 0.12)
+        for s in cb["satirlar"]:
+            cumleler = [c for c in __import__("re").split(r"(?<=[.!?])\s+", s["metin"].strip()) if c]
+            kel = [[normallestir(p) for _, o in tokenlar(c, sz=sz0) for p in o.split() if normallestir(p)] for c in cumleler]
+            i0, i1 = int(s["bas"] / 0.01), int(s["bit"] / 0.01)
+            ses_var = en[i0:i1] > esik
+            bosluk, j = [], 0  # satır içi sessizlikler (≥0.15 sn): (uzunluk, orta)
+            while j < len(ses_var):
+                if not ses_var[j]:
+                    k = j
+                    while k < len(ses_var) and not ses_var[k]:
+                        k += 1
+                    if k - j >= 15 and j > 0 and k < len(ses_var):
+                        bosluk.append((k - j, (i0 + j) * 0.01, (i0 + k) * 0.01))
+                    j = k
+                else:
+                    j += 1
+            sinir = sorted(sorted(bosluk, reverse=True)[:len(cumleler) - 1], key=lambda b: b[1])
+            araliklar, t = [], s["bas"]
+            for _, b0, b1 in sinir:
+                araliklar.append((t, b0))
+                t = b1
+            araliklar.append((t, s["bit"]))
+            if len(araliklar) != len(cumleler):  # cümle arası bulunamadı: tüm satırı tek parça say
+                kel, araliklar = [[w for c in kel for w in c]], [(s["bas"], s["bit"])]
+            for ws, (t0, t1) in zip(kel, araliklar):
+                top = sum(max(1, len(w)) for w in ws) or 1
+                t = t0
+                for w in ws:
+                    dt = (t1 - t0) * max(1, len(w)) / top
+                    wk.append({"k": w, "bas": t, "bit": t + dt})
+                    t += dt
+    else:
+        durum(a.slug, "hizalayici", "calisiyor", f"whisper ({a.model}) çalışıyor")
+        model = WhisperModel(a.model, device="cpu", compute_type="int8")
+    if WhisperModel is None:
+        pass
+    elif cb_uyar:
         # Satır sınırları biliniyor (Chatterbox): her satırı ayrı çöz. Uzun dosyada whisper
         # bağlamı kayıp uydurabiliyor; satır satır hem sağlam hem daha hassas.
         from faster_whisper.audio import decode_audio

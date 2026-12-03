@@ -1,0 +1,52 @@
+{
+  "karakterler": {
+    "anlatici": {
+      "ad": "Anlatıcı",
+      "gorunmez": true,
+      "ten": "#000000",
+      "ses": {"perde": 1.0, "hiz": 1.0},
+      "chatterbox": {"exaggeration": 0.45, "cfg_weight": 0.5}
+    },
+    "kemal": {
+      "ad": "Marangoz Kemal",
+      "ten": "#e8b48a",
+      "kafa": "kare",
+      "sac": {"stil": "kivircik", "renk": "#4a3224"},
+      "goz": "nokta",
+      "kas": "kalin",
+      "burun": "buyuk",
+      "biyik": "biyik",
+      "sakal": "yok",
+      "gozluk": "yok",
+      "allik": true,
+      "sapka": {"tip": "yok", "renk": "#000000"},
+      "kiyafet": {"tip": "onluk", "renk": "#8a5a2b", "renk2": "#c0392b"},
+      "pantolon": "#3a3f4b",
+      "ayakkabi": "#2a2320",
+      "vucut": "sisman",
+      "ses": {"perde": 0.9, "hiz": 0.97},
+      "chatterbox": {"exaggeration": 0.4, "cfg_weight": 0.5, "hiz": 0.95},
+      "ekSvg": "<circle cx='318' cy='300' r='4' fill='#d9b27a'/><circle cx='330' cy='312' r='3' fill='#d9b27a'/><circle cx='312' cy='318' r='3' fill='#d9b27a'/><circle cx='326' cy='326' r='4' fill='#c99f66'/>"
+    },
+    "deniz": {
+      "ad": "Deniz",
+      "ten": "#f2c4a0",
+      "kafa": "kare",
+      "sac": {"stil": "yan", "renk": "#5a5552"},
+      "goz": "nokta",
+      "kas": "kalin",
+      "burun": "buyuk",
+      "biyik": "yok",
+      "sakal": "yok",
+      "gozluk": "kare",
+      "allik": true,
+      "sapka": {"tip": "yok", "renk": "#000000"},
+      "kiyafet": {"tip": "ceket", "renk": "#4d5a66", "renk2": "#d9cdb8", "kravat": "#6b3a3a"},
+      "pantolon": "#2b2e36",
+      "ayakkabi": "#3a2c24",
+      "vucut": "normal",
+      "ses": {"perde": 1.08, "hiz": 1.03},
+      "chatterbox": {"exaggeration": 0.65, "cfg_weight": 0.38, "hiz": 1.03}
+    }
+  }
+}

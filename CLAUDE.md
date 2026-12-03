@@ -1,6 +1,6 @@
 # Hikaye → Animasyon Ajan Ekibi
 
-Bu proje, kullanıcının verdiği kaba bir hikaye fikrini dikey (9:16) kısa animasyon videosuna (YouTube Shorts / Reels / TikTok) çevirir.
+Bu proje, kullanıcının verdiği kaba bir hikaye fikrini dikey (9:16) 1–3 dakikalık animasyon videosuna (YouTube Shorts / Reels / TikTok) çevirir.
 Ana oturum (sen) **orkestra şefi**sin: ajanları sırayla çağırır, kullanıcıyla konuşur, ders defterlerini güncellersin.
 Kullanıcıyla Türkçe konuş.
 
@@ -69,7 +69,7 @@ Ders, motorun (animator/) yapamadığı bir şeyi gerektiriyorsa (yeni poz, yeni
 | `render.py <slug> [--taslak] [--kareler 1,5.5]` | video veya kontrol kareleri |
 | `sfx_uret.py` / `kutuphane_tara.py` | efekt kütüphanesi |
 | `durum.py` | dashboard durum kaydı |
-| `chatterbox_ses.py <slug>` / `<slug> --tahmin` / `<slug> --yenile "<ifade>"` / `--referans <dosya> --bas S --bit S` | Chatterbox ile klon sesle seslendirme, cümle cümle (önbellekli; `--yenile` o ifadenin geçtiği cümleyi yeni tohumla tekrar üretir, CPU'da ~13x gerçek zaman: 30 sn ses ≈ 6-8 dk; uzun sürer: Bash çağrısında `timeout: 600000` ile ön planda çalıştır, arka plan ve sleep panelde reddedilir) |
+| `chatterbox_ses.py <slug>` / `<slug> --tahmin` / `<slug> --yenile "<ifade>"` / `--referans <dosya> --bas S --bit S` | Chatterbox ile klon sesle seslendirme, cümle cümle (önbellekli; `--yenile` o ifadenin geçtiği cümleyi yeni tohumla tekrar üretir, CPU'da ~13x gerçek zaman: 30 sn ses ≈ 6-8 dk, 3 dk ses ≈ 40 dk; Bash çağrısında `timeout: 600000` ile ön planda çalıştır, arka plan ve sleep panelde reddedilir; 10 dk dolup komut kesilirse AYNI komutu tekrar çalıştır, biten cümleler önbellekten gelir ve kaldığı yerden devam eder) |
 | `okunus.py <slug>` / `--metin "..."` | TTS'e gidecek okunuş (rakam→yazı, marka→`kutuphane/okunus.json` + `01_okunus.json`) |
 | `elevenlabs_ses.py <slug>` / `--sesler` / `--kredi` / `<slug> --tahmin` | ElevenLabs seslendirme (önbellekli, ücretli yedek) |
 | `seo_oneri.py "<ifade>" [--kaynak yt\|google] [--genislet]` | ücretsiz anahtar kelime önerileri |

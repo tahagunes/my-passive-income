@@ -421,8 +421,9 @@ export const BolumCiz: React.FC<{bolum: Bolum}> = ({bolum}) => {
       {bolum.sesDosyasi ? <Html5Audio src={staticFile(bolum.sesDosyasi)} /> : null}
       {bolum.muzik && <Html5Audio src={staticFile(bolum.muzik.dosya)} volume={bolum.muzik.ses ?? 0.12} loop />}
       {bolum.efektler.map((e, i) => (
-        <Sequence key={'e' + i} from={f(e.t)} layout="none">
-          <Html5Audio src={staticFile(e.dosya)} volume={e.ses ?? 0.7} />
+        <Sequence key={'e' + i} from={f(e.t)} layout="none"
+          durationInFrames={e.bit ? Math.max(1, f(e.bit) - f(e.t)) : undefined}>
+          <Html5Audio src={staticFile(e.dosya)} volume={e.ses ?? 0.7} loop={!!e.bit} />
         </Sequence>
       ))}
     </AbsoluteFill>

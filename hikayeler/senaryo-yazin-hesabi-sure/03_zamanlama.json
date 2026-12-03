@@ -1,0 +1,1551 @@
+{
+  "sure": 115.7,
+  "kaynak": "chatterbox",
+  "eslesmeOrani": 1.0,
+  "satirlar": [
+    {
+      "konusan": "anlatici",
+      "metin": "Kemal bütün yaz atölyede ter döktü. Deniz ise bütün yaz sahilde gitar çaldı.",
+      "bas": 0.3,
+      "bit": 5.05,
+      "kelimeler": [
+        {
+          "k": "Kemal",
+          "bas": 0.3,
+          "bit": 0.788
+        },
+        {
+          "k": "bütün",
+          "bas": 0.788,
+          "bit": 1.276
+        },
+        {
+          "k": "yaz",
+          "bas": 1.276,
+          "bit": 1.569
+        },
+        {
+          "k": "atölyede",
+          "bas": 1.569,
+          "bit": 2.349
+        },
+        {
+          "k": "ter",
+          "bas": 2.349,
+          "bit": 2.642
+        },
+        {
+          "k": "döktü.",
+          "bas": 2.642,
+          "bit": 3.13
+        },
+        {
+          "k": "Deniz",
+          "bas": 3.54,
+          "bit": 3.769
+        },
+        {
+          "k": "ise",
+          "bas": 3.769,
+          "bit": 3.906
+        },
+        {
+          "k": "bütün",
+          "bas": 3.906,
+          "bit": 4.135
+        },
+        {
+          "k": "yaz",
+          "bas": 4.135,
+          "bit": 4.272
+        },
+        {
+          "k": "sahilde",
+          "bas": 4.272,
+          "bit": 4.592
+        },
+        {
+          "k": "gitar",
+          "bas": 4.592,
+          "bit": 4.821
+        },
+        {
+          "k": "çaldı.",
+          "bas": 4.821,
+          "bit": 5.05
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Kış gelince Deniz, Kemal'in kapısını çaldı.",
+      "bas": 5.4,
+      "bit": 8.15,
+      "kelimeler": [
+        {
+          "k": "Kış",
+          "bas": 5.4,
+          "bit": 5.636
+        },
+        {
+          "k": "gelince",
+          "bas": 5.636,
+          "bit": 6.186
+        },
+        {
+          "k": "Deniz,",
+          "bas": 6.186,
+          "bit": 6.579
+        },
+        {
+          "k": "Kemal'in",
+          "bas": 6.579,
+          "bit": 7.129
+        },
+        {
+          "k": "kapısını",
+          "bas": 7.129,
+          "bit": 7.757
+        },
+        {
+          "k": "çaldı.",
+          "bas": 7.757,
+          "bit": 8.15
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Deniz? Bu soğukta ne işin var buralarda? Gel içeri, üşüyeceksin.",
+      "bas": 8.5,
+      "bit": 12.95,
+      "kelimeler": [
+        {
+          "k": "Deniz?",
+          "bas": 8.5,
+          "bit": 9.01
+        },
+        {
+          "k": "Bu",
+          "bas": 9.28,
+          "bit": 9.421
+        },
+        {
+          "k": "soğukta",
+          "bas": 9.421,
+          "bit": 9.917
+        },
+        {
+          "k": "ne",
+          "bas": 9.917,
+          "bit": 10.058
+        },
+        {
+          "k": "işin",
+          "bas": 10.058,
+          "bit": 10.341
+        },
+        {
+          "k": "var",
+          "bas": 10.341,
+          "bit": 10.553
+        },
+        {
+          "k": "buralarda?",
+          "bas": 10.553,
+          "bit": 11.19
+        },
+        {
+          "k": "Gel",
+          "bas": 11.49,
+          "bit": 11.721
+        },
+        {
+          "k": "içeri,",
+          "bas": 11.721,
+          "bit": 12.105
+        },
+        {
+          "k": "üşüyeceksin.",
+          "bas": 12.105,
+          "bit": 12.95
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Sağ ol Kemal. Yolum buradan geçiyordu, bir uğrayayım dedim. Nasılsın?",
+      "bas": 13.3,
+      "bit": 17.3,
+      "kelimeler": [
+        {
+          "k": "Sağ",
+          "bas": 13.3,
+          "bit": 13.585
+        },
+        {
+          "k": "ol",
+          "bas": 13.585,
+          "bit": 13.775
+        },
+        {
+          "k": "Kemal.",
+          "bas": 13.775,
+          "bit": 14.25
+        },
+        {
+          "k": "Yolum",
+          "bas": 14.5,
+          "bit": 14.755
+        },
+        {
+          "k": "buradan",
+          "bas": 14.755,
+          "bit": 15.113
+        },
+        {
+          "k": "geçiyordu,",
+          "bas": 15.113,
+          "bit": 15.572
+        },
+        {
+          "k": "bir",
+          "bas": 15.572,
+          "bit": 15.725
+        },
+        {
+          "k": "uğrayayım",
+          "bas": 15.725,
+          "bit": 16.185
+        },
+        {
+          "k": "dedim.",
+          "bas": 16.185,
+          "bit": 16.44
+        },
+        {
+          "k": "Nasılsın?",
+          "bas": 16.7,
+          "bit": 17.3
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "İdare ediyoruz işte. Yazın çalıştım, şimdi emeğimin meyvesini yiyorum.",
+      "bas": 17.65,
+      "bit": 22.0,
+      "kelimeler": [
+        {
+          "k": "İdare",
+          "bas": 17.65,
+          "bit": 18.012
+        },
+        {
+          "k": "ediyoruz",
+          "bas": 18.012,
+          "bit": 18.591
+        },
+        {
+          "k": "işte.",
+          "bas": 18.591,
+          "bit": 18.88
+        },
+        {
+          "k": "Yazın",
+          "bas": 19.15,
+          "bit": 19.489
+        },
+        {
+          "k": "çalıştım,",
+          "bas": 19.489,
+          "bit": 20.032
+        },
+        {
+          "k": "şimdi",
+          "bas": 20.032,
+          "bit": 20.371
+        },
+        {
+          "k": "emeğimin",
+          "bas": 20.371,
+          "bit": 20.914
+        },
+        {
+          "k": "meyvesini",
+          "bas": 20.914,
+          "bit": 21.525
+        },
+        {
+          "k": "yiyorum.",
+          "bas": 21.525,
+          "bit": 22.0
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Fazlasında gözüm yok. Bu kadarı bana yetiyor.",
+      "bas": 22.35,
+      "bit": 25.1,
+      "kelimeler": [
+        {
+          "k": "Fazlasında",
+          "bas": 22.35,
+          "bit": 23.1
+        },
+        {
+          "k": "gözüm",
+          "bas": 23.1,
+          "bit": 23.475
+        },
+        {
+          "k": "yok.",
+          "bas": 23.475,
+          "bit": 23.7
+        },
+        {
+          "k": "Bu",
+          "bas": 23.99,
+          "bit": 24.107
+        },
+        {
+          "k": "kadarı",
+          "bas": 24.107,
+          "bit": 24.457
+        },
+        {
+          "k": "bana",
+          "bas": 24.457,
+          "bit": 24.691
+        },
+        {
+          "k": "yetiyor.",
+          "bas": 24.691,
+          "bit": 25.1
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Deniz sobanın yanındaki tabureye oturup ellerini ısıttı. Kemal bir bardak çay doldurup ona uzattı.",
+      "bas": 25.45,
+      "bit": 30.6,
+      "kelimeler": [
+        {
+          "k": "Deniz",
+          "bas": 25.45,
+          "bit": 25.74
+        },
+        {
+          "k": "sobanın",
+          "bas": 25.74,
+          "bit": 26.146
+        },
+        {
+          "k": "yanındaki",
+          "bas": 26.146,
+          "bit": 26.667
+        },
+        {
+          "k": "tabureye",
+          "bas": 26.667,
+          "bit": 27.131
+        },
+        {
+          "k": "oturup",
+          "bas": 27.131,
+          "bit": 27.479
+        },
+        {
+          "k": "ellerini",
+          "bas": 27.479,
+          "bit": 27.942
+        },
+        {
+          "k": "ısıttı.",
+          "bas": 27.942,
+          "bit": 28.29
+        },
+        {
+          "k": "Kemal",
+          "bas": 28.59,
+          "bit": 28.886
+        },
+        {
+          "k": "bir",
+          "bas": 28.886,
+          "bit": 29.063
+        },
+        {
+          "k": "bardak",
+          "bas": 29.063,
+          "bit": 29.418
+        },
+        {
+          "k": "çay",
+          "bas": 29.418,
+          "bit": 29.595
+        },
+        {
+          "k": "doldurup",
+          "bas": 29.595,
+          "bit": 30.068
+        },
+        {
+          "k": "ona",
+          "bas": 30.068,
+          "bit": 30.245
+        },
+        {
+          "k": "uzattı.",
+          "bas": 30.245,
+          "bit": 30.6
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Yazın seni sahilde gitar çalarken görünce içimden \"Bu adam kışın ne yapacak?\" derdim.",
+      "bas": 30.95,
+      "bit": 36.25,
+      "kelimeler": [
+        {
+          "k": "Yazın",
+          "bas": 30.95,
+          "bit": 31.334
+        },
+        {
+          "k": "seni",
+          "bas": 31.334,
+          "bit": 31.641
+        },
+        {
+          "k": "sahilde",
+          "bas": 31.641,
+          "bit": 32.179
+        },
+        {
+          "k": "gitar",
+          "bas": 32.179,
+          "bit": 32.563
+        },
+        {
+          "k": "çalarken",
+          "bas": 32.563,
+          "bit": 33.178
+        },
+        {
+          "k": "görünce",
+          "bas": 33.178,
+          "bit": 33.715
+        },
+        {
+          "k": "içimden",
+          "bas": 33.715,
+          "bit": 34.253
+        },
+        {
+          "k": "\"Bu",
+          "bas": 34.253,
+          "bit": 34.407
+        },
+        {
+          "k": "adam",
+          "bas": 34.407,
+          "bit": 34.714
+        },
+        {
+          "k": "kışın",
+          "bas": 34.714,
+          "bit": 35.098
+        },
+        {
+          "k": "ne",
+          "bas": 35.098,
+          "bit": 35.251
+        },
+        {
+          "k": "yapacak?\"",
+          "bas": 35.251,
+          "bit": 35.789
+        },
+        {
+          "k": "derdim.",
+          "bas": 35.789,
+          "bit": 36.25
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Ben ter dökerken sen gölgede şarkı söylüyordun.",
+      "bas": 36.6,
+      "bit": 39.55,
+      "kelimeler": [
+        {
+          "k": "Ben",
+          "bas": 36.6,
+          "bit": 36.821
+        },
+        {
+          "k": "ter",
+          "bas": 36.821,
+          "bit": 37.042
+        },
+        {
+          "k": "dökerken",
+          "bas": 37.042,
+          "bit": 37.632
+        },
+        {
+          "k": "sen",
+          "bas": 37.632,
+          "bit": 37.854
+        },
+        {
+          "k": "gölgede",
+          "bas": 37.854,
+          "bit": 38.37
+        },
+        {
+          "k": "şarkı",
+          "bas": 38.37,
+          "bit": 38.739
+        },
+        {
+          "k": "söylüyordun.",
+          "bas": 38.739,
+          "bit": 39.55
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Haklısın. O zamanlar öyle görünüyordu.",
+      "bas": 39.9,
+      "bit": 42.45,
+      "kelimeler": [
+        {
+          "k": "Haklısın.",
+          "bas": 39.9,
+          "bit": 40.49
+        },
+        {
+          "k": "O",
+          "bas": 40.8,
+          "bit": 40.869
+        },
+        {
+          "k": "zamanlar",
+          "bas": 40.869,
+          "bit": 41.419
+        },
+        {
+          "k": "öyle",
+          "bas": 41.419,
+          "bit": 41.694
+        },
+        {
+          "k": "görünüyordu.",
+          "bas": 41.694,
+          "bit": 42.45
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Eee, şimdi durumlar nasıl? Yazdan kalan birikim bitti mi?",
+      "bas": 42.8,
+      "bit": 46.5,
+      "kelimeler": [
+        {
+          "k": "Eee,",
+          "bas": 42.8,
+          "bit": 43.054
+        },
+        {
+          "k": "şimdi",
+          "bas": 43.054,
+          "bit": 43.478
+        },
+        {
+          "k": "durumlar",
+          "bas": 43.478,
+          "bit": 44.156
+        },
+        {
+          "k": "nasıl?",
+          "bas": 44.156,
+          "bit": 44.58
+        },
+        {
+          "k": "Yazdan",
+          "bas": 44.84,
+          "bit": 45.238
+        },
+        {
+          "k": "kalan",
+          "bas": 45.238,
+          "bit": 45.57
+        },
+        {
+          "k": "birikim",
+          "bas": 45.57,
+          "bit": 46.035
+        },
+        {
+          "k": "bitti",
+          "bas": 46.035,
+          "bit": 46.367
+        },
+        {
+          "k": "mi?",
+          "bas": 46.367,
+          "bit": 46.5
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Deniz cebinden telefonunu çıkardı. Ekranda grafikler parlıyordu.",
+      "bas": 46.85,
+      "bit": 50.85,
+      "kelimeler": [
+        {
+          "k": "Deniz",
+          "bas": 46.85,
+          "bit": 47.168
+        },
+        {
+          "k": "cebinden",
+          "bas": 47.168,
+          "bit": 47.678
+        },
+        {
+          "k": "telefonunu",
+          "bas": 47.678,
+          "bit": 48.314
+        },
+        {
+          "k": "çıkardı.",
+          "bas": 48.314,
+          "bit": 48.76
+        },
+        {
+          "k": "Ekranda",
+          "bas": 49.06,
+          "bit": 49.542
+        },
+        {
+          "k": "grafikler",
+          "bas": 49.542,
+          "bit": 50.162
+        },
+        {
+          "k": "parlıyordu.",
+          "bas": 50.162,
+          "bit": 50.85
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Aslında tam tersi. Ben yazın sahilde gitar çalarken boş durmuyordum.",
+      "bas": 51.2,
+      "bit": 55.15,
+      "kelimeler": [
+        {
+          "k": "Aslında",
+          "bas": 51.2,
+          "bit": 51.695
+        },
+        {
+          "k": "tam",
+          "bas": 51.695,
+          "bit": 51.907
+        },
+        {
+          "k": "tersi.",
+          "bas": 51.907,
+          "bit": 52.26
+        },
+        {
+          "k": "Ben",
+          "bas": 52.54,
+          "bit": 52.726
+        },
+        {
+          "k": "yazın",
+          "bas": 52.726,
+          "bit": 53.037
+        },
+        {
+          "k": "sahilde",
+          "bas": 53.037,
+          "bit": 53.472
+        },
+        {
+          "k": "gitar",
+          "bas": 53.472,
+          "bit": 53.783
+        },
+        {
+          "k": "çalarken",
+          "bas": 53.783,
+          "bit": 54.28
+        },
+        {
+          "k": "boş",
+          "bas": 54.28,
+          "bit": 54.466
+        },
+        {
+          "k": "durmuyordum.",
+          "bas": 54.466,
+          "bit": 55.15
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Gündüzleri küçük ama düzenli yatırımlar yaptım. Uzun vadeli fonlara, toprağa ve birkaç projeye pay koydum.",
+      "bas": 55.5,
+      "bit": 61.3,
+      "kelimeler": [
+        {
+          "k": "Gündüzleri",
+          "bas": 55.5,
+          "bit": 56.068
+        },
+        {
+          "k": "küçük",
+          "bas": 56.068,
+          "bit": 56.352
+        },
+        {
+          "k": "ama",
+          "bas": 56.352,
+          "bit": 56.523
+        },
+        {
+          "k": "düzenli",
+          "bas": 56.523,
+          "bit": 56.921
+        },
+        {
+          "k": "yatırımlar",
+          "bas": 56.921,
+          "bit": 57.489
+        },
+        {
+          "k": "yaptım.",
+          "bas": 57.489,
+          "bit": 57.83
+        },
+        {
+          "k": "Uzun",
+          "bas": 58.15,
+          "bit": 58.413
+        },
+        {
+          "k": "vadeli",
+          "bas": 58.413,
+          "bit": 58.806
+        },
+        {
+          "k": "fonlara,",
+          "bas": 58.806,
+          "bit": 59.266
+        },
+        {
+          "k": "toprağa",
+          "bas": 59.266,
+          "bit": 59.725
+        },
+        {
+          "k": "ve",
+          "bas": 59.725,
+          "bit": 59.856
+        },
+        {
+          "k": "birkaç",
+          "bas": 59.856,
+          "bit": 60.25
+        },
+        {
+          "k": "projeye",
+          "bas": 60.25,
+          "bit": 60.709
+        },
+        {
+          "k": "pay",
+          "bas": 60.709,
+          "bit": 60.906
+        },
+        {
+          "k": "koydum.",
+          "bas": 60.906,
+          "bit": 61.3
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Kış gelince de meyvesini toplamaya başladım.",
+      "bas": 61.65,
+      "bit": 63.9,
+      "kelimeler": [
+        {
+          "k": "Kış",
+          "bas": 61.65,
+          "bit": 61.828
+        },
+        {
+          "k": "gelince",
+          "bas": 61.828,
+          "bit": 62.242
+        },
+        {
+          "k": "de",
+          "bas": 62.242,
+          "bit": 62.361
+        },
+        {
+          "k": "meyvesini",
+          "bas": 62.361,
+          "bit": 62.893
+        },
+        {
+          "k": "toplamaya",
+          "bas": 62.893,
+          "bit": 63.426
+        },
+        {
+          "k": "başladım.",
+          "bas": 63.426,
+          "bit": 63.9
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Kemal'in elindeki çay bardağı havada kaldı.",
+      "bas": 64.25,
+      "bit": 66.85,
+      "kelimeler": [
+        {
+          "k": "Kemal'in",
+          "bas": 64.25,
+          "bit": 64.756
+        },
+        {
+          "k": "elindeki",
+          "bas": 64.756,
+          "bit": 65.333
+        },
+        {
+          "k": "çay",
+          "bas": 65.333,
+          "bit": 65.55
+        },
+        {
+          "k": "bardağı",
+          "bas": 65.55,
+          "bit": 66.056
+        },
+        {
+          "k": "havada",
+          "bas": 66.056,
+          "bit": 66.489
+        },
+        {
+          "k": "kaldı.",
+          "bas": 66.489,
+          "bit": 66.85
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Yani sen çalışmadın ama zengin mi oldun?",
+      "bas": 67.2,
+      "bit": 69.45,
+      "kelimeler": [
+        {
+          "k": "Yani",
+          "bas": 67.2,
+          "bit": 67.473
+        },
+        {
+          "k": "sen",
+          "bas": 67.473,
+          "bit": 67.677
+        },
+        {
+          "k": "çalışmadın",
+          "bas": 67.677,
+          "bit": 68.359
+        },
+        {
+          "k": "ama",
+          "bas": 68.359,
+          "bit": 68.564
+        },
+        {
+          "k": "zengin",
+          "bas": 68.564,
+          "bit": 68.973
+        },
+        {
+          "k": "mi",
+          "bas": 68.973,
+          "bit": 69.109
+        },
+        {
+          "k": "oldun?",
+          "bas": 69.109,
+          "bit": 69.45
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Çalışmadım değil, başka türlü çalıştım. Parayı benim yerime çalıştırdım diyelim.",
+      "bas": 69.8,
+      "bit": 73.85,
+      "kelimeler": [
+        {
+          "k": "Çalışmadım",
+          "bas": 69.8,
+          "bit": 70.412
+        },
+        {
+          "k": "değil,",
+          "bas": 70.412,
+          "bit": 70.718
+        },
+        {
+          "k": "başka",
+          "bas": 70.718,
+          "bit": 71.024
+        },
+        {
+          "k": "türlü",
+          "bas": 71.024,
+          "bit": 71.33
+        },
+        {
+          "k": "çalıştım.",
+          "bas": 71.33,
+          "bit": 71.82
+        },
+        {
+          "k": "Parayı",
+          "bas": 72.12,
+          "bit": 72.417
+        },
+        {
+          "k": "benim",
+          "bas": 72.417,
+          "bit": 72.664
+        },
+        {
+          "k": "yerime",
+          "bas": 72.664,
+          "bit": 72.96
+        },
+        {
+          "k": "çalıştırdım",
+          "bas": 72.96,
+          "bit": 73.504
+        },
+        {
+          "k": "diyelim.",
+          "bas": 73.504,
+          "bit": 73.85
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "İstersen sana da nasıl yaptığımı göstereyim. Seneye sen de kışı yorulmadan geçirirsin.",
+      "bas": 74.2,
+      "bit": 78.95,
+      "kelimeler": [
+        {
+          "k": "İstersen",
+          "bas": 74.2,
+          "bit": 74.651
+        },
+        {
+          "k": "sana",
+          "bas": 74.651,
+          "bit": 74.876
+        },
+        {
+          "k": "da",
+          "bas": 74.876,
+          "bit": 74.988
+        },
+        {
+          "k": "nasıl",
+          "bas": 74.988,
+          "bit": 75.27
+        },
+        {
+          "k": "yaptığımı",
+          "bas": 75.27,
+          "bit": 75.777
+        },
+        {
+          "k": "göstereyim.",
+          "bas": 75.777,
+          "bit": 76.34
+        },
+        {
+          "k": "Seneye",
+          "bas": 76.6,
+          "bit": 77.003
+        },
+        {
+          "k": "sen",
+          "bas": 77.003,
+          "bit": 77.204
+        },
+        {
+          "k": "de",
+          "bas": 77.204,
+          "bit": 77.339
+        },
+        {
+          "k": "kışı",
+          "bas": 77.339,
+          "bit": 77.607
+        },
+        {
+          "k": "yorulmadan",
+          "bas": 77.607,
+          "bit": 78.279
+        },
+        {
+          "k": "geçirirsin.",
+          "bas": 78.279,
+          "bit": 78.95
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Kemal sobadaki ateşe, masadaki tek dilim ekmeğe ve tezgâhtaki ahşap kutuya baktı.",
+      "bas": 79.3,
+      "bit": 84.05,
+      "kelimeler": [
+        {
+          "k": "Kemal",
+          "bas": 79.3,
+          "bit": 79.649
+        },
+        {
+          "k": "sobadaki",
+          "bas": 79.649,
+          "bit": 80.208
+        },
+        {
+          "k": "ateşe,",
+          "bas": 80.208,
+          "bit": 80.557
+        },
+        {
+          "k": "masadaki",
+          "bas": 80.557,
+          "bit": 81.116
+        },
+        {
+          "k": "tek",
+          "bas": 81.116,
+          "bit": 81.326
+        },
+        {
+          "k": "dilim",
+          "bas": 81.326,
+          "bit": 81.675
+        },
+        {
+          "k": "ekmeğe",
+          "bas": 81.675,
+          "bit": 82.094
+        },
+        {
+          "k": "ve",
+          "bas": 82.094,
+          "bit": 82.234
+        },
+        {
+          "k": "tezgâhtaki",
+          "bas": 82.234,
+          "bit": 82.932
+        },
+        {
+          "k": "ahşap",
+          "bas": 82.932,
+          "bit": 83.282
+        },
+        {
+          "k": "kutuya",
+          "bas": 83.282,
+          "bit": 83.701
+        },
+        {
+          "k": "baktı.",
+          "bas": 83.701,
+          "bit": 84.05
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Sağ ol Deniz. Gerçekten iyi yapmışsın. Senin adına sevindim.",
+      "bas": 84.4,
+      "bit": 88.25,
+      "kelimeler": [
+        {
+          "k": "Sağ",
+          "bas": 84.4,
+          "bit": 84.673
+        },
+        {
+          "k": "ol",
+          "bas": 84.673,
+          "bit": 84.855
+        },
+        {
+          "k": "Deniz.",
+          "bas": 84.855,
+          "bit": 85.31
+        },
+        {
+          "k": "Gerçekten",
+          "bas": 85.55,
+          "bit": 86.094
+        },
+        {
+          "k": "iyi",
+          "bas": 86.094,
+          "bit": 86.276
+        },
+        {
+          "k": "yapmışsın.",
+          "bas": 86.276,
+          "bit": 86.82
+        },
+        {
+          "k": "Senin",
+          "bas": 87.08,
+          "bit": 87.405
+        },
+        {
+          "k": "adına",
+          "bas": 87.405,
+          "bit": 87.73
+        },
+        {
+          "k": "sevindim.",
+          "bas": 87.73,
+          "bit": 88.25
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Reddediyor musun? Yoksa düşünmek mi istiyorsun?",
+      "bas": 88.6,
+      "bit": 91.35,
+      "kelimeler": [
+        {
+          "k": "Reddediyor",
+          "bas": 88.6,
+          "bit": 89.213
+        },
+        {
+          "k": "musun?",
+          "bas": 89.213,
+          "bit": 89.52
+        },
+        {
+          "k": "Yoksa",
+          "bas": 89.8,
+          "bit": 90.11
+        },
+        {
+          "k": "düşünmek",
+          "bas": 90.11,
+          "bit": 90.606
+        },
+        {
+          "k": "mi",
+          "bas": 90.606,
+          "bit": 90.73
+        },
+        {
+          "k": "istiyorsun?",
+          "bas": 90.73,
+          "bit": 91.35
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Düşünecek bir şey yok. Benim kışım bu soba, bu ekmek ve elimdeki bu iş kadar.",
+      "bas": 91.7,
+      "bit": 96.5,
+      "kelimeler": [
+        {
+          "k": "Düşünecek",
+          "bas": 91.7,
+          "bit": 92.37
+        },
+        {
+          "k": "bir",
+          "bas": 92.37,
+          "bit": 92.593
+        },
+        {
+          "k": "şey",
+          "bas": 92.593,
+          "bit": 92.817
+        },
+        {
+          "k": "yok.",
+          "bas": 92.817,
+          "bit": 93.04
+        },
+        {
+          "k": "Benim",
+          "bas": 93.34,
+          "bit": 93.716
+        },
+        {
+          "k": "kışım",
+          "bas": 93.716,
+          "bit": 94.092
+        },
+        {
+          "k": "bu",
+          "bas": 94.092,
+          "bit": 94.243
+        },
+        {
+          "k": "soba,",
+          "bas": 94.243,
+          "bit": 94.544
+        },
+        {
+          "k": "bu",
+          "bas": 94.544,
+          "bit": 94.694
+        },
+        {
+          "k": "ekmek",
+          "bas": 94.694,
+          "bit": 95.07
+        },
+        {
+          "k": "ve",
+          "bas": 95.07,
+          "bit": 95.221
+        },
+        {
+          "k": "elimdeki",
+          "bas": 95.221,
+          "bit": 95.823
+        },
+        {
+          "k": "bu",
+          "bas": 95.823,
+          "bit": 95.973
+        },
+        {
+          "k": "iş",
+          "bas": 95.973,
+          "bit": 96.124
+        },
+        {
+          "k": "kadar.",
+          "bas": 96.124,
+          "bit": 96.5
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "Fazlası kafamı karıştırır. Eksik olanı da zaten aramıyorum.",
+      "bas": 96.85,
+      "bit": 100.5,
+      "kelimeler": [
+        {
+          "k": "Fazlası",
+          "bas": 96.85,
+          "bit": 97.34
+        },
+        {
+          "k": "kafamı",
+          "bas": 97.34,
+          "bit": 97.76
+        },
+        {
+          "k": "karıştırır.",
+          "bas": 97.76,
+          "bit": 98.46
+        },
+        {
+          "k": "Eksik",
+          "bas": 98.7,
+          "bit": 99.033
+        },
+        {
+          "k": "olanı",
+          "bas": 99.033,
+          "bit": 99.367
+        },
+        {
+          "k": "da",
+          "bas": 99.367,
+          "bit": 99.5
+        },
+        {
+          "k": "zaten",
+          "bas": 99.5,
+          "bit": 99.833
+        },
+        {
+          "k": "aramıyorum.",
+          "bas": 99.833,
+          "bit": 100.5
+        }
+      ]
+    },
+    {
+      "konusan": "kemal",
+      "metin": "İnsan elindekiyle yetinmeyi bilince kış o kadar soğuk geçmiyor.",
+      "bas": 100.85,
+      "bit": 104.35,
+      "kelimeler": [
+        {
+          "k": "İnsan",
+          "bas": 100.85,
+          "bit": 101.174
+        },
+        {
+          "k": "elindekiyle",
+          "bas": 101.174,
+          "bit": 101.887
+        },
+        {
+          "k": "yetinmeyi",
+          "bas": 101.887,
+          "bit": 102.47
+        },
+        {
+          "k": "bilince",
+          "bas": 102.47,
+          "bit": 102.924
+        },
+        {
+          "k": "kış",
+          "bas": 102.924,
+          "bit": 103.119
+        },
+        {
+          "k": "o",
+          "bas": 103.119,
+          "bit": 103.183
+        },
+        {
+          "k": "kadar",
+          "bas": 103.183,
+          "bit": 103.507
+        },
+        {
+          "k": "soğuk",
+          "bas": 103.507,
+          "bit": 103.831
+        },
+        {
+          "k": "geçmiyor.",
+          "bas": 103.831,
+          "bit": 104.35
+        }
+      ]
+    },
+    {
+      "konusan": "anlatici",
+      "metin": "Deniz bir süre Kemal'i izledi. Sonra gülümseyip elini uzattı.",
+      "bas": 104.7,
+      "bit": 107.95,
+      "kelimeler": [
+        {
+          "k": "Deniz",
+          "bas": 104.7,
+          "bit": 105.0
+        },
+        {
+          "k": "bir",
+          "bas": 105.0,
+          "bit": 105.18
+        },
+        {
+          "k": "süre",
+          "bas": 105.18,
+          "bit": 105.42
+        },
+        {
+          "k": "Kemal'i",
+          "bas": 105.42,
+          "bit": 105.78
+        },
+        {
+          "k": "izledi.",
+          "bas": 105.78,
+          "bit": 106.14
+        },
+        {
+          "k": "Sonra",
+          "bas": 106.31,
+          "bit": 106.625
+        },
+        {
+          "k": "gülümseyip",
+          "bas": 106.625,
+          "bit": 107.256
+        },
+        {
+          "k": "elini",
+          "bas": 107.256,
+          "bit": 107.572
+        },
+        {
+          "k": "uzattı.",
+          "bas": 107.572,
+          "bit": 107.95
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "O zaman ben de senin şu sıcak çayından bir yudum daha alayım.",
+      "bas": 108.3,
+      "bit": 111.6,
+      "kelimeler": [
+        {
+          "k": "O",
+          "bas": 108.3,
+          "bit": 108.367
+        },
+        {
+          "k": "zaman",
+          "bas": 108.367,
+          "bit": 108.704
+        },
+        {
+          "k": "ben",
+          "bas": 108.704,
+          "bit": 108.906
+        },
+        {
+          "k": "de",
+          "bas": 108.906,
+          "bit": 109.041
+        },
+        {
+          "k": "senin",
+          "bas": 109.041,
+          "bit": 109.378
+        },
+        {
+          "k": "şu",
+          "bas": 109.378,
+          "bit": 109.512
+        },
+        {
+          "k": "sıcak",
+          "bas": 109.512,
+          "bit": 109.849
+        },
+        {
+          "k": "çayından",
+          "bas": 109.849,
+          "bit": 110.388
+        },
+        {
+          "k": "bir",
+          "bas": 110.388,
+          "bit": 110.59
+        },
+        {
+          "k": "yudum",
+          "bas": 110.59,
+          "bit": 110.927
+        },
+        {
+          "k": "daha",
+          "bas": 110.927,
+          "bit": 111.196
+        },
+        {
+          "k": "alayım.",
+          "bas": 111.196,
+          "bit": 111.6
+        }
+      ]
+    },
+    {
+      "konusan": "deniz",
+      "metin": "Zenginlik güzel ama bu atölyenin huzuru piyasada satılmıyor.",
+      "bas": 111.95,
+      "bit": 115.35,
+      "kelimeler": [
+        {
+          "k": "Zenginlik",
+          "bas": 111.95,
+          "bit": 112.538
+        },
+        {
+          "k": "güzel",
+          "bas": 112.538,
+          "bit": 112.865
+        },
+        {
+          "k": "ama",
+          "bas": 112.865,
+          "bit": 113.062
+        },
+        {
+          "k": "bu",
+          "bas": 113.062,
+          "bit": 113.192
+        },
+        {
+          "k": "atölyenin",
+          "bas": 113.192,
+          "bit": 113.781
+        },
+        {
+          "k": "huzuru",
+          "bas": 113.781,
+          "bit": 114.173
+        },
+        {
+          "k": "piyasada",
+          "bas": 114.173,
+          "bit": 114.696
+        },
+        {
+          "k": "satılmıyor.",
+          "bas": 114.696,
+          "bit": 115.35
+        }
+      ]
+    }
+  ]
+}

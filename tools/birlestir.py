@@ -75,7 +75,8 @@ efektler = []
 for e in ef.get("efektler", []):
     yol = kutuphane_kopyala(e["dosya"])
     if yol:
-        efektler.append({"dosya": yol, "t": float(e["t"]), "ses": float(e.get("ses", 0.7))})
+        ek = {"bit": float(e["bit"])} if e.get("bit") is not None else {}
+        efektler.append({"dosya": yol, "t": float(e["t"]), "ses": float(e.get("ses", 0.7)), **ek})
 muzik = None
 if ef.get("muzik"):
     yol = kutuphane_kopyala(ef["muzik"]["dosya"])

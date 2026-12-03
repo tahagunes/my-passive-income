@@ -153,6 +153,71 @@
       ],
       "sure": 0.45,
       "kaynak": "uretildi"
+    },
+    {
+      "dosya": "sfx/cay_dokme.wav",
+      "aciklama": "Bardağa çay/sıcak içecek dökme (Pixabay, freesound_community)",
+      "etiketler": [
+        "cay",
+        "dokme",
+        "bardak",
+        "icecek",
+        "mutfak"
+      ],
+      "sure": 3.5,
+      "kaynak": "pixabay"
+    },
+    {
+      "dosya": "sfx/kapi_calma.wav",
+      "aciklama": "Kapı çalma: tahta kapıya 2-3 tık (Pixabay, TanwerAman)",
+      "etiketler": [
+        "kapi",
+        "calma",
+        "tiklatma",
+        "ziyaret",
+        "tahta"
+      ],
+      "sure": 0.94,
+      "kaynak": "pixabay"
+    },
+    {
+      "dosya": "sfx/kapi_kapanma.wav",
+      "aciklama": "Tahta kapı kapanma (Pixabay, DRAGON-STUDIO)",
+      "etiketler": [
+        "kapi",
+        "kapanma",
+        "kapatma",
+        "tahta",
+        "ev"
+      ],
+      "sure": 0.57,
+      "kaynak": "pixabay"
+    },
+    {
+      "dosya": "sfx/ruzgar.wav",
+      "aciklama": "Uğuldayan kış rüzgarı, ortam sesi; bit ile döngü (Pixabay, Fronbondi_Skegs)",
+      "etiketler": [
+        "ruzgar",
+        "kis",
+        "firtina",
+        "dis",
+        "ortam"
+      ],
+      "sure": 20.0,
+      "kaynak": "pixabay"
+    },
+    {
+      "dosya": "sfx/soba_citirti.wav",
+      "aciklama": "Soba/şömine ateş çıtırtısı, ortam sesi; bit ile döngü (Pixabay, freesound_community)",
+      "etiketler": [
+        "soba",
+        "ates",
+        "citirti",
+        "somine",
+        "ortam"
+      ],
+      "sure": 30.0,
+      "kaynak": "pixabay"
     }
   ],
   "muzik": []
